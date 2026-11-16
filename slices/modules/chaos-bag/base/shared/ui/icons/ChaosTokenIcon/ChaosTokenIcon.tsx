@@ -1,4 +1,4 @@
-import type { IconLayer, LayeredIconProps } from "@shared/ui";
+import type { IconLayer, LayeredIconProps } from "@modules/core/icon/shared/ui";
 import { useMemo } from "react";
 import { StyleSheet } from "react-native";
 import { chaosToken } from "../../../config";

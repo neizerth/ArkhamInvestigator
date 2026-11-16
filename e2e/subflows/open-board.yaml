@@ -1,0 +1,44 @@
+# Opens the board. Expects the English locale.
+# Copied/adapted from the established Maestro board flows.
+appId: ${APP_ID}
+---
+- launchApp:
+    stopApp: false
+- runFlow:
+    when:
+      notVisible:
+        id: "board-health"
+    commands:
+      - extendedWaitUntil:
+          visible: "Single player|Continue"
+          timeout: 300000
+      - runFlow:
+          when:
+            visible: "Continue"
+          commands:
+            - tapOn: "Continue"
+            - extendedWaitUntil:
+                visible:
+                  id: "board-health"
+                timeout: 30000
+      - runFlow:
+          when:
+            notVisible:
+              id: "board-health"
+          commands:
+            - tapOn: "Single player"
+            - extendedWaitUntil:
+                visible: "Choose an Investigator"
+                timeout: 30000
+            - tapOn:
+                id: "signature-01001"
+            - runFlow:
+                when:
+                  visible: "Okay"
+                commands:
+                  - tapOn: "Okay"
+            - tapOn: "Start"
+- extendedWaitUntil:
+    visible:
+      id: "board-health"
+    timeout: 30000

@@ -1,5 +1,5 @@
-import type { PropsWithError } from "@shared/model";
 import { Component, type ComponentType, type PropsWithChildren } from "react";
+import type { PropsWithError } from "../../../model";
 
 export type ErrorBoundaryProps = PropsWithChildren & {
 	Fallback: ComponentType<PropsWithError>;

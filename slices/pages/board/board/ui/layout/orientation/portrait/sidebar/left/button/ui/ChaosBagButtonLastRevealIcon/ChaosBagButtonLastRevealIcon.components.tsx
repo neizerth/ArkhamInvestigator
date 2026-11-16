@@ -1,5 +1,6 @@
+import { Icon } from "@modules/core/icon/shared/ui";
 import { color } from "@shared/config";
-import { Dot, Icon } from "@shared/ui";
+import { Dot } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 

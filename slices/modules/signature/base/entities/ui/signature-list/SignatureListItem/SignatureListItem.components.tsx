@@ -1,4 +1,5 @@
 import { Alegreya } from "@assets/fonts";
+import { Icon, IconNumber, type IconProps } from "@modules/core/icon/shared/ui";
 import { ThemeFactionFontIcon } from "@modules/core/theme/shared/ui";
 import {
 	TouchableOpacity,
@@ -6,7 +7,7 @@ import {
 } from "@modules/core/touch/shared/ui";
 import type { PropsWithFaction } from "@modules/faction/shared/model";
 import { color, factionColor, font, size } from "@shared/config";
-import { Icon, IconNumber, type IconProps, Row, Text } from "@shared/ui";
+import { Row, Text } from "@shared/ui";
 import type { FC } from "react";
 import { Platform, View } from "react-native";
 import type { TextProps } from "react-native";

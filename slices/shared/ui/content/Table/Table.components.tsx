@@ -1,6 +1,6 @@
+import { size } from "@shared/config";
 import { View } from "react-native";
 import { FlatList } from "react-native-gesture-handler";
-import { size } from "slices/shared/config";
 import styled from "styled-components/native";
 import { Row } from "../../grid";
 import { Text } from "../typography";

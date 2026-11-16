@@ -1,4 +1,4 @@
-import { Icon, type IconProps } from "@shared/ui";
+import { Icon, type IconProps } from "@modules/core/icon/shared/ui";
 import type { FC } from "react";
 import { Platform, View, type ViewProps } from "react-native";
 import styled, { css } from "styled-components/native";

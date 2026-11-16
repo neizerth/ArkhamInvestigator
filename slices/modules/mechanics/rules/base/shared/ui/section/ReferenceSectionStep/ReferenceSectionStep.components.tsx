@@ -1,7 +1,8 @@
+import { Icon } from "@modules/core/icon/shared/ui";
 import { GameText, type GameTextProps } from "@modules/core/theme/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color, size } from "@shared/config";
-import { Icon, defaultGameTextComponentStyles } from "@shared/ui";
+import { defaultGameTextComponentStyles } from "@shared/ui";
 import type { FC } from "react";
 import { View } from "react-native";
 import type { ViewProps } from "react-native-svg/lib/typescript/fabric/utils";

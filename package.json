@@ -15,8 +15,8 @@
 		"ios": "expo run:ios",
 		"ios:device": "expo run:ios --device",
 		"web": "expo start --web",
-		"test": "jest",
-		"test:watch": "jest --watchAll",
+		"test": "jest --watchman=false",
+		"test:watch": "jest --watchAll --watchman=false",
 		"expo:lint": "expo lint",
 		"circular": "npx madge --circular slices/",
 		"t": "npm run ts:check",
@@ -54,10 +54,32 @@
 		"gradle:clean-modules": "rm -rf modules/*/android/.cxx modules/*/android/build/intermediates/cxx",
 		"expo:clear": "expo start -c",
 		"pod:install": "cd ios && pod install",
-		"postinstall": "patch-package"
+		"postinstall": "patch-package",
+		"test:unit": "jest --watchman=false --testPathIgnorePatterns='(/node_modules/|/e2e/|\\.claude/|/__tests__/e2e/)'",
+		"test:e2e:unit": "jest --watchman=false --testPathPattern='__tests__/e2e/'",
+		"test:e2e:ios": "jest --watchman=false --testPathPattern='iconUpdate\\.ios\\.test'",
+		"test:e2e:android": "jest --watchman=false --testPathPattern='iconUpdate\\.android\\.test'",
+		"e2e": "npm run e2e:android",
+		"e2e:android": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro --platform android ${E2E_DEVICE:+--device $E2E_DEVICE} test -e APP_ID=${APP_ID:-com.arkhaminvestigator.dev} e2e",
+		"e2e:ios": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro --platform ios ${E2E_DEVICE:+--device $E2E_DEVICE} test -e APP_ID=${APP_ID:-com.arkhaminvestigator.dev} e2e",
+		"e2e:icon": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro --platform ${E2E_PLATFORM:-android} ${E2E_DEVICE:+--device $E2E_DEVICE} test -e APP_ID=${APP_ID:-com.arkhaminvestigator.dev} e2e/flows/icon"
 	},
 	"jest": {
-		"preset": "jest-expo"
+		"preset": "jest-expo",
+		"setupFiles": [
+			"<rootDir>/jest.setup.ts"
+		],
+		"testPathIgnorePatterns": [
+			"/node_modules/",
+			"/e2e/",
+			"/.claude/worktrees/"
+		],
+		"transformIgnorePatterns": [
+			"node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|react-native-svg|redux-toolkit-helpers|react-redux)"
+		],
+		"moduleNameMapper": {
+			"^uuid$": "<rootDir>/node_modules/uuid/dist/cjs/index.js"
+		}
 	},
 	"dependencies": {
 		"@fanchenbao/react-native-scroll-indicator": "^0.4.0",
@@ -178,7 +200,9 @@
 	},
 	"private": true,
 	"commitlint": {
-		"extends": ["@commitlint/config-conventional"]
+		"extends": [
+			"@commitlint/config-conventional"
+		]
 	},
 	"expo": {
 		"doctor": {

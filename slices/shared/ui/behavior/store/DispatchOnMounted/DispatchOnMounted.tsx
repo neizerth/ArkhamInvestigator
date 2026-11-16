@@ -1,6 +1,6 @@
-import type { AppActionCreator } from "@shared/model";
 import { type PropsWithChildren, useEffect } from "react";
 import { useAppDispatch } from "../../../../lib";
+import type { AppActionCreator } from "../../../../model";
 
 export type DispatchOnMountedProps = PropsWithChildren & {
 	actionCreator: AppActionCreator<void>;

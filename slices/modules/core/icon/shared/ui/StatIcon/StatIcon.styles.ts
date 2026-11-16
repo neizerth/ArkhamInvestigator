@@ -1,6 +1,6 @@
+import { font } from "@shared/config";
 import type { InvestigatorBoardNumericStat } from "@shared/model";
 import { type StyleProp, StyleSheet, type TextStyle } from "react-native";
-import { font } from "../../../../config";
 
 type Options = {
 	statType: InvestigatorBoardNumericStat;

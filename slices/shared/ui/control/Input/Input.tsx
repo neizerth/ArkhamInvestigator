@@ -1,6 +1,6 @@
-import type { Defined } from "@shared/model";
 import { useCallback, useEffect, useState } from "react";
 import type { TextInputProps, ViewStyle } from "react-native";
+import type { Defined } from "../../../model";
 import * as C from "./Input.components";
 
 export type InputProps = TextInputProps & {

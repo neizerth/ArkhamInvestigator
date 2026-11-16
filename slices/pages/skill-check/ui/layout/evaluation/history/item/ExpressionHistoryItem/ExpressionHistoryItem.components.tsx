@@ -1,7 +1,8 @@
 import { Enthalpy298 } from "@assets/fonts";
 import { withLocale } from "@modules/core/i18n/shared/lib";
+import { type DefinedIconProps, Icon } from "@modules/core/icon/shared/ui";
 import { color, font, size } from "@shared/config";
-import { type DefinedIconProps, Icon, Row } from "@shared/ui";
+import { Row } from "@shared/ui";
 import type { FC } from "react";
 import styled from "styled-components/native";
 import { skillCheckColor } from "../../../../../../config";

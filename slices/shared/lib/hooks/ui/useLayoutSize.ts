@@ -1,6 +1,6 @@
-import type { Box } from "@shared/model";
 import { useCallback, useState } from "react";
 import type { LayoutChangeEvent } from "react-native";
+import type { Box } from "../../../model";
 
 export const useLayoutSize = <T extends Box | undefined>(defaultSize?: T) => {
 	const [size, setSize] = useState<Box | undefined>(defaultSize);

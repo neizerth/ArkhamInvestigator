@@ -1,5 +1,6 @@
 import { appIsOutdated, updateAppData } from "@modules/core/app/shared/lib";
 import { selectCurrentLanguage } from "@modules/core/i18n/shared/lib";
+import { updateIcons } from "@modules/core/icon/features/update-icons";
 import { log } from "@modules/core/log/shared/config";
 import { sendNotification } from "@modules/core/notifications/shared/lib";
 import {
@@ -70,6 +71,7 @@ function* worker({ payload }: ReturnType<typeof checkAppUpdates>) {
 					language,
 				}),
 			);
+			yield put(updateIcons());
 		}
 
 		if (notify && needUpdate) {

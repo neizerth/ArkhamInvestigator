@@ -1,4 +1,4 @@
-import type { GenericFunction } from "@shared/model";
+import type { GenericFunction } from "../../model";
 
 export const debounce = <T extends GenericFunction>(func: T, wait: number) => {
 	let timeout: NodeJS.Timeout;

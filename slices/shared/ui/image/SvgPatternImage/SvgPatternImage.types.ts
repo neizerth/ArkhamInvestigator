@@ -1,5 +1,5 @@
-import type { Point } from "@shared/model";
 import type { SvgProps } from "react-native-svg";
+import type { Point } from "../../../model";
 
 export type SvgPatternImageProps = SvgProps & {
 	width: number;

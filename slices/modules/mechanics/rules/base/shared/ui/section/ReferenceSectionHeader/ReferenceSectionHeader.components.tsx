@@ -1,8 +1,9 @@
 import { Arkhamic, Conkordia, FZLiBian, SanCn } from "@assets/fonts";
 import { withLocale } from "@modules/core/i18n/shared/lib";
+import { Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color } from "@shared/config";
-import { Icon, Row, type UnscaledTextProps } from "@shared/ui";
+import { Row, type UnscaledTextProps } from "@shared/ui";
 import type { FC } from "react";
 import { Platform, View, type ViewProps } from "react-native";
 import styled, { css } from "styled-components/native";

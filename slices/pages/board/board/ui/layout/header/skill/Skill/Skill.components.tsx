@@ -1,11 +1,7 @@
 import { PickerMemo as BasePicker } from "@modules/core/control/entities/picker/ui";
+import { IconNumber, SkillIcon } from "@modules/core/icon/shared/ui";
 import { color } from "@shared/config";
-import {
-	Row as BaseRow,
-	Value as BaseValue,
-	IconNumber,
-	SkillIcon,
-} from "@shared/ui";
+import { Row as BaseRow, Value as BaseValue } from "@shared/ui";
 import { Pressable, View } from "react-native";
 import styled from "styled-components/native";
 import { SkillOdds } from "../SkillOdds";

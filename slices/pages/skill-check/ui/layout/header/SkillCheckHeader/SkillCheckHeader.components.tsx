@@ -1,6 +1,7 @@
 import { Copasetic } from "@assets/fonts";
 import { IconButton } from "@shared/ui";
 
+import { Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import {
 	IOS_WITH_GESTURE_CONTROL,
@@ -8,7 +9,7 @@ import {
 	size,
 	statusBarHeight,
 } from "@shared/config";
-import { Row as BaseRow, Icon, UnscaledText } from "@shared/ui";
+import { Row as BaseRow, UnscaledText } from "@shared/ui";
 import type { FC } from "react";
 import { Platform, View, type ViewProps } from "react-native";
 import styled, { css } from "styled-components/native";

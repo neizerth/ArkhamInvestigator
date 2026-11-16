@@ -6,6 +6,7 @@ import { deviceSaga } from "./device/sagas";
 import { diskSaga } from "./disk/sagas";
 import { hapticSaga } from "./haptic/sagas";
 import { i18nSaga } from "./i18n/sagas";
+import { iconSaga } from "./icon/sagas";
 import { imageSaga } from "./image/sagas";
 import { logSaga } from "./log/sagas";
 import { modalSaga } from "./modal/sagas";
@@ -27,6 +28,7 @@ export function* coreModulesSaga() {
 
 	yield spawn(i18nSaga);
 	yield spawn(assetsSaga);
+	yield spawn(iconSaga);
 	yield spawn(diskSaga);
 	yield spawn(networkSaga);
 	yield spawn(routerSaga);

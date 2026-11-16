@@ -1,7 +1,8 @@
+import { Icon, type IconProps } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import type { PropsWithFaction } from "@modules/faction/shared/model";
 import { color, factionColor, size } from "@shared/config";
-import { Icon, type IconProps, Radio, Text } from "@shared/ui";
+import { Radio, Text } from "@shared/ui";
 import type { FC } from "react";
 import { type TextProps, View } from "react-native";
 import styled, { css } from "styled-components/native";

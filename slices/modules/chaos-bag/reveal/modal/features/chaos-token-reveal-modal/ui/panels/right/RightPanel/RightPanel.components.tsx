@@ -1,6 +1,7 @@
+import { IconNumber, type IconNumberProps } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color, size } from "@shared/config";
-import { IconNumber, type IconNumberProps, Text } from "@shared/ui";
+import { Text } from "@shared/ui";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 import { DifficultyControl } from "../DifficultyControl";

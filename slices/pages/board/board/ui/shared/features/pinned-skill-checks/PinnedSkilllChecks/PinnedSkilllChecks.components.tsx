@@ -1,7 +1,8 @@
 import { textureImages } from "@assets/images/game/effects/textures";
+import { type DefinedIconProps, Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color, size } from "@shared/config";
-import { type DefinedIconProps, Icon, Row } from "@shared/ui";
+import { Row } from "@shared/ui";
 import { Image } from "expo-image";
 import type { FC } from "react";
 import { View } from "react-native";

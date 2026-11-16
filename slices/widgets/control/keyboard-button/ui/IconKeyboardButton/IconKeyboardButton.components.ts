@@ -1,5 +1,5 @@
+import { Icon as BaseIcon } from "@modules/core/icon/shared/ui";
 import { color } from "@shared/config";
-import { Icon as BaseIcon } from "@shared/ui";
 import styled from "styled-components/native";
 import { KeyboardButtonContainer } from "../KeyboardButtonContainer";
 

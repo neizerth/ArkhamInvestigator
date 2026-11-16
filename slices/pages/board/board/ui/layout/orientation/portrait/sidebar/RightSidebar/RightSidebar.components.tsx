@@ -1,6 +1,6 @@
+import { AllyStots } from "@pages/board/board/ui/shared/stats/AllyStots";
 import type { ComponentProps, FC } from "react";
 import { Dimensions, View, type ViewProps } from "react-native";
-import { AllyStots } from "slices/pages/board/board/ui/shared/stats/AllyStots";
 import styled, { css } from "styled-components/native";
 import { assetsSize } from "../../../../../../config";
 import {

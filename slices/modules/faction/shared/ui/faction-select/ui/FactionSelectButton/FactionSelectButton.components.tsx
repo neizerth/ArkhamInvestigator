@@ -1,11 +1,14 @@
 import {
+	Icon as BaseIcon,
+	type IconProps as BaseIconProps,
+} from "@modules/core/icon/shared/ui";
+import {
 	ThemeFactionFontIcon,
 	type ThemeFactionFontIconProps,
 } from "@modules/core/theme/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color, factionColor } from "@shared/config";
 import type { PropsWithFaction } from "@shared/model";
-import { Icon as BaseIcon, type IconProps as BaseIconProps } from "@shared/ui";
 import type { FC } from "react";
 import styled, { css } from "styled-components/native";
 import type { FactionSelectButtonProps } from "./FactionSelectButton";

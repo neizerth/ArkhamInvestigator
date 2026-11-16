@@ -1,7 +1,7 @@
 import type {
 	InvestigatorBoardNumericStat,
 	InvestigatorSkillType,
-} from "@shared/model";
+} from "../../../../model";
 
 export const isBaseSkillType = (
 	skillType: InvestigatorBoardNumericStat,

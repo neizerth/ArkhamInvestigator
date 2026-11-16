@@ -3,10 +3,11 @@ import {
 	AutoSuccessThin as Success,
 } from "@modules/chaos-bag/base/shared/ui";
 import { ResultValue as BaseResultValue } from "@modules/chaos-bag/result/shared/ui";
+import { IconNumber, StatIcon } from "@modules/core/icon/shared/ui";
 import { SignaturePreview } from "@modules/signature/base/entities/ui";
 import type { SignaturePreviewProps } from "@modules/signature/base/entities/ui";
 import { color, factionColor } from "@shared/config";
-import { IconNumber, Row, StatIcon, Text } from "@shared/ui";
+import { Row, Text } from "@shared/ui";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 

@@ -1,9 +1,10 @@
 import { Alegreya } from "@assets/fonts";
+import { Icon as BaseIcon } from "@modules/core/icon/shared/ui";
 import { ThemeFactionFontIcon } from "@modules/core/theme/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { SelectedSignaturePreview } from "@modules/signature/signature-selection/entities/ui";
 import { color, font, size } from "@shared/config";
-import { Icon as BaseIcon, Row, UnscaledText } from "@shared/ui";
+import { Row, UnscaledText } from "@shared/ui";
 import { Image } from "expo-image";
 import { ActivityIndicator, View } from "react-native";
 import styled from "styled-components/native";

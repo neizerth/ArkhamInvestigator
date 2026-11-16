@@ -1,8 +1,8 @@
 import { ChaosTokenOption } from "@modules/chaos-bag/base/features/ui";
+import { Icon } from "@modules/core/icon/shared/ui";
 import { GameText } from "@modules/core/theme/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color, font, size } from "@shared/config";
-import { Icon } from "@shared/ui";
 import type { FC } from "react";
 import { View, type ViewProps } from "react-native";
 import styled, { css } from "styled-components/native";

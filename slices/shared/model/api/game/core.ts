@@ -1,6 +1,6 @@
-import type { Single } from "@shared/model";
 import type { ArkhamDivider } from "arkham-divider-data";
 import type { LocaleBuild } from "arkham-investigator-data";
+import type { Single } from "../..";
 
 type Core = ArkhamDivider.Core;
 

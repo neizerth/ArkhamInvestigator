@@ -1,5 +1,5 @@
-import type { AppActionCreator } from "@shared/model";
 import { useCallback } from "react";
+import type { AppActionCreator } from "../../../../model";
 import { useAppDispatch } from "./useAppDispatch";
 
 export const useDispatchAction = <T>(actionCreator: AppActionCreator<T>) => {

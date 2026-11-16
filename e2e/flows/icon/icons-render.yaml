@@ -1,0 +1,36 @@
+# Smoke: board UI that draws Arkham icon fonts is reachable on both platforms.
+# Runtime icon updates are covered by Jest e2e unit tests (ios/android fallback).
+appId: ${APP_ID}
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Single player|Continue|Choose an Investigator"
+    timeout: 300000
+
+# Prefer an existing game, otherwise start a single-player one with Roland.
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- runFlow:
+    when:
+      visible: "Single player"
+    commands:
+      - tapOn: "Single player"
+      - extendedWaitUntil:
+          visible: "Choose an Investigator"
+          timeout: 30000
+      - tapOn: "Roland Banks"
+      - runFlow:
+          when:
+            visible: "Okay"
+          commands:
+            - tapOn: "Okay"
+      - tapOn: "Start"
+
+# IconNumber / SkillIcon / StatIcon render investigator stats on the board.
+- extendedWaitUntil:
+    visible: "Willpower|Intellect|Combat|Agility|Health|Sanity"
+    timeout: 60000

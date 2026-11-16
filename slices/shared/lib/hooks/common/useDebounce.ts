@@ -1,5 +1,5 @@
-import type { GenericFunction } from "@shared/model";
 import { useMemo } from "react";
+import type { GenericFunction } from "../../../model";
 import { debounce } from "../../util";
 
 export const useDebounce = <T extends GenericFunction>(

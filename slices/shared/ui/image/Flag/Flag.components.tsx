@@ -1,7 +1,7 @@
 import { Alegreya } from "@assets/fonts";
-import { color, font } from "@shared/config";
 import { Image as BaseImage, View } from "react-native";
 import styled from "styled-components/native";
+import { color, font } from "../../../config";
 import { UnscaledText } from "../../behavior/UnscaledText";
 import { FLAG_HEIGHT, FLAG_SIZE } from "./Flag.styles";
 

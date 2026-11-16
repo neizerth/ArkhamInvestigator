@@ -1,10 +1,10 @@
+import { iconMapping } from "@shared/config";
 import type {
 	InvestigatorBoardNumericStat,
 	InvestigatorSkillType,
 } from "@shared/model";
 import { omit } from "ramda";
 import { StyleSheet, type ViewStyle } from "react-native";
-import { iconMapping } from "../../../../config";
 import { Icon, type IconProps } from "../Icon";
 import { SkillIcon } from "../SkillIcon";
 import { getIconStyle, isSkill } from "./StatIcon.styles";

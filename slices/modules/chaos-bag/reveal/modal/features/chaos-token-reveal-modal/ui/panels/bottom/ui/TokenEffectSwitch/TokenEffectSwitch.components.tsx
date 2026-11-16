@@ -1,6 +1,6 @@
+import { Icon, type IconProps } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color } from "@shared/config";
-import { Icon, type IconProps } from "@shared/ui";
 import type { FC } from "react";
 import styled, { css } from "styled-components/native";
 

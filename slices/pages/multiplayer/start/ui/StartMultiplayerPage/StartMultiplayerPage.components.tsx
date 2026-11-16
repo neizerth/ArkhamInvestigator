@@ -1,6 +1,7 @@
+import { Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color, size } from "@shared/config";
-import { Icon, Input, Row, Tabs, Text } from "@shared/ui";
+import { Input, Row, Tabs, Text } from "@shared/ui";
 import { ContentPage } from "@widgets/content";
 import { ActivityIndicator, View } from "react-native";
 import styled from "styled-components/native";

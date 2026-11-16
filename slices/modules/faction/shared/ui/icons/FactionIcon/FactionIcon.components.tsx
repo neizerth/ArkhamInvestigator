@@ -1,4 +1,4 @@
-import { Icon } from "@shared/ui";
+import { Icon } from "@modules/core/icon/shared/ui";
 import styled from "styled-components/native";
 import { FactionIconImage } from "../FactionIconImage";
 

@@ -1,4 +1,4 @@
-import type { Faction } from "@shared/model/features";
+import type { Faction } from "../../features";
 
 export type ArkhamDBInvestigatorCard = {
 	code: string;

@@ -1,7 +1,6 @@
+import type { IconNumberProps } from "@modules/core/icon/shared/ui";
 import { memo } from "react";
-import { StyleSheet } from "react-native";
-import type { TextProps } from "react-native";
-import type { IconNumberProps } from "../icons";
+import { StyleSheet, type TextProps } from "react-native";
 import * as C from "./Value.components";
 import { getFontStyle, valueStyle } from "./Value.styles";
 

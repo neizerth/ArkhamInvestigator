@@ -1,4 +1,4 @@
-import type { Faction } from "@shared/model";
+import type { Faction } from "../../../model";
 import { color } from "./common";
 
 export type FactionColor = {

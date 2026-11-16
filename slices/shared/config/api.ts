@@ -1,4 +1,4 @@
-import type { Box } from "@shared/model";
+import type { Box } from "../model";
 
 export const INVESTIGATORS_API_URL = process.env
 	.EXPO_PUBLIC_INVESTIGATORS_API_URL as string;

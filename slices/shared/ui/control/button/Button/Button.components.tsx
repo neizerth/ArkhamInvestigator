@@ -1,10 +1,9 @@
+import { Icon as BaseIcon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { Platform } from "react-native";
 import styled from "styled-components/native";
 import { color, font, size } from "../../../../config";
 import { ArkhamDBText } from "../../../content";
-import { Icon as BaseIcon } from "../../../game";
-
 export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
   border-radius: ${size.borderRadius.default}px;
   flex-direction: row;

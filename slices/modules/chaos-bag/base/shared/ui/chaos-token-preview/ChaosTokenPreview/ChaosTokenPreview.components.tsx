@@ -3,8 +3,9 @@ import {
 	BoardSignatureImage,
 	type BoardSignatureImageProps,
 } from "@modules/board/base/features/base/ui";
+import { Icon, type IconProps } from "@modules/core/icon/shared/ui";
 import { color, font } from "@shared/config";
-import { Icon, type IconProps, Text, Value, type ValueProps } from "@shared/ui";
+import { Text, Value, type ValueProps } from "@shared/ui";
 import type { FC } from "react";
 import { Platform, View, type ViewProps } from "react-native";
 import styled, { css } from "styled-components/native";

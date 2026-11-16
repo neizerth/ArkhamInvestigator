@@ -6,4 +6,5 @@ export const persistStorageConfig = {
 	keyPrefix: "",
 	storage: AsyncStorage,
 	version: currentPersistMigrationVersion,
+	blacklist: ["icon"],
 };

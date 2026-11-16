@@ -1,4 +1,5 @@
 import { Arkhamic } from "@assets/fonts";
+import { type DefinedIconProps, Icon } from "@modules/core/icon/shared/ui";
 import { ThemeFactionTitleBackground } from "@modules/core/theme/shared/ui";
 import {
 	Pressable,
@@ -7,13 +8,7 @@ import {
 } from "@modules/core/touch/shared/ui";
 import { color } from "@shared/config";
 import { withIcon } from "@shared/lib/hoc";
-import {
-	type DefinedIconProps,
-	Icon,
-	type ImageBackgroundProps,
-	Row,
-	UnscaledText,
-} from "@shared/ui";
+import { type ImageBackgroundProps, Row, UnscaledText } from "@shared/ui";
 import type { FC } from "react";
 import { type ImageProps, View } from "react-native";
 import styled, { css } from "styled-components/native";

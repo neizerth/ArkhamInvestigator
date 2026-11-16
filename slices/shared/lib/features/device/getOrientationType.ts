@@ -1,5 +1,5 @@
-import { orientations } from "@shared/config";
-import type { DeviceOrientation } from "@shared/model";
+import { orientations } from "../../../config";
+import type { DeviceOrientation } from "../../../model";
 
 import type * as ScreenOrientation from "expo-screen-orientation";
 

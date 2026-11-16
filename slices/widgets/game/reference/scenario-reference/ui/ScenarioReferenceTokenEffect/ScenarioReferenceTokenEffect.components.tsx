@@ -1,7 +1,8 @@
 import { ChaosTokenOption } from "@modules/chaos-bag/base/features/ui";
+import { Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color } from "@shared/config";
-import { Icon, Row } from "@shared/ui";
+import { Row } from "@shared/ui";
 import type { FC } from "react";
 import type { ViewProps } from "react-native";
 import { View } from "react-native";

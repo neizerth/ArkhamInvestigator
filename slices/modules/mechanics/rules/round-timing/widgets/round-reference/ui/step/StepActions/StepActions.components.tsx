@@ -1,6 +1,6 @@
+import { Icon as BaseIcon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { size } from "@shared/config";
-import { Icon as BaseIcon } from "@shared/ui";
 import styled from "styled-components/native";
 
 export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`

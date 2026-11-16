@@ -1,6 +1,7 @@
+import { Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color, size } from "@shared/config";
-import { Icon, Row } from "@shared/ui";
+import { Row } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 import { DescriptionPanel } from "../DescriptionPanel";

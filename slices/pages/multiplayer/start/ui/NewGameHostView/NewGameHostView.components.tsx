@@ -1,7 +1,8 @@
 import { CrimsonPro } from "@assets/fonts";
+import { Icon, type IconProps } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color, font, size } from "@shared/config";
-import { Button, Icon, type IconProps, Row, Text } from "@shared/ui";
+import { Button, Row, Text } from "@shared/ui";
 import type { FC } from "react";
 import { ActivityIndicator, View } from "react-native";
 import QRCode from "react-native-qrcode-svg";

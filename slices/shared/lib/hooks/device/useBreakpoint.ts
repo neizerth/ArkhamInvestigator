@@ -1,12 +1,12 @@
+import { useWindowDimensions } from "react-native";
+import { useMediaQuery } from "react-responsive";
+import { breakpointSizes, breakpoints, deviceTypes } from "../../../config";
 import type {
 	BreakpointSize,
 	DeviceBreakpointType,
 	DeviceOrientation,
 	DeviceType,
-} from "@shared/model";
-import { useWindowDimensions } from "react-native";
-import { useMediaQuery } from "react-responsive";
-import { breakpointSizes, breakpoints, deviceTypes } from "../../../config";
+} from "../../../model";
 import { capitalize } from "../../util";
 
 export type BreakpointInfo = {

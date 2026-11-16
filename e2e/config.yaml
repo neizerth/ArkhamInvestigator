@@ -1,0 +1,3 @@
+# Maestro workspace: `npm run e2e:android` / `npm run e2e:ios`
+flows:
+  - "flows/**"

@@ -1,3 +1,4 @@
+import { Icon } from "@modules/core/icon/shared/ui";
 import type { HTMLReactParserOptions } from "html-react-parser";
 import { omit } from "ramda";
 import { Fragment } from "react";
@@ -5,7 +6,6 @@ import { Platform, StyleSheet, type TextProps } from "react-native";
 import type { TextStyle } from "react-native";
 import { v4 } from "uuid";
 import { font } from "../../../../config";
-import { Icon } from "../../../game";
 import { iconMapping } from "../config";
 import type { ComponentStyleMap } from "../model";
 import * as C from "../ui/ArkhamDBText/ArkhamDBText.components";

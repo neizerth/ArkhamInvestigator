@@ -1,5 +1,6 @@
+import { Icon } from "@modules/core/icon/shared/ui";
 import { color, size } from "@shared/config";
-import { Select as BaseSelect, Icon, Row, Text } from "@shared/ui";
+import { Select as BaseSelect, Row, Text } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 import { StoreTabs } from "../../../../navigation/store-tabs";

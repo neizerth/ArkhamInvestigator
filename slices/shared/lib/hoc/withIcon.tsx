@@ -1,5 +1,5 @@
+import { type DefinedIconProps, Icon } from "@modules/core/icon/shared/ui";
 import type { FC } from "react";
-import { type DefinedIconProps, Icon } from "../../ui/game/icons";
 
 export const withIcon = (icon: string) => {
 	const Component: FC<DefinedIconProps> = (props) => {

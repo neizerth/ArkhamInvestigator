@@ -1,7 +1,8 @@
 import { Alegreya } from "@assets/fonts";
+import { Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color, size, statusBarHeight } from "@shared/config";
-import { Icon, Row, Text } from "@shared/ui";
+import { Row, Text } from "@shared/ui";
 import { ScrollView } from "@shared/ui";
 import type { FC } from "react";
 import { View, type ViewProps } from "react-native";

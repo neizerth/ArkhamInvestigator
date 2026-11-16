@@ -1,9 +1,9 @@
+import { Icon } from "@modules/core/icon/shared/ui";
 import {
 	TouchableOpacity,
 	type TouchableOpacityProps,
 } from "@modules/core/touch/shared/ui";
 import { color, size } from "@shared/config";
-import { Icon } from "@shared/ui";
 import { ScrollView } from "@shared/ui";
 import type { FC } from "react";
 import { View } from "react-native";

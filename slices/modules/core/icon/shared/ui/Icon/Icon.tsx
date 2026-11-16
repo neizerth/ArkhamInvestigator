@@ -1,12 +1,14 @@
+import {
+	getIconScale,
+	selectIconFontFamily,
+	selectIconMapping,
+} from "@modules/core/icon/shared/lib";
+import { scaleFontFromStyle, useAppSelector } from "@shared/lib";
 import type { IconScaleType, PropsWithStroke } from "@shared/model";
-import { ArkhamIcons } from "../../../../../../assets/fonts";
-import { getIconScale } from "../../../../lib/features/game/icons";
-import { scaleFontFromStyle } from "../../../../lib/ui";
 import {
 	UnscaledText,
 	type UnscaledTextProps,
-} from "../../../behavior/UnscaledText";
-import { ArkhamIconsMapping } from "./mapping";
+} from "@shared/ui/behavior/UnscaledText";
 
 export type IconProps = UnscaledTextProps &
 	PropsWithStroke & {
@@ -17,7 +19,9 @@ export type IconProps = UnscaledTextProps &
 export type DefinedIconProps = Omit<IconProps, "icon">;
 
 export const Icon = ({ icon, style, scaleType, ...props }: IconProps) => {
-	const item = ArkhamIconsMapping[icon];
+	const mapping = useAppSelector(selectIconMapping);
+	const fontFamily = useAppSelector(selectIconFontFamily);
+	const item = mapping[icon];
 
 	if (!item) {
 		// console.warn(`icon ${icon} not found`);
@@ -31,7 +35,7 @@ export const Icon = ({ icon, style, scaleType, ...props }: IconProps) => {
 	const { scaledFontSize } = scaleFontFromStyle(scale, style);
 
 	const fontSizeStyles = {
-		fontFamily: ArkhamIcons.default,
+		fontFamily,
 		fontSize: scaledFontSize,
 	};
 

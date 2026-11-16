@@ -1,4 +1,4 @@
-import type { Faction, FactionImages } from "@shared/model";
+import type { Faction, FactionImages } from "../../../../model";
 
 type ImagesSource = {
 	default: FactionImages;

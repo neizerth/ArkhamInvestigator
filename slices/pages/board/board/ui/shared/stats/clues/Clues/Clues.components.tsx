@@ -1,7 +1,7 @@
+import { Icon, type IconProps } from "@modules/core/icon/shared/ui";
 import { ClueStatBackground } from "@modules/core/theme/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color, gameAssets } from "@shared/config";
-import * as UI from "@shared/ui";
 import { Value as BaseValue } from "@shared/ui";
 import type { FC } from "react";
 import styled, { css } from "styled-components/native";
@@ -65,12 +65,12 @@ export const Lock: typeof TouchableOpacity = styled(TouchableOpacity)`
 	justify-content: center;
 `;
 
-type LockIconProps = UI.IconProps & {
+type LockIconProps = IconProps & {
 	enabled?: boolean;
 	light?: boolean;
 };
 
-export const LockIcon: FC<LockIconProps> = styled(UI.Icon)`
+export const LockIcon: FC<LockIconProps> = styled(Icon)`
 
 	color: rgba(255, 255, 255, 0.3);
 	font-size: 24px;

@@ -1,6 +1,6 @@
+import { IconNumber, type IconNumberProps } from "@modules/core/icon/shared/ui";
 import { HealthStatBackground } from "@modules/core/theme/shared/ui";
 import { color, gameAssets } from "@shared/config";
-import { IconNumber, type IconNumberProps } from "@shared/ui";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 import { VALUE_HEIGHT } from "../../config";

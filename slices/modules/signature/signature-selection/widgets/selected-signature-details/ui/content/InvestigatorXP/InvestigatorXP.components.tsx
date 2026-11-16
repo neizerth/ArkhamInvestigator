@@ -1,6 +1,7 @@
 import { Alegreya } from "@assets/fonts";
+import { Icon } from "@modules/core/icon/shared/ui";
 import { size } from "@shared/config";
-import { Icon, NumericControl, Row, Text } from "@shared/ui";
+import { NumericControl, Row, Text } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 

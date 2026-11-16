@@ -1,4 +1,4 @@
-import type { SkillType } from "@shared/model";
+import type { SkillType } from "../../../model";
 
 type SkillColors = {
 	dark: string;

@@ -1,7 +1,8 @@
 import { ChaosBagRevealedToken } from "@modules/chaos-bag/reveal/base/entities/ui";
+import { Icon } from "@modules/core/icon/shared/ui";
 import { GameText } from "@modules/core/theme/shared/ui";
 import { color, size } from "@shared/config";
-import { Icon, Row } from "@shared/ui";
+import { Row } from "@shared/ui";
 import type { FC } from "react";
 import { View, type ViewProps } from "react-native";
 import styled from "styled-components/native";

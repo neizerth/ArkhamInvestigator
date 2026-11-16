@@ -1,7 +1,11 @@
 import { Alegreya } from "@assets/fonts";
+import {
+	Icon as BaseIcon,
+	type DefinedIconProps,
+} from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color, size } from "@shared/config";
-import { Icon as BaseIcon, type DefinedIconProps, Row, Text } from "@shared/ui";
+import { Row, Text } from "@shared/ui";
 import type { FC } from "react";
 import { View } from "react-native";
 import styled from "styled-components/native";

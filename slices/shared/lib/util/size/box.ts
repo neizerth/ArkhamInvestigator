@@ -4,7 +4,7 @@ import type {
 	BoxRect,
 	DeviceOrientation,
 	RectPosition,
-} from "@shared/model";
+} from "../../../model";
 
 export const getOrientation = ({ width, height }: Box): DeviceOrientation =>
 	width > height ? "landscape" : "portrait";

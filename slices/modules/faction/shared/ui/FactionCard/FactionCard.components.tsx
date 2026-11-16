@@ -4,19 +4,13 @@ import { View } from "react-native";
 import type { TextProps, ViewProps } from "react-native";
 
 import { Alegreya } from "@assets/fonts";
+import { Icon as BaseIcon, type IconProps } from "@modules/core/icon/shared/ui";
 import { GameText } from "@modules/core/theme/shared/ui/GameText";
 import { ThemeFactionFontIcon } from "@modules/core/theme/shared/ui/faction/ThemeFactionFontIcon";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import type { Faction } from "@shared/model";
 import type { PropsWithFaction } from "@shared/model/ui";
-import {
-	Icon as BaseIcon,
-	Button,
-	type ButtonProps,
-	type IconProps,
-	Row,
-	ScrollView,
-} from "@shared/ui";
+import { Button, type ButtonProps, Row, ScrollView } from "@shared/ui";
 import styled, { css } from "styled-components/native";
 import { FactionSVGPattern } from "../FactionSVGPattern";
 export type ElementWithFaction<T> = FC<T & PropsWithFaction>;

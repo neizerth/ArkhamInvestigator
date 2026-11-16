@@ -1,4 +1,4 @@
-import type { InvestigatorBoardNumericStat } from "@shared/model";
+import type { InvestigatorBoardNumericStat } from "../model";
 
 const baseIcons = {
 	health: "health",

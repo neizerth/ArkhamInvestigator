@@ -1,9 +1,10 @@
 import { CrimsonPro, EBGaramond, FZLiBian, SanCn } from "@assets/fonts";
 import { scenarioReferenceImage } from "@assets/images/game/reference";
 import { withLocale } from "@modules/core/i18n/shared/lib";
+import { Icon } from "@modules/core/icon/shared/ui";
 import { ReferenceTitle } from "@modules/mechanics/rules/base/shared/ui";
 import { color, size } from "@shared/config";
-import { Icon, ImageBackground } from "@shared/ui";
+import { ImageBackground } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 import { currentScenarioReferenceSize as refSize } from "../../config";

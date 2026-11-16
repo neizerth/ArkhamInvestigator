@@ -1,5 +1,5 @@
+import { Icon, StatIcon } from "@modules/core/icon/shared/ui";
 import { color } from "@shared/config";
-import { Icon, StatIcon } from "@shared/ui";
 import { Platform, View } from "react-native";
 import styled from "styled-components/native";
 import { RevealMenu } from "../RevealMenu";

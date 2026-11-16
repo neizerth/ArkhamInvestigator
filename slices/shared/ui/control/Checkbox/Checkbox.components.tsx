@@ -1,9 +1,9 @@
 import { Alegreya } from "@assets/fonts";
+import { Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import styled from "styled-components";
 import { color, size } from "../../../config";
 import { Text, TextView } from "../../content";
-import { Icon } from "../../game";
 import { Row } from "../../grid";
 
 export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`

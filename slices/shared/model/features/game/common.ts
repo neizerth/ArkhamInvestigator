@@ -1,6 +1,6 @@
-import type { InvestigatorImage } from "@shared/model";
 import type { InvestigatorSignature } from "arkham-investigator-data";
 import type { ImageRequireSource } from "react-native";
+import type { InvestigatorImage } from "../..";
 
 export type Faction =
 	| "neutral"

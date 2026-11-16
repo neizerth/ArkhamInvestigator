@@ -1,6 +1,6 @@
+import { IconNumber } from "@modules/core/icon/shared/ui";
 import { ClueStatBackground } from "@modules/core/theme/shared/ui";
 import { color, gameAssets } from "@shared/config";
-import { IconNumber } from "@shared/ui";
 import styled from "styled-components/native";
 import { VALUE_HEIGHT } from "../../config";
 

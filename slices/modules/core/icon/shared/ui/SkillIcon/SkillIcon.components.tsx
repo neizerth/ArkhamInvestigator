@@ -1,5 +1,5 @@
 import { color } from "@shared/config";
-import type { PropsWithSkill } from "@shared/model/ui";
+import type { PropsWithSkill } from "@shared/model";
 import type { FC } from "react";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";

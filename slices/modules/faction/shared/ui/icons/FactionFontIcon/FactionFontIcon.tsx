@@ -1,5 +1,5 @@
+import { Icon, type IconProps } from "@modules/core/icon/shared/ui";
 import type { PropsWithFaction } from "@shared/model";
-import { Icon, type IconProps } from "@shared/ui";
 import { useMemo } from "react";
 import {
 	type GetFactionColorProps,
