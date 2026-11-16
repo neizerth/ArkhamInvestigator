@@ -70,6 +70,7 @@ module.exports = {
           },
         },
       ],
+      "./plugins/withIosMinDeploymentTarget",
       [
         "expo-build-properties",
         {

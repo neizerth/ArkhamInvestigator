@@ -1,7 +1,7 @@
 {
 	"name": "arkham-investigator",
 	"main": "expo-router/entry",
-	"version": "2.17.1",
+	"version": "2.17.2",
 	"scripts": {
 		"start": "expo start",
 		"reset-project": "node ./scripts/reset-project.js",
@@ -29,7 +29,7 @@
 		"prebuild:android:dev": "MODE=development npm run prebuild -- -p android",
 		"prebuild:android": "npm run prebuild -- -p android",
 		"prebuild:ios": "npm run prebuild -- -p ios",
-		"eas:android": "npm run version:increment && npm run prebuild:android && eas build -p android",
+		"eas:android": "npm run version:increment && npm run prebuild:android && sh ./cli/eas-env.sh build -p android",
 		"eas:rustore": "npm run eas:android -- --profile rustore",
 		"build:modules": "./modules/build.sh",
 		"build": "npm run build:android && npm run build:ios",
@@ -38,7 +38,7 @@
 		"deploy:android": "npm run build:android && npm run submit:android",
 		"deploy:ios": "npm run build:ios && npm run submit:ios",
 		"deploy:rustore": "npm run build:rustore && npm run submit:rustore",
-		"build:ios": "npm run prebuild:ios && eas build -p ios --local --clear-cache --non-interactive",
+		"build:ios": "npm run eas:ios -- --local --clear-cache",
 		"postbuild:ios": "tsx ./cli/rename-build.ts ipa",
 		"postbuild:android": "tsx ./cli/rename-build.ts aab",
 		"postbuild:rustore": "tsx ./cli/rename-build.ts apk",
@@ -62,7 +62,8 @@
 		"e2e": "npm run e2e:android",
 		"e2e:android": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro --platform android ${E2E_DEVICE:+--device $E2E_DEVICE} test -e APP_ID=${APP_ID:-com.arkhaminvestigator.dev} e2e",
 		"e2e:ios": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro --platform ios ${E2E_DEVICE:+--device $E2E_DEVICE} test -e APP_ID=${APP_ID:-com.arkhaminvestigator.dev} e2e",
-		"e2e:icon": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro --platform ${E2E_PLATFORM:-android} ${E2E_DEVICE:+--device $E2E_DEVICE} test -e APP_ID=${APP_ID:-com.arkhaminvestigator.dev} e2e/flows/icon"
+		"e2e:icon": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro --platform ${E2E_PLATFORM:-android} ${E2E_DEVICE:+--device $E2E_DEVICE} test -e APP_ID=${APP_ID:-com.arkhaminvestigator.dev} e2e/flows/icon",
+		"eas:ios": "npm run version:increment && npm run prebuild:ios && sh ./cli/eas-env.sh build -p ios --non-interactive"
 	},
 	"jest": {
 		"preset": "jest-expo",

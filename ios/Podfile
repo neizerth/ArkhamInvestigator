@@ -50,6 +50,34 @@ target 'Investigator' do
       :ccache_enabled => podfile_properties['apple.ccacheEnabled'] == 'true',
     )
 
+    # force-min-ios-deployment-target
+    # Xcode 27 rejects pods with IPHONEOS_DEPLOYMENT_TARGET < 15.0
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.5'
+      end
+    end
+
+    # force-fmt-consteval-off
+    # fmt 11.0.2 (RN 0.79) fails Apple Clang consteval checks on Xcode 26.4+/27
+    fmt_base = File.join(__dir__, 'Pods/fmt/include/fmt/base.h')
+    if File.exist?(fmt_base)
+      text = File.read(fmt_base)
+      patched = text
+        .gsub(/^# define FMT_USE_CONSTEVAL 1$/, '# define FMT_USE_CONSTEVAL 0')
+        .gsub(
+          /#elif defined\(__apple_build_version__\) && __apple_build_version__ < 14000029L/,
+          '#elif defined(__apple_build_version__)'
+        )
+      File.write(fmt_base, patched) if patched != text
+    end
+    installer.pods_project.targets.each do |target|
+      next unless target.name == 'fmt'
+      target.build_configurations.each do |config|
+        config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'gnu++17'
+      end
+    end
+
     # This is necessary for Xcode 14, because it signs resource bundles by default
     # when building for devices.
     installer.target_installation_results.pod_target_installation_results
