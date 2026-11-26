@@ -1,12 +1,16 @@
 const pkg = require("./package.json");
 const { versionCode } = require("./app.version.json");
 
-const dev = process.env.MODE === "development";
+const dev =
+  process.env.MODE === "development" ||
+  process.env.EAS_BUILD_PROFILE === "development";
 // Install identity (Play/side-by-side). iOS bundle id + Android applicationId.
 const packageId = dev ? "com.arkhaminvestigator.dev" : "com.arkhaminvestigator";
 // Stable Android namespace / Java path — do not flip with MODE (avoids MainApplication churn).
 const androidPackage = "com.arkhaminvestigator";
 const name = dev ? "AI Dev" : "Investigator";
+// Dev launcher only for local/EAS developmentClient builds — never store IPA/AAB.
+const includeDevClient = dev;
 
 // EAS Update runtime id for the iPhone 7-capable freeze binary (SDK 55).
 // Later "57.0.0" on main. Do not ship store OTA against a mismatched native SDK.
@@ -23,6 +27,18 @@ module.exports = {
     userInterfaceStyle: "dark",
     newArchEnabled: true,
     runtimeVersion,
+    // Keep expo-dev-client in package.json for `MODE=development`, but do not
+    // autolink it into production / preview / rustore native binaries.
+    ...(!includeDevClient && {
+      autolinking: {
+        exclude: [
+          "expo-dev-client",
+          "expo-dev-launcher",
+          "expo-dev-menu",
+          "expo-dev-menu-interface",
+        ],
+      },
+    }),
     updates: {
       url: "https://u.expo.dev/5adfba1a-a202-4ecb-8450-1079290f35b8",
       checkAutomatically: "ON_LOAD",
@@ -113,7 +129,7 @@ module.exports = {
         },
       ],
       "expo-asset",
-      "expo-dev-client",
+      ...(includeDevClient ? ["expo-dev-client"] : []),
       "expo-sqlite",
       "expo-updates",
       [
