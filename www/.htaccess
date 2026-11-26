@@ -1,0 +1,29 @@
+# Apache — Universal Links + static site
+
+DirectoryIndex index.html
+
+# AASA must be application/json (Apple rejects wrong types / HTML wrappers)
+<IfModule mod_headers.c>
+  <Files "apple-app-site-association">
+    Header set Content-Type "application/json"
+  </Files>
+  <Files "assetlinks.json">
+    Header set Content-Type "application/json"
+  </Files>
+</IfModule>
+
+# Fallback if mod_headers Files match is finicky on some panels
+<IfModule mod_mime.c>
+  AddType application/json apple-app-site-association
+  AddType application/json .json
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Do not force trailing-slash / index rewrite on well-known
+  RewriteRule ^\.well-known/ - [L]
+
+  # Optional: serve AASA also at /apple-app-site-association (Apple legacy path)
+  RewriteRule ^apple-app-site-association$ /.well-known/apple-app-site-association [L]
+</IfModule>

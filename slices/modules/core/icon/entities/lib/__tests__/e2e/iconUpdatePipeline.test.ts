@@ -3,11 +3,11 @@
  */
 import { StoreIcons } from "@modules/core/icon/shared/lib";
 import type { ArkhamIcon } from "@shared/model";
-import * as FileSystem from "expo-file-system";
+import * as FileSystem from "expo-file-system/legacy";
 import { downloadIconAssets } from "../../downloadIconAssets";
 import { readCachedIconAssets } from "../../readCachedIconAssets";
 
-jest.mock("expo-file-system", () => ({
+jest.mock("expo-file-system/legacy", () => ({
 	documentDirectory: "file:///doc/",
 	makeDirectoryAsync: jest.fn(),
 	downloadAsync: jest.fn(),

@@ -26,6 +26,8 @@ export const routes = {
 	chaosBagReferenceView: r("/(modal)/chaos-bag/reference"),
 
 	chaosOddsPerformance: r("/diagnostics/chaos-odds"),
+	diagnosticsNfc: r("/diagnostics/nfc"),
+	diagnosticsBle: r("/diagnostics/ble"),
 
 	about: r("/static/about"),
 	support: r("/static/support"),

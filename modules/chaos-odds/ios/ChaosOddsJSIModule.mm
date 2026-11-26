@@ -222,11 +222,7 @@ RCT_EXPORT_METHOD(initialize)
 
 - (void)invalidate {
     NSLog(@"ChaosOddsJSIModule: invalidate called - cleaning up JSI bindings");
-    
-    // CRITICAL: Mark runtime as dead and clear task storage to prevent use-after-free
-    // This ensures pollResult will return null if called after Runtime destruction
-    facebook::jsi::chaosodds::functions::markRuntimeDead();
-    
+    // Synchronous JSI pattern: no async task storage to tear down.
     _bridge = nil;
 }
 

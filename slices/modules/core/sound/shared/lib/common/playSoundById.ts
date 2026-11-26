@@ -8,23 +8,25 @@ type Options = {
 	volume: number;
 };
 
+type ReleasablePlayer = {
+	remove: () => void;
+	release?: () => void;
+};
+
 export const playSoundById = async ({ soundId, volume }: Options) => {
 	const source = soundAssets[soundId];
 
 	const player = createAudioPlayer(source);
-	player.addListener("playbackStatusUpdate", ({ didJustFinish }) => {
-		if (!didJustFinish) {
-			return;
-		}
-		player.removeAllListeners("playbackStatusUpdate");
-		player.release();
-	});
 	player.volume = volume;
 
 	await player.seekTo(0);
 
-	const duration = player.duration * 1000;
+	const durationMs = Math.max(0, player.duration * 1000);
 	player.play();
 
-	await delay(duration);
+	await delay(durationMs);
+
+	const releasable = player as typeof player & ReleasablePlayer;
+	releasable.remove();
+	releasable.release?.();
 };

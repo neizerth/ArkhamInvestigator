@@ -5,7 +5,7 @@ import {
 } from "@modules/core/icon/shared/config";
 import { StoreIcons } from "@modules/core/icon/shared/lib";
 import type { ArkhamIcon } from "@shared/model";
-import * as FileSystem from "expo-file-system";
+import * as FileSystem from "expo-file-system/legacy";
 
 export const downloadIconAssets = async () => {
 	const paths = getIconFontPaths();

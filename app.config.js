@@ -2,8 +2,15 @@ const pkg = require("./package.json");
 const { versionCode } = require("./app.version.json");
 
 const dev = process.env.MODE === "development";
+// Install identity (Play/side-by-side). iOS bundle id + Android applicationId.
 const packageId = dev ? "com.arkhaminvestigator.dev" : "com.arkhaminvestigator";
+// Stable Android namespace / Java path — do not flip with MODE (avoids MainApplication churn).
+const androidPackage = "com.arkhaminvestigator";
 const name = dev ? "AI Dev" : "Investigator";
+
+// EAS Update runtime id for the iPhone 7-capable freeze binary (SDK 55).
+// Later "57.0.0" on main. Do not ship store OTA against a mismatched native SDK.
+const runtimeVersion = "55.0.0";
 
 module.exports = {
   expo: {
@@ -15,11 +22,27 @@ module.exports = {
     scheme: "inv",
     userInterfaceStyle: "dark",
     newArchEnabled: true,
+    runtimeVersion,
+    updates: {
+      url: "https://u.expo.dev/5adfba1a-a202-4ecb-8450-1079290f35b8",
+      checkAutomatically: "ON_LOAD",
+      fallbackToCacheTimeout: 0,
+    },
     ios: {
       supportsTablet: false,
       bundleIdentifier: packageId,
+      associatedDomains: [
+        "applinks:ahlcg.org",
+        "applinks:neizerth.github.io",
+      ],
       infoPlist: {
         ITSAppUsesNonExemptEncryption: false,
+        NFCReaderUsageDescription:
+          "Read and write NFC tags for game accessories and diagnostics.",
+        NSBluetoothAlwaysUsageDescription:
+          "Connect to remote NFC readers over Bluetooth.",
+        NSBluetoothPeripheralUsageDescription:
+          "Connect to remote NFC readers over Bluetooth.",
       },
     },
     androidNavigationBar: {
@@ -31,9 +54,39 @@ module.exports = {
         foregroundImage: "./assets/images/icon.png",
         backgroundColor: "#000",
       },
-      package: packageId,
+      package: androidPackage,
       versionCode,
       edgeToEdgeEnabled: true,
+      permissions: [
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.NFC",
+        "android.permission.ACCESS_FINE_LOCATION",
+      ],
+      intentFilters: [
+        {
+          action: "VIEW",
+          autoVerify: true,
+          category: ["BROWSABLE", "DEFAULT"],
+          data: [
+            { scheme: "https", host: "ahlcg.org", pathPrefix: "/inv" },
+          ],
+        },
+        {
+          action: "VIEW",
+          autoVerify: true,
+          category: ["BROWSABLE", "DEFAULT"],
+          data: [
+            {
+              scheme: "https",
+              host: "neizerth.github.io",
+              pathPrefix: "/ArkhamInvestigator",
+            },
+          ],
+        },
+      ],
     },
     web: {
       bundler: "metro",
@@ -60,6 +113,24 @@ module.exports = {
         },
       ],
       "expo-asset",
+      "expo-sqlite",
+      "expo-updates",
+      [
+        "react-native-ble-plx",
+        {
+          isBackgroundEnabled: false,
+          bluetoothAlwaysPermission:
+            "Allow $(PRODUCT_NAME) to connect to remote NFC readers over Bluetooth.",
+        },
+      ],
+      [
+        "react-native-nfc-manager",
+        {
+          nfcPermission:
+            "Allow $(PRODUCT_NAME) to read and write NFC tags for game accessories and diagnostics.",
+          includeNdefEntitlement: true,
+        },
+      ],
       [
         "react-native-edge-to-edge",
         {
@@ -71,6 +142,7 @@ module.exports = {
         },
       ],
       "./plugins/withIosMinDeploymentTarget",
+      "./plugins/withChaosOddsMainApplication",
       [
         "expo-build-properties",
         {
@@ -87,7 +159,9 @@ module.exports = {
           },
         },
       ],
-      "react-native-navigation-mode"
+      "react-native-navigation-mode",
+      // Late: override applicationId after Expo sets it from android.package.
+      ["./plugins/withAndroidApplicationId", { applicationId: packageId }],
     ],
     experiments: {
       typedRoutes: true,
@@ -99,6 +173,7 @@ module.exports = {
       eas: {
         projectId: "5adfba1a-a202-4ecb-8450-1079290f35b8",
       },
+      runtimeVersion,
     },
   },
 };

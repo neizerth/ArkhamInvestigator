@@ -1,0 +1,1 @@
+export { NfcDiagnosticsPage } from "./NfcDiagnosticsPage";

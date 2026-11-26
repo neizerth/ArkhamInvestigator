@@ -39,7 +39,6 @@ export const DiagnosticsPage = () => {
 	const ip = useAppSelector(selectIP);
 
 	const dispatch = useAppDispatch();
-
 	const goTo = usePage();
 
 	const clearCache = () => {
@@ -180,6 +179,22 @@ export const DiagnosticsPage = () => {
 								text={t`chaosOdds.performance.title`}
 								icon="meter"
 								onPress={goTo(routes.chaosOddsPerformance)}
+							/>
+						</C.Row>
+					</C.Section>
+					<C.Section title="Hardware">
+						<C.Row>
+							<C.Button
+								text="NFC"
+								icon="qrcode"
+								onPress={goTo(routes.diagnosticsNfc)}
+							/>
+						</C.Row>
+						<C.Row>
+							<C.Button
+								text="BLE"
+								icon="bluetooth"
+								onPress={goTo(routes.diagnosticsBle)}
 							/>
 						</C.Row>
 					</C.Section>

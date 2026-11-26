@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "34GWMQ49AW.com.arkhaminvestigator",
+        "paths": ["/inv", "/inv/*"]
+      }
+    ]
+  }
+}

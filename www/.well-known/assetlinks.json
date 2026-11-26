@@ -1,0 +1,12 @@
+[
+	{
+		"relation": ["delegate_permission/common.handle_all_urls"],
+		"target": {
+			"namespace": "android_app",
+			"package_name": "com.arkhaminvestigator",
+			"sha256_cert_fingerprints": [
+				"0B:74:30:23:BF:53:F2:F3:47:3E:6C:E4:BA:E2:9D:72:A1:E7:D6:74:29:BC:38:9A:1C:8C:0E:BC:A2:6C:2C:64"
+			]
+		}
+	}
+]

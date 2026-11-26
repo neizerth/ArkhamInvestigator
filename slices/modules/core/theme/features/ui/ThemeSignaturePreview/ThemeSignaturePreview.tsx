@@ -17,7 +17,10 @@ export const ThemeSignaturePreview = (props: ThemeSignaturePreviewProps) => {
 	}
 
 	const placeholderProps = pick(["size", "onPress", "style"], props);
-	const factionProps = omit(["style"], props);
+	const factionProps = omit(
+		["style", "pressRetentionOffset", "onBlur", "onFocus"],
+		props,
+	);
 
 	return (
 		<C.Placeholder {...placeholderProps}>

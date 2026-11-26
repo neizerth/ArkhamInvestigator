@@ -6,6 +6,9 @@ node_modules/
 # Cursor
 .cursor/
 
+# Local planning docs (not for remote yet)
+docs/plans/
+
 # VS Code / Cursor local settings
 .vscode/settings.json
 

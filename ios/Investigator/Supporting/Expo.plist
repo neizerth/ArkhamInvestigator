@@ -5,8 +5,12 @@
     <key>EXUpdatesCheckOnLaunch</key>
     <string>ALWAYS</string>
     <key>EXUpdatesEnabled</key>
-    <false/>
+    <true/>
     <key>EXUpdatesLaunchWaitMs</key>
     <integer>0</integer>
+    <key>EXUpdatesRuntimeVersion</key>
+    <string>55.0.0</string>
+    <key>EXUpdatesURL</key>
+    <string>https://u.expo.dev/5adfba1a-a202-4ecb-8450-1079290f35b8</string>
   </dict>
 </plist>
