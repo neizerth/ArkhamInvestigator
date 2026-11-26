@@ -113,6 +113,7 @@ module.exports = {
         },
       ],
       "expo-asset",
+      "expo-dev-client",
       "expo-sqlite",
       "expo-updates",
       [

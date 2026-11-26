@@ -17,6 +17,8 @@ export const NfcDiagnosticsPage = () => {
 	useEffect(() => {
 		return () => {
 			requestIdRef.current += 1;
+			// Fire cancel so an in-flight requestTechnology unblocks; nfcSession
+			// waits out any overlapping invalidate before the next scan/write.
 			void cancelNfcSession();
 		};
 	}, []);
