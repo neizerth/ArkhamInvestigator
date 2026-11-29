@@ -1,0 +1,1 @@
+export { MotionDiagnosticsPage } from "./MotionDiagnosticsPage";

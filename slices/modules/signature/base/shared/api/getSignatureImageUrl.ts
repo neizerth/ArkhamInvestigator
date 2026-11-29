@@ -1,4 +1,4 @@
-import { ASSET_URL, HAVE_AVIF_SUPPORT } from "@shared/config";
+import { HAVE_AVIF_SUPPORT, getAssetUrl } from "@shared/config";
 import { documentDirectory } from "expo-file-system/legacy";
 import type { SignatureImageType } from "../model";
 
@@ -15,7 +15,7 @@ export const getSignatureImageUrl = ({
 	type,
 	grayscale = false,
 	pathType = "storage",
-	baseUrl = ASSET_URL,
+	baseUrl = getAssetUrl(),
 }: GetSignatureImageUrlOptions) => {
 	const colorType = grayscale ? "/grayscale" : "";
 	const format = HAVE_AVIF_SUPPORT ? "avif" : "webp";

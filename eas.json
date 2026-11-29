@@ -37,6 +37,10 @@
 	},
 	"submit": {
 		"production": {
+			"android": {
+				"track": "beta",
+				"releaseStatus": "completed"
+			},
 			"ios": {
 				"ascAppId": "6753330970",
 				"appleTeamId": "34GWMQ49AW",

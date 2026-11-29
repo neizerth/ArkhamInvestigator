@@ -12,5 +12,5 @@ export const loadIconFont = ({ fontFamily, uri }: LoadIconFontOptions) =>
 	loadFont({
 		fontFamily,
 		uri,
-		fallbackUri: remoteIconFontUri,
+		fallbackUri: remoteIconFontUri(),
 	});

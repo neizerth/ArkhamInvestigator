@@ -1,0 +1,71 @@
+diff --git a/node_modules/react-native-reanimated/android/CMakeLists.txt b/node_modules/react-native-reanimated/android/CMakeLists.txt
+index d4731e6..0dcaf2f 100644
+--- a/node_modules/react-native-reanimated/android/CMakeLists.txt
++++ b/node_modules/react-native-reanimated/android/CMakeLists.txt
+@@ -82,11 +82,42 @@ endif()
+ 
+ add_library(worklets SHARED IMPORTED)
+ 
++# EAS local on macOS often configures CMake with REACT_NATIVE_WORKLETS_DIR inside the
++# ephemeral workdir while ninja runs against host node_modules/.cxx. Search both the
++# Gradle-provided root and the sibling package next to reanimated.
++get_filename_component(_REANIMATED_NM "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
++# Prefer the package beside reanimated (host node_modules) over the Gradle-provided
++# path, which under EAS local may point at an ephemeral workdir ninja cannot read.
++set(_WORKLETS_ROOTS
++  "${_REANIMATED_NM}/react-native-worklets"
++  "${REACT_NATIVE_WORKLETS_DIR}"
++)
++
++set(_WORKLETS_SO "")
++foreach(_root ${_WORKLETS_ROOTS})
++  set(_prefab "${_root}/android/build/intermediates/prefab_package/${BUILD_TYPE}/prefab/modules/worklets/libs/android.${ANDROID_ABI}/libworklets.so")
++  set(_cmake "${_root}/android/build/intermediates/cmake/${BUILD_TYPE}/obj/${ANDROID_ABI}/libworklets.so")
++  if(EXISTS "${_prefab}")
++    set(_WORKLETS_SO "${_prefab}")
++    break()
++  elseif(EXISTS "${_cmake}")
++    set(_WORKLETS_SO "${_cmake}")
++    break()
++  endif()
++endforeach()
++
++# Configure may run before worklets finishes — default to sibling prefab path.
++if(_WORKLETS_SO STREQUAL "")
++  set(_WORKLETS_SO "${_REANIMATED_NM}/react-native-worklets/android/build/intermediates/prefab_package/${BUILD_TYPE}/prefab/modules/worklets/libs/android.${ANDROID_ABI}/libworklets.so")
++endif()
++
++message(STATUS "[Reanimated] linking worklets from ${_WORKLETS_SO}")
++
+ set_target_properties(
+   worklets
+   PROPERTIES
+     IMPORTED_LOCATION
+-    "${REACT_NATIVE_WORKLETS_DIR}/android/build/intermediates/cmake/${BUILD_TYPE}/obj/${ANDROID_ABI}/libworklets.so"
++    "${_WORKLETS_SO}"
+ )
+ 
+ set_target_properties(reanimated PROPERTIES LINKER_LANGUAGE CXX)
+diff --git a/node_modules/react-native-reanimated/android/build.gradle b/node_modules/react-native-reanimated/android/build.gradle
+index 86bace7..66f381c 100644
+--- a/node_modules/react-native-reanimated/android/build.gradle
++++ b/node_modules/react-native-reanimated/android/build.gradle
+@@ -350,7 +350,16 @@ if (project != rootProject) {
+     evaluationDependsOn(":react-native-worklets")
+ 
+     afterEvaluate {
+-        tasks.getByName("externalNativeBuildDebug").dependsOn(findProject(":react-native-worklets").tasks.getByName("externalNativeBuildDebug"))
+-        tasks.getByName("externalNativeBuildRelease").dependsOn(findProject(":react-native-worklets").tasks.getByName("externalNativeBuildRelease"))
++        def worklets = findProject(":react-native-worklets")
++        // Link against prefab .so — wait for prefab package, not only native build
++        // (AGP 8 may omit intermediates/cmake/.../libworklets.so).
++        tasks.getByName("externalNativeBuildDebug").dependsOn(
++                worklets.tasks.getByName("externalNativeBuildDebug"),
++                worklets.tasks.getByName("prefabDebugPackage")
++        )
++        tasks.getByName("externalNativeBuildRelease").dependsOn(
++                worklets.tasks.getByName("externalNativeBuildRelease"),
++                worklets.tasks.getByName("prefabReleasePackage")
++        )
+     }
+ }

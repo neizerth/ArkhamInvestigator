@@ -1,8 +1,8 @@
 import axios from "axios";
-import { INVESTIGATORS_API_URL } from "../config";
+import { getInvestigatorsApiUrl } from "../config";
 
-console.log("INVESTIGATORS_API_URL", INVESTIGATORS_API_URL);
+console.log("INVESTIGATORS_API_URL", getInvestigatorsApiUrl());
 
 export const dataAPI = axios.create({
-	baseURL: INVESTIGATORS_API_URL,
+	baseURL: getInvestigatorsApiUrl(),
 });

@@ -10,6 +10,8 @@ import {
 import { seconds } from "@shared/lib";
 import type { ReturnAwaited } from "@shared/model";
 import { put, retry, select, takeEvery } from "redux-saga/effects";
+import { setAssetRemoteHosts, setDataRemoteHosts } from "../contentHost";
+import { setOtaRemoteHosts } from "../otaHost";
 import { updateAppInfo } from "../updateAppInfo";
 import {
 	appUpdatesCheckFailed,
@@ -31,6 +33,10 @@ function* worker({ payload }: ReturnType<typeof checkAppUpdates>) {
 		);
 
 		const { minClientVersion } = data;
+
+		yield put(setOtaRemoteHosts(data.ota_hosts ?? []));
+		yield put(setDataRemoteHosts(data.data_hosts ?? []));
+		yield put(setAssetRemoteHosts(data.asset_hosts ?? []));
 
 		const outdated = isOutdatedAppVersion(minClientVersion);
 

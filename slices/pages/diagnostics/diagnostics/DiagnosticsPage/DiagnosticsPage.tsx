@@ -197,6 +197,29 @@ export const DiagnosticsPage = () => {
 								onPress={goTo(routes.diagnosticsBle)}
 							/>
 						</C.Row>
+						<C.Row>
+							<C.Button
+								text="Motion"
+								icon="meter"
+								onPress={goTo(routes.diagnosticsMotion)}
+							/>
+						</C.Row>
+						<C.Row>
+							<C.Button
+								text="Proximity"
+								icon="meter"
+								onPress={goTo(routes.diagnosticsProximity)}
+							/>
+						</C.Row>
+					</C.Section>
+					<C.Section title={t`ota.title`}>
+						<C.Row>
+							<C.Button
+								text={t`ota.open`}
+								icon="reply"
+								onPress={goTo(routes.diagnosticsOta)}
+							/>
+						</C.Row>
 					</C.Section>
 				</C.Content>
 			</C.Container>

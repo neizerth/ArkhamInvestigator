@@ -6,6 +6,7 @@ import { defaultTheme } from "../../config/theme";
 import type { Theme } from "../../model";
 
 const artworkUrl = Platform.OS === "ios" ? null : ASSET_URL;
+// iOS keeps asset host unset by default.
 
 export type ThemeState = {
 	theme: Theme;

@@ -1,11 +1,11 @@
 import * as KeepAwake from "expo-keep-awake";
 
 import { setKeepAwakeEnabled } from "@modules/core/device/shared/lib";
-import { call, put, takeEvery } from "redux-saga/effects";
+import { call, put, takeLatest } from "redux-saga/effects";
 import { keepAwakeChanged, setKeepAwake } from "./setKeepAwake";
 
 function* worker({ payload }: ReturnType<typeof setKeepAwake>) {
-	const available = KeepAwake.isAvailableAsync();
+	const available: boolean = yield call(KeepAwake.isAvailableAsync);
 	if (!available) {
 		return;
 	}
@@ -20,5 +20,6 @@ function* worker({ payload }: ReturnType<typeof setKeepAwake>) {
 }
 
 export function* setKeepAwakeSaga() {
-	yield takeEvery(setKeepAwake.match, worker);
+	// takeLatest: avoid stop()→true racing start()→false and re-setting FLAG_KEEP_SCREEN_ON.
+	yield takeLatest(setKeepAwake.match, worker);
 }

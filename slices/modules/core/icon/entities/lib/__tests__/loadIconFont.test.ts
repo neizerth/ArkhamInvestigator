@@ -1,5 +1,4 @@
 import { loadFont } from "@modules/core/assets/base/shared/lib";
-import { remoteIconFontUri } from "@modules/core/icon/shared/config";
 import { loadIconFont } from "../loadIconFont";
 
 jest.mock("@modules/core/assets/base/shared/lib", () => ({
@@ -7,7 +6,7 @@ jest.mock("@modules/core/assets/base/shared/lib", () => ({
 }));
 
 jest.mock("@modules/core/icon/shared/config", () => ({
-	remoteIconFontUri: "https://example.com/fonts/icons.ttf",
+	remoteIconFontUri: () => "https://example.com/fonts/icons.ttf",
 }));
 
 const loadFontMock = loadFont as jest.MockedFunction<typeof loadFont>;
@@ -27,7 +26,7 @@ describe("loadIconFont", () => {
 		expect(loadFontMock).toHaveBeenCalledWith({
 			fontFamily: "ArkhamIcons_42",
 			uri: "file:///doc/fonts/ArkhamIcons.ttf",
-			fallbackUri: remoteIconFontUri,
+			fallbackUri: "https://example.com/fonts/icons.ttf",
 		});
 	});
 });

@@ -14,8 +14,8 @@ jest.mock("@modules/core/icon/shared/config", () => ({
 		dir: "file:///doc/fonts/",
 		font: "file:///doc/fonts/ArkhamIcons.ttf",
 	}),
-	remoteIconFontUri: "https://example.com/fonts/icons.ttf",
-	remoteIconJsonUri: "https://example.com/icons.json",
+	remoteIconFontUri: () => "https://example.com/fonts/icons.ttf",
+	remoteIconJsonUri: () => "https://example.com/icons.json",
 }));
 
 jest.mock("@modules/core/icon/shared/lib", () => ({

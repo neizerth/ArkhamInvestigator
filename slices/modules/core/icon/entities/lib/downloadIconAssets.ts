@@ -15,8 +15,8 @@ export const downloadIconAssets = async () => {
 	});
 
 	const [fontResult, jsonResponse] = await Promise.all([
-		FileSystem.downloadAsync(remoteIconFontUri, paths.font),
-		fetch(remoteIconJsonUri),
+		FileSystem.downloadAsync(remoteIconFontUri(), paths.font),
+		fetch(remoteIconJsonUri()),
 	]);
 
 	if (fontResult.status !== 200) {

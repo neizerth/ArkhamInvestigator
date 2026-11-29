@@ -1,0 +1,1 @@
+export { formatMotionStatus } from "./formatSeatHint";

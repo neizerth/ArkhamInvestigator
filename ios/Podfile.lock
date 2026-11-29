@@ -325,6 +325,8 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
+  - ExpoSensors (55.0.19):
+    - ExpoModulesCore
   - ExpoSharing (55.0.25):
     - ExpoModulesCore
   - ExpoSplashScreen (55.0.25):
@@ -429,6 +431,8 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
+  - ProximityScreen (1.0.0):
+    - ExpoModulesCore
   - RCT-Folly (2024.11.18.00):
     - boost
     - DoubleConversion
@@ -3652,6 +3656,7 @@ DEPENDENCIES:
   - ExpoModulesJSI (from `../node_modules/expo/node_modules/expo-modules-core`)
   - ExpoRouter (from `../node_modules/expo-router/ios`)
   - ExpoScreenOrientation (from `../node_modules/expo-screen-orientation/ios`)
+  - ExpoSensors (from `../node_modules/expo-sensors/ios`)
   - ExpoSharing (from `../node_modules/expo-sharing/ios`)
   - ExpoSplashScreen (from `../node_modules/expo-splash-screen/ios`)
   - ExpoSQLite (from `../node_modules/expo-sqlite/ios`)
@@ -3668,6 +3673,7 @@ DEPENDENCIES:
   - Grayscale (from `../modules/grayscale/ios`)
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
   - NavigationMode (from `../node_modules/react-native-navigation-mode`)
+  - ProximityScreen (from `../modules/proximity-screen/ios`)
   - RCT-Folly (from `../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)
   - RCTDeprecation (from `../node_modules/react-native/ReactApple/Libraries/RCTFoundation/RCTDeprecation`)
   - RCTRequired (from `../node_modules/react-native/Libraries/Required`)
@@ -3839,6 +3845,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-router/ios"
   ExpoScreenOrientation:
     :path: "../node_modules/expo-screen-orientation/ios"
+  ExpoSensors:
+    :path: "../node_modules/expo-sensors/ios"
   ExpoSharing:
     :path: "../node_modules/expo-sharing/ios"
   ExpoSplashScreen:
@@ -3872,6 +3880,8 @@ EXTERNAL SOURCES:
     :tag: hermes-v0.14.1
   NavigationMode:
     :path: "../node_modules/react-native-navigation-mode"
+  ProximityScreen:
+    :path: "../modules/proximity-screen/ios"
   RCT-Folly:
     :podspec: "../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec"
   RCTDeprecation:
@@ -4086,6 +4096,7 @@ SPEC CHECKSUMS:
   ExpoModulesJSI: 20bf63d1796a4b104eb339ca56bd7ed7cb77017e
   ExpoRouter: d606824355c288ac18492641c326b571a16762de
   ExpoScreenOrientation: 9d30a59467815ceb48bb6b9901f2c29ebf8c0247
+  ExpoSensors: 54a9a139bbfadefe0d2c45e8b1ce566a1917a273
   ExpoSharing: 5815b9ca5edf0d200adf2a9d9e703de2bf3aec08
   ExpoSplashScreen: b7c56a0ae848fb5e34c6217255a5ac211ffa261a
   ExpoSQLite: 701087e311e8a75ccb751b40b120ae12cd8ddc42
@@ -4106,6 +4117,7 @@ SPEC CHECKSUMS:
   libwebp: af5937a13536ef73f3784d69cc342b98961acf33
   MultiplatformBleAdapter: b1fddd0d499b96b607e00f0faa8e60648343dc1d
   NavigationMode: 6741eca5f75f388440c65fdb365247a3c0e8f156
+  ProximityScreen: 0bcab69a8ea59ce376aeac427f6d49d639877b25
   RCT-Folly: b29feb752b08042c62badaef7d453f3bb5e6ae23
   RCTDeprecation: f05668eea7b0e209e77e8ab1dc6a5e3b342f6f65
   RCTRequired: c1ddbcb9ab4d51c36bda2a96556d064cb8825357

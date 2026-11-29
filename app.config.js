@@ -15,6 +15,13 @@ const includeDevClient = dev;
 // EAS Update runtime id for the iPhone 7-capable freeze binary (SDK 55).
 // Later "57.0.0" on main. Do not ship store OTA against a mismatched native SDK.
 const runtimeVersion = "55.0.0";
+const defaultUpdateUrl =
+  "https://u.expo.dev/5adfba1a-a202-4ecb-8450-1079290f35b8";
+const otaHosts = (process.env.EXPO_PUBLIC_OTA_HOSTS ?? "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+const updatesUrl = otaHosts[0] || defaultUpdateUrl;
 
 module.exports = {
   expo: {
@@ -40,13 +47,21 @@ module.exports = {
       },
     }),
     updates: {
-      url: "https://u.expo.dev/5adfba1a-a202-4ecb-8450-1079290f35b8",
-      checkAutomatically: "ON_LOAD",
+      url: updatesUrl,
+      // Runtime Auto/Manual is JS-driven; native must not auto-check on load.
+      checkAutomatically: "NEVER",
       fallbackToCacheTimeout: 0,
+      // Required for Updates.setUpdateURLAndRequestHeadersOverride (multi-host).
+      disableAntiBrickingMeasures: true,
+      requestHeaders: {
+        "expo-channel-name": "production",
+      },
     },
     ios: {
       supportsTablet: false,
       bundleIdentifier: packageId,
+      // Keep in sync with android.versionCode (app.version.json) for ASC uniqueness.
+      buildNumber: String(versionCode),
       associatedDomains: [
         "applinks:ahlcg.org",
         "applinks:neizerth.github.io",
@@ -59,11 +74,10 @@ module.exports = {
           "Connect to remote NFC readers over Bluetooth.",
         NSBluetoothPeripheralUsageDescription:
           "Connect to remote NFC readers over Bluetooth.",
+        // DeviceMotion / future seat-from-tilt OTA — Accelerometer alone is fine without this.
+        NSMotionUsageDescription:
+          "Detect phone tilt on the table to select the active player.",
       },
-    },
-    androidNavigationBar: {
-      visible: "sticky-immersive",
-      backgroundColor: "#00000000"
     },
     android: {
       adaptiveIcon: {
@@ -72,7 +86,6 @@ module.exports = {
       },
       package: androidPackage,
       versionCode,
-      edgeToEdgeEnabled: true,
       permissions: [
         "android.permission.BLUETOOTH",
         "android.permission.BLUETOOTH_ADMIN",
@@ -81,6 +94,10 @@ module.exports = {
         "android.permission.NFC",
         "android.permission.ACCESS_FINE_LOCATION",
       ],
+      // expo-sensors (Pedometer/DeviceMotion) merges this in; we only use
+      // Accelerometer for table-tilt seat pick — avoid Play "health app" policy.
+      blockedPermissions: ["android.permission.ACTIVITY_RECOGNITION"],
+
       intentFilters: [
         {
           action: "VIEW",
@@ -145,7 +162,8 @@ module.exports = {
         {
           nfcPermission:
             "Allow $(PRODUCT_NAME) to read and write NFC tags for game accessories and diagnostics.",
-          includeNdefEntitlement: true,
+          // TAG only — NDEF in readersession.formats is rejected by ASC (ITMS-90778) on SDK 26+
+          includeNdefEntitlement: false,
         },
       ],
       [
@@ -159,6 +177,7 @@ module.exports = {
         },
       ],
       "./plugins/withIosMinDeploymentTarget",
+      "./plugins/withAndroidGradleMemory",
       "./plugins/withChaosOddsMainApplication",
       [
         "expo-build-properties",

@@ -1,5 +1,5 @@
-import { setStyle } from "expo-navigation-bar";
 import { Platform } from "react-native";
+import { SystemBars } from "react-native-edge-to-edge";
 import { call, takeEvery } from "redux-saga/effects";
 import { setNavigationBarStyle } from "./setNavigationBarStyle";
 
@@ -7,8 +7,7 @@ function* worker({ payload }: ReturnType<typeof setNavigationBarStyle>) {
 	if (Platform.OS !== "android") {
 		return;
 	}
-	console.log("setting navigation bar style", payload);
-	yield call(setStyle, payload);
+	yield call(SystemBars.setStyle, { navigationBar: payload });
 }
 
 export function* setNavigationBarStyleSaga() {

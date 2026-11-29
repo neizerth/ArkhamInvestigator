@@ -9,7 +9,8 @@ export type DeviceState = {
 };
 
 const initialState: DeviceState = {
-	keepAwakeEnabled: false,
+	// Default on for tabletop play; user toggle in Settings is persisted.
+	keepAwakeEnabled: true,
 	navbarHeight: 0,
 	navigationMode: null,
 };

@@ -1,5 +1,5 @@
-import { API_URL } from "@shared/config";
+import { getApiUrl } from "@shared/config";
 
-export const remoteIconFontUri = `${API_URL}/fonts/icons.ttf`;
+export const remoteIconFontUri = () => `${getApiUrl()}/fonts/icons.ttf`;
 
-export const remoteIconJsonUri = `${API_URL}/icons.json`;
+export const remoteIconJsonUri = () => `${getApiUrl()}/icons.json`;

@@ -28,6 +28,9 @@ export const routes = {
 	chaosOddsPerformance: r("/diagnostics/chaos-odds"),
 	diagnosticsNfc: r("/diagnostics/nfc"),
 	diagnosticsBle: r("/diagnostics/ble"),
+	diagnosticsMotion: r("/diagnostics/motion"),
+	diagnosticsProximity: r("/diagnostics/proximity"),
+	diagnosticsOta: r("/diagnostics/ota"),
 
 	about: r("/static/about"),
 	support: r("/static/support"),

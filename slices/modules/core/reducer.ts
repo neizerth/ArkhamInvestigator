@@ -1,3 +1,5 @@
+import { contentHostReducer } from "./app/entities/contentHost";
+import { otaHostReducer } from "./app/entities/otaHost";
 import { assetsDownloaderReducer } from "./assets/asset-downloader/shared/lib";
 import { assetsReducer } from "./assets/base/shared/lib";
 import { downloadQueueReducer } from "./assets/download-queue/shared/lib";
@@ -26,4 +28,6 @@ export const coreModulesReducer = {
 	...themeReducer,
 	...networkReducer,
 	...iconReducer,
+	...otaHostReducer,
+	...contentHostReducer,
 };

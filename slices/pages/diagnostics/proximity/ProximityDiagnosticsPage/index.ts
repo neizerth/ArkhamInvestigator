@@ -1,0 +1,1 @@
+export { ProximityDiagnosticsPage } from "./ProximityDiagnosticsPage";

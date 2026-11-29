@@ -3,7 +3,9 @@ import { selectExternalImagesReady } from "@modules/core/assets/base/shared/lib"
 import { useAssetImageProgress } from "@modules/core/assets/base/shared/lib/hooks";
 import { selectArtworksEnabled } from "@modules/core/theme/shared/lib";
 import { useAppSelector } from "@shared/lib";
+import * as Updates from "expo-updates";
 import { useEffect, useState } from "react";
+import { selectOtaDownloading } from "../../../entities/otaHost";
 
 const getProgress = (local: number, external: number) => {
 	return Math.round(0.2 * local + 0.8 * external);
@@ -12,6 +14,8 @@ const getProgress = (local: number, external: number) => {
 export const useAppLoaderProgress = () => {
 	const local = useAssetImageProgress();
 	const external = useAssetDownloadProgress();
+	const { isDownloading, downloadProgress } = Updates.useUpdates();
+	const otaDownloading = useAppSelector(selectOtaDownloading);
 
 	const externalImagesReady = useAppSelector(selectExternalImagesReady);
 	const artworksEnabled = useAppSelector(selectArtworksEnabled);
@@ -25,6 +29,10 @@ export const useAppLoaderProgress = () => {
 		}
 	}, [external.progress, imagesReady, local.progress]);
 
+	if (isDownloading || otaDownloading) {
+		return Math.round((downloadProgress ?? 0) * 100);
+	}
+
 	if (!artworksEnabled) {
 		return local.progress;
 	}
@@ -37,4 +45,10 @@ export const useAppLoaderProgress = () => {
 	const scaledProgress = progress + (100 - progress) * (local.progress / 100);
 
 	return Math.round(scaledProgress);
+};
+
+export const useOtaDownloadActive = () => {
+	const { isDownloading } = Updates.useUpdates();
+	const otaDownloading = useAppSelector(selectOtaDownloading);
+	return isDownloading || otaDownloading;
 };
