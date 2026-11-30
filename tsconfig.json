@@ -19,5 +19,10 @@
 		".expo/types/**/*.ts",
 		"expo-env.d.ts",
 		"petrovich.d.ts"
+	],
+	"exclude": [
+		"node_modules",
+		"dist",
+		"infra/ota"
 	]
 }
