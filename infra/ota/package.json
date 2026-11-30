@@ -1,0 +1,23 @@
+{
+  "name": "@arkham-investigator/ota-infra",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "publish": "node ./publish.mjs",
+    "publish:calvin": "node ./calvin/publish.mjs",
+    "publish:rex": "node ./rex/publish.mjs",
+    "promote": "node ./promote.mjs",
+    "promote:calvin": "node ./calvin/promote.mjs",
+    "promote:rex": "node ./rex/promote.mjs",
+    "prune": "node ./prune.mjs",
+    "prune:calvin": "node ./calvin/prune.mjs",
+    "prune:rex": "node ./rex/prune.mjs",
+    "deploy:rex": "bash ./rex/deploy.sh",
+    "worker:dev": "npm --prefix ./calvin/worker run dev",
+    "worker:deploy:calvin": "npm --prefix ./calvin/worker run deploy:calvin"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.901.0"
+  }
+}

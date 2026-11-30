@@ -43,6 +43,27 @@ class ProximityScreenModule : Module(), SensorEventListener {
   private var lastEmitAt = 0L
   private val mainHandler = Handler(Looper.getMainLooper())
   private val reClearKeepScreenOn = Runnable { clearKeepScreenOn() }
+  private val unblankRetryShort = Runnable {
+    runOnUiThread { activity ->
+      overlay?.let { view ->
+        removeOverlayView(activity, view)
+        overlay = null
+      }
+      restoreBrightness(activity)
+    }
+  }
+  private val unblankRetryLong = Runnable {
+    runOnUiThread { activity ->
+      overlay?.let { view ->
+        removeOverlayView(activity, view)
+        overlay = null
+      }
+      restoreBrightness(activity)
+      if (!near) {
+        emitProximity(force = true)
+      }
+    }
+  }
 
   override fun definition() = ModuleDefinition {
     Name("ProximityScreen")
@@ -191,6 +212,8 @@ class ProximityScreenModule : Module(), SensorEventListener {
 
   private fun deactivateInternal() {
     mainHandler.removeCallbacks(reClearKeepScreenOn)
+    mainHandler.removeCallbacks(unblankRetryShort)
+    mainHandler.removeCallbacks(unblankRetryLong)
     if (!activated && wakeLock == null && !dimmed && overlay == null) return
     sensorManager?.unregisterListener(this)
     releaseProximityLock()
@@ -240,6 +263,8 @@ class ProximityScreenModule : Module(), SensorEventListener {
   }
 
   private fun blankScreen() {
+    mainHandler.removeCallbacks(unblankRetryShort)
+    mainHandler.removeCallbacks(unblankRetryLong)
     runOnUiThread { activity ->
       val window = activity.window ?: return@runOnUiThread
       if (!dimmed) {
@@ -253,8 +278,12 @@ class ProximityScreenModule : Module(), SensorEventListener {
 
       val view = View(activity).apply {
         setBackgroundColor(Color.BLACK)
-        isClickable = true
-        isFocusable = true
+        // Exclude from a11y tree — removing mid-traversal crashes HyperOS:
+        // IllegalArgumentException: parameter must be a descendant of this view
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        isClickable = false
+        isFocusable = false
+        isFocusableInTouchMode = false
       }
       val token = window.attributes.token ?: window.decorView.windowToken
       val lp = WindowManager.LayoutParams(
@@ -262,10 +291,10 @@ class ProximityScreenModule : Module(), SensorEventListener {
         WindowManager.LayoutParams.MATCH_PARENT,
         WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
         WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+          WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
           WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
           WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-          WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
-          WindowManager.LayoutParams.FLAG_FULLSCREEN,
+          WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
         PixelFormat.OPAQUE
       ).apply {
         this.token = token
@@ -295,29 +324,53 @@ class ProximityScreenModule : Module(), SensorEventListener {
     }
   }
 
-  private fun unblankScreen() {
-    runOnUiThread { activity ->
-      val window = activity.window ?: return@runOnUiThread
-      overlay?.let { view ->
-        try {
-          activity.windowManager.removeViewImmediate(view)
-        } catch (_: Exception) {
-          try {
-            (view.parent as? android.view.ViewGroup)?.removeView(view)
-          } catch (_: Exception) {
-            // ignore
-          }
-        }
+  private fun removeOverlayView(activity: Activity, view: View) {
+    // Hide first so a11y stops walking this node, then detach on next frame.
+    try {
+      view.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+      view.visibility = View.GONE
+    } catch (_: Exception) {
+      // ignore
+    }
+    view.post {
+      try {
+        activity.windowManager.removeViewImmediate(view)
+        return@post
+      } catch (_: Exception) {
+        // fall through — may have been added to content
       }
-      overlay = null
-      if (dimmed) {
-        val params = window.attributes
-        params.screenBrightness = savedBrightness
-        window.attributes = params
-        dimmed = false
-        savedBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+      try {
+        (view.parent as? android.view.ViewGroup)?.removeView(view)
+      } catch (_: Exception) {
+        // ignore
       }
     }
+  }
+
+  private fun restoreBrightness(activity: Activity) {
+    val window = activity.window ?: return
+    if (!dimmed) return
+    val params = window.attributes
+    params.screenBrightness = savedBrightness
+    window.attributes = params
+    dimmed = false
+    savedBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+  }
+
+  private fun unblankScreen() {
+    mainHandler.removeCallbacks(unblankRetryShort)
+    mainHandler.removeCallbacks(unblankRetryLong)
+    runOnUiThread { activity ->
+      overlay?.let { view ->
+        removeOverlayView(activity, view)
+      }
+      overlay = null
+      restoreBrightness(activity)
+    }
+    // After PROXIMITY_SCREEN_OFF wake, the first unblank can race the window
+    // coming back — retry so we don't leave a black overlay / zero brightness.
+    mainHandler.postDelayed(unblankRetryShort, 120)
+    mainHandler.postDelayed(unblankRetryLong, 400)
   }
 
   private fun runOnUiThread(block: (Activity) -> Unit) {

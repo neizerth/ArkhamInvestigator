@@ -3,14 +3,21 @@
 <plist version="1.0">
   <dict>
     <key>EXUpdatesCheckOnLaunch</key>
-    <string>ALWAYS</string>
+    <string>NEVER</string>
+    <key>EXUpdatesDisableAntiBrickingMeasures</key>
+    <true/>
     <key>EXUpdatesEnabled</key>
     <true/>
     <key>EXUpdatesLaunchWaitMs</key>
     <integer>0</integer>
+    <key>EXUpdatesRequestHeaders</key>
+    <dict>
+      <key>expo-channel-name</key>
+      <string>production</string>
+    </dict>
     <key>EXUpdatesRuntimeVersion</key>
     <string>55.0.0</string>
     <key>EXUpdatesURL</key>
-    <string>https://u.expo.dev/5adfba1a-a202-4ecb-8450-1079290f35b8</string>
+    <string>https://ota-calvin.ahlcg.org</string>
   </dict>
 </plist>

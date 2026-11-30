@@ -1,0 +1,26 @@
+name = "ota-calvin"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+workers_dev = false
+
+[vars]
+DEFAULT_CHANNEL = "production"
+DEFAULT_RUNTIME = "55.0.0"
+ORIGIN_NAME = "unset"
+
+# Primary only: Cloudflare is unreachable for many RU clients, so the RU
+# origin (ota-rex) is NOT hosted here — see infra/ota/rex/.
+[env.calvin]
+name = "ota-calvin"
+routes = [
+  { pattern = "ota-calvin.ahlcg.org/*", zone_name = "ahlcg.org" }
+]
+
+[env.calvin.vars]
+ORIGIN_NAME = "calvin"
+DEFAULT_CHANNEL = "production"
+DEFAULT_RUNTIME = "55.0.0"
+
+[[env.calvin.r2_buckets]]
+binding = "OTA_BUCKET"
+bucket_name = "ota-calvin"

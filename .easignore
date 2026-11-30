@@ -1,7 +1,13 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# When .easignore exists, EAS uses it *instead of* .gitignore for the upload
+# archive. Keep this in sync with heavy local artifacts or uploads balloon.
 
 # dependencies
 node_modules/
+
+# Cursor / local tooling
+.cursor/
+.vscode/settings.json
+docs/plans/
 
 # Expo
 .expo/
@@ -9,39 +15,129 @@ dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Native secrets / signing
 *.orig.*
 *.jks
 *.p8
 *.p12
 *.key
 *.mobileprovision
+*.pem
+secrets/
+/credentials.json
+# Keep root .env in the EAS archive (EXPO_PUBLIC_* used at bundle time).
+# Never upload OTA provider secrets:
+infra/ota/.env
+infra/ota/.env.*
+!infra/ota/.env.example
+.env.local
+.env.*.local
 
-# Metro
+# Metro / debug
 .metro-health-check*
-
-# debug
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+*.tsbuildinfo
 
 # macOS
 .DS_Store
-*.pem
+*.SYMDEF
+__.*.SYMDEF
 
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
+# Local store artifacts
 app-example
-
 *.swp
 *.apk
 *.aab
 *.ipa
 /tmp
-
+# ArkhamIcons.ttf / ArkhamIcons.json are generated locally and gitignored,
+# but MUST be uploaded to EAS (bundle imports assets/fonts/.../ArkhamIcons.json).
 !android/**/*.pem
 audit/
+
+# Android build files (modules)
+modules/**/android/build/
+modules/**/android/.cxx/
+modules/**/android/.gradle/
+modules/**/android/local.properties
+modules/**/android/*.iml
+modules/**/android/.idea/
+modules/**/android/captures/
+modules/**/android/externalNativeBuild/
+
+# CMake build cache (modules)
+modules/**/.cxx/
+modules/**/CMakeFiles/
+modules/**/CMakeCache.txt
+modules/**/cmake_install.cmake
+modules/**/Makefile
+modules/**/*.ninja
+modules/**/*.ninja.d
+
+# Compiled native libraries (modules)
+modules/**/android/app/src/main/jniLibs/
+modules/**/android/src/main/jniLibs/
+# Rust target is huge — ignore intermediates, but DO NOT ignore
+# modules/chaos-odds/rust/target/*-linux-android/release/libchaos_odds.a
+# (EAS cloud Gradle/CMake needs those static libs).
+modules/chaos-odds/rust/target/debug/
+modules/chaos-odds/rust/target/release/
+modules/chaos-odds/rust/target/tmp/
+modules/chaos-odds/rust/target/CACHEDIR.TAG
+modules/chaos-odds/rust/target/.rustc_info.json
+modules/chaos-odds/rust/target/*apple*/
+modules/chaos-odds/rust/target/*/debug/
+modules/chaos-odds/rust/target/*/incremental/
+modules/chaos-odds/rust/target/*/build/
+modules/chaos-odds/rust/target/*/deps/
+modules/chaos-odds/rust/target/*/examples/
+modules/chaos-odds/rust/target/*/native/
+modules/chaos-odds/rust/target/*/.fingerprint/
+modules/chaos-odds/rust/target/*/release/deps/
+modules/chaos-odds/rust/target/*/release/build/
+modules/chaos-odds/rust/target/*/release/examples/
+modules/chaos-odds/rust/target/*/release/incremental/
+modules/chaos-odds/rust/target/*/release/.fingerprint/
+
+
+# Object files
+modules/**/*.o
+/*.o
+
+# Rust workspace build outputs (root)
+/target/
+/Cargo.lock
+
+# Kotlin/Java build outputs (modules)
+modules/**/android/**/kotlin/
+modules/**/android/**/javac/
+modules/**/android/**/intermediates/
+modules/**/android/**/generated/
+modules/**/android/**/tmp/
+modules/**/android/**/outputs/
+modules/**/android/**/*.class
+modules/**/android/**/*.kotlin_module
+modules/**/android/**/classes/
+
+# Main Android project build files
+android/.gradle/
+android/.cxx/
+android/app/.cxx/
+android/app/build/
+android/build/
+android/local.properties
+android/*.iml
+android/.idea/
+android/captures/
+
+# iOS local build noise
+ios/build/
+ios/Pods/
+ios/Podfile.lock
+
+# OTA infra deps (not needed in app binary)
+infra/ota/**/node_modules/
+infra/ota/**/package-lock.json
+infra/ota/**/.wrangler/

@@ -1,5 +1,5 @@
 import { log } from "@modules/core/log/shared/config";
-import { seconds } from "@shared/lib";
+import { seconds } from "@shared/lib/util/date";
 import TcpSocket from "react-native-tcp-socket";
 import { TCP_PORT } from "../../../config";
 

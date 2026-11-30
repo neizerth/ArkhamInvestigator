@@ -1,0 +1,29 @@
+{
+  "ota": {
+    "primary": "https://ota-calvin.ahlcg.org",
+    "ru": "https://ota-rex.ahlcg.org"
+  },
+  "data": {
+    "primary": "https://neizerth.github.io/ArkhamInvestigatorData",
+    "ru": null,
+    "notes": "Replace primary/ru when Cloudflare data host is ready. Keep GitHub as temporary primary."
+  },
+  "assets": {
+    "primary": "https://neizerth.github.io/ArkhamInvestigatorData",
+    "ru": null,
+    "notes": "Replace primary/ru when Cloudflare assets host is ready. Keep GitHub as temporary primary."
+  },
+  "ordering": {
+    "policy": "primary-first-ru-second",
+    "env": {
+      "ota": "EXPO_PUBLIC_OTA_HOSTS",
+      "data": "EXPO_PUBLIC_DATA_HOSTS",
+      "assets": "EXPO_PUBLIC_ASSET_HOSTS"
+    },
+    "statusJson": {
+      "ota": "ota_hosts",
+      "data": "data_hosts",
+      "assets": "asset_hosts"
+    }
+  }
+}

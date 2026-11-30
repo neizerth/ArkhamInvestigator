@@ -1,8 +1,15 @@
 import { sendNotification } from "@modules/core/notifications/shared/lib";
 import * as Updates from "expo-updates";
 import { call, put, takeEvery } from "redux-saga/effects";
-import { canUseOtaUpdates, setOtaDownloading } from "../../entities/otaHost";
+import {
+	canUseOtaUpdates,
+	otaReloadScreenOptions,
+	setOtaDownloading,
+} from "../../entities/otaHost";
 import { checkOtaUpdates } from "./checkOtaUpdates";
+
+const reloadWithTheme = () =>
+	Updates.reloadAsync({ reloadScreenOptions: otaReloadScreenOptions });
 
 function* worker({ payload }: ReturnType<typeof checkOtaUpdates>) {
 	const notify = payload?.notify ?? false;
@@ -27,7 +34,7 @@ function* worker({ payload }: ReturnType<typeof checkOtaUpdates>) {
 			yield put(setOtaDownloading(true));
 			yield call([Updates, "fetchUpdateAsync"]);
 			yield put(setOtaDownloading(false));
-			yield call([Updates, "reloadAsync"]);
+			yield call(reloadWithTheme);
 			return;
 		}
 
@@ -49,7 +56,7 @@ function* worker({ payload }: ReturnType<typeof checkOtaUpdates>) {
 		yield put(setOtaDownloading(false));
 
 		if (fetchResult.isNew || fetchResult.isRollBackToEmbedded) {
-			yield call([Updates, "reloadAsync"]);
+			yield call(reloadWithTheme);
 			return;
 		}
 

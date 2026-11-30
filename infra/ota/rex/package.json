@@ -1,0 +1,9 @@
+{
+  "name": "@arkham-investigator/ota-rex",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.901.0"
+  }
+}

@@ -28,3 +28,18 @@ eas update:rollback
 - `EXPO_PUBLIC_OTA_HOSTS` — постоянные кандидаты (env).
 - `status.json` `ota_hosts` — remote из data-пакета.
 - Probe только если fingerprint списка изменился (или кнопка Detect).
+
+
+## Multi-host OTA
+
+Primary / RU OTA origins:
+
+- `https://ota-calvin.ahlcg.org` — Cloudflare Worker + R2 `ota-calvin`
+- `https://ota-rex.ahlcg.org` — S3-совместимый origin `ota-rex` через `REX_S3_*` (вне Cloudflare; в RU часто блокируют CF IP)
+
+Инфра: [`infra/ota/`](../../infra/ota/README.md).
+
+Автообновление **включено по умолчанию**; в Diagnostics можно переключить на manual.
+
+Publish / promote / sync: [`infra/ota/docs/publish.md`](../../infra/ota/docs/publish.md).
+Smoke: [`infra/ota/docs/smoke.md`](../../infra/ota/docs/smoke.md).

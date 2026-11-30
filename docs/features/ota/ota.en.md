@@ -28,3 +28,18 @@ Launch failures fall back via native **emergency launch** to embedded.
 - `EXPO_PUBLIC_OTA_HOSTS` — comma-separated permanent candidates (baked).
 - `status.json` `ota_hosts` — remote candidates from `arkham-investigator-data`.
 - Probe runs only when the merged list fingerprint changes (or Detect automatically).
+
+
+## Multi-host OTA
+
+Primary / RU OTA origins:
+
+- `https://ota-calvin.ahlcg.org` — Cloudflare Worker + R2 `ota-calvin`
+- `https://ota-rex.ahlcg.org` — S3-compatible origin `ota-rex` via `REX_S3_*` (outside Cloudflare; RU networks often block CF IPs)
+
+Infra lives in [`infra/ota/`](../../infra/ota/README.md).
+
+Auto-update remains **on by default**; Diagnostics can switch to manual.
+
+Publish / promote / sync: see [`infra/ota/docs/publish.md`](../../infra/ota/docs/publish.md).
+Smoke: [`infra/ota/docs/smoke.md`](../../infra/ota/docs/smoke.md).

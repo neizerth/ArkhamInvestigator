@@ -3,7 +3,8 @@ import {
 	selectIconFontFamily,
 	selectIconMapping,
 } from "@modules/core/icon/shared/lib";
-import { scaleFontFromStyle, useAppSelector } from "@shared/lib";
+import { useAppSelector } from "@shared/lib/hooks/store/useAppSelector";
+import { scaleFontFromStyle } from "@shared/lib/ui/scaleFontFromStyle";
 import type { IconScaleType, PropsWithStroke } from "@shared/model";
 import {
 	UnscaledText,

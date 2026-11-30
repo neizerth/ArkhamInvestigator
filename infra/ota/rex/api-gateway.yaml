@@ -1,0 +1,57 @@
+openapi: 3.0.0
+info:
+  title: ota-rex
+  version: 1.0.0
+paths:
+  /:
+    x-yc-apigateway-any-method:
+      parameters:
+        - name: expo-platform
+          in: header
+          schema: { type: string }
+        - name: expo-runtime-version
+          in: header
+          schema: { type: string }
+        - name: expo-channel-name
+          in: header
+          schema: { type: string }
+        - name: expo-current-update-id
+          in: header
+          schema: { type: string }
+        - name: expo-protocol-version
+          in: header
+          schema: { type: string }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        # Set after create: yc serverless function get --name ota-rex --format json | jq -r .id
+        function_id: ${FUNCTION_ID}
+        tag: $latest
+        payload_format_version: "1.0"
+  /{proxy+}:
+    x-yc-apigateway-any-method:
+      parameters:
+        - name: proxy
+          in: path
+          required: false
+          schema:
+            type: string
+        - name: expo-platform
+          in: header
+          schema: { type: string }
+        - name: expo-runtime-version
+          in: header
+          schema: { type: string }
+        - name: expo-channel-name
+          in: header
+          schema: { type: string }
+        - name: expo-current-update-id
+          in: header
+          schema: { type: string }
+        - name: expo-protocol-version
+          in: header
+          schema: { type: string }
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${FUNCTION_ID}
+        tag: $latest
+        payload_format_version: "1.0"

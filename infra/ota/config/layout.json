@@ -1,0 +1,25 @@
+{
+  "buckets": {
+    "calvinR2": "ota-calvin",
+    "rexS3": "ota-rex"
+  },
+  "keys": {
+    "latestPointer": "manifests/{channel}/{runtime}/{platform}/latest.json",
+    "updateManifest": "updates/{updateId}/manifest.json",
+    "updateMetadata": "updates/{updateId}/metadata.json",
+    "launchAsset": "updates/{updateId}/{platform}/bundle.js",
+    "asset": "updates/{updateId}/{platform}/assets/{assetKey}"
+  },
+  "defaults": {
+    "channel": "production",
+    "runtimeVersion": "55.0.0"
+  },
+  "latestPointerSchema": {
+    "updateId": "string",
+    "createdAt": "ISO-8601 string",
+    "runtimeVersion": "string",
+    "channel": "string",
+    "platform": "ios|android",
+    "type": "update|rollback"
+  }
+}

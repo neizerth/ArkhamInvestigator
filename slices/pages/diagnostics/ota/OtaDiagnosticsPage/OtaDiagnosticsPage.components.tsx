@@ -47,7 +47,8 @@ export const Content: typeof View = styled(View)`
 export const Row: typeof BaseRow = styled(BaseRow)`
   flex-direction: row;
   align-items: center;
-  justify-content: stretch;
+  align-self: stretch;
+  width: 100%;
 `;
 
 export const Status: typeof View = styled(View)`
@@ -61,8 +62,19 @@ export const Status: typeof View = styled(View)`
 export const UrlInput: typeof BaseInput = styled(BaseInput).attrs({
 	autoCapitalize: "none",
 	autoCorrect: false,
+	// Input forwards `style` to TextInput; container needs explicit stretch.
+	containerStyle: {
+		flex: 1,
+		width: "100%",
+		alignSelf: "stretch",
+	},
+	style: {
+		width: "100%",
+	},
 })`
   flex: 1;
+  width: 100%;
+  align-self: stretch;
 `;
 
 export const Checkbox: typeof StoreCheckbox = styled(StoreCheckbox)`

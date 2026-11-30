@@ -46,7 +46,11 @@ describe("checkOtaUpdatesSaga", () => {
 
 		expect(mockCheckForUpdateAsync).toHaveBeenCalled();
 		expect(mockFetchUpdateAsync).toHaveBeenCalled();
-		expect(mockReloadAsync).toHaveBeenCalled();
+		expect(mockReloadAsync).toHaveBeenCalledWith({
+			reloadScreenOptions: expect.objectContaining({
+				backgroundColor: "#000",
+			}),
+		});
 		expect(tester.ofType(setOtaDownloading.type)).toEqual([
 			setOtaDownloading(true),
 			setOtaDownloading(false),

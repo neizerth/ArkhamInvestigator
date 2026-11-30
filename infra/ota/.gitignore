@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+rex/dist-function/
+rex/ota-rex-function.zip
+rex/api-gateway.generated.yaml
+rex/dist-function/
+rex/ota-rex-function.zip
+rex/api-gateway.generated.yaml

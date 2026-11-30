@@ -6,7 +6,7 @@ import { useAppDispatch, useAppSelector } from "@shared/lib";
 import { Text } from "@shared/ui";
 import * as KeepAwake from "expo-keep-awake";
 import { useEffect, useRef, useState } from "react";
-import { Modal, Platform, Pressable, StyleSheet, View } from "react-native";
+import { AppState, Platform } from "react-native";
 import * as C from "./ProximityDiagnosticsPage.components";
 
 type ProximitySubscription = { remove: () => void };
@@ -24,23 +24,29 @@ const formatInfo = (info: ProximitySensorInfo) => {
 		.join(" · ");
 };
 
+/**
+ * Blanking is native-only (WindowManager overlay + brightness).
+ * Do not use RN Modal here — on HyperOS it crashes a11y with
+ * "parameter must be a descendant of this view" on Back / wake.
+ */
 export const ProximityDiagnosticsPage = () => {
 	const dispatch = useAppDispatch();
 	const keepAwakeEnabled = useAppSelector(selectKeepAwake);
 	const keepAwakeBeforeRef = useRef(keepAwakeEnabled);
 	const [active, setActive] = useState(false);
 	const [forceBlank, setForceBlank] = useState(false);
-	const [nearBlank, setNearBlank] = useState(false);
 	const [status, setStatus] = useState(
-		"Start listening, then cover the earpiece. HyperOS often blocks OS screen-off — we blank via overlay/Modal. Use Force blank to verify overlay.",
+		"Start listening, then cover the earpiece. Blanking is native-only (no RN Modal). Use Force blank to verify overlay.",
 	);
 	const subRef = useRef<ProximitySubscription | null>(null);
+	const activeRef = useRef(false);
+	const forceBlankRef = useRef(false);
 	const dispatchRef = useRef(dispatch);
 	dispatchRef.current = dispatch;
 	const keepAwakeBeforeDispatchRef = useRef(keepAwakeBeforeRef);
 	keepAwakeBeforeDispatchRef.current = keepAwakeBeforeRef;
-
-	const blankVisible = forceBlank || nearBlank;
+	activeRef.current = active;
+	forceBlankRef.current = forceBlank;
 
 	const stopNative = () => {
 		subRef.current?.remove();
@@ -48,7 +54,6 @@ export const ProximityDiagnosticsPage = () => {
 		void ProximityScreen.deactivate().catch(() => {
 			// ignore
 		});
-		setNearBlank(false);
 		setActive(false);
 	};
 
@@ -58,9 +63,18 @@ export const ProximityDiagnosticsPage = () => {
 		);
 	};
 
+	const clearNativeBlank = () => {
+		setForceBlank(false);
+		void ProximityScreen.setBlanked(false).catch(() => {
+			// ignore
+		});
+	};
+
 	const stop = () => {
 		stopNative();
+		clearNativeBlank();
 		restoreKeepAwake();
+		setStatus("Stopped.");
 	};
 
 	const toggleForceBlank = async () => {
@@ -70,12 +84,13 @@ export const ProximityDiagnosticsPage = () => {
 			try {
 				await ProximityScreen.setBlanked(next);
 			} catch {
-				// Modal still covers
+				setStatus("Native setBlanked failed.");
+				return;
 			}
 		}
 		setStatus(
 			next
-				? "Force blank ON — screen should be black. Tap to dismiss or Force blank again."
+				? "Force blank ON — native overlay. Tap Force blank / Unblank to dismiss."
 				: "Force blank OFF.",
 		);
 	};
@@ -106,7 +121,11 @@ export const ProximityDiagnosticsPage = () => {
 		subRef.current = ProximityScreen.addListener(
 			"onProximityChange",
 			({ near, value, maxRange, wakeLockHeld, eventCount }) => {
-				setNearBlank(near);
+				if (!near && !forceBlankRef.current) {
+					void ProximityScreen.setBlanked(false).catch(() => {
+						// ignore
+					});
+				}
 				const raw =
 					typeof value === "number"
 						? ` value=${value.toFixed(2)}${
@@ -132,6 +151,26 @@ export const ProximityDiagnosticsPage = () => {
 	};
 
 	useEffect(() => {
+		const sub = AppState.addEventListener("change", (state) => {
+			if (state !== "active") return;
+			if (!activeRef.current || Platform.OS === "web") return;
+			let near = false;
+			try {
+				near = ProximityScreen.getProximityState();
+			} catch {
+				near = false;
+			}
+			if (!near && !forceBlankRef.current) {
+				void ProximityScreen.setBlanked(false).catch(() => {
+					// ignore
+				});
+				setStatus("FAR (resynced after wake).");
+			}
+		});
+		return () => sub.remove();
+	}, []);
+
+	useEffect(() => {
 		return () => {
 			subRef.current?.remove();
 			subRef.current = null;
@@ -148,67 +187,30 @@ export const ProximityDiagnosticsPage = () => {
 	}, []);
 
 	return (
-		<>
-			<C.Page title="Proximity">
-				<C.Container>
-					<C.Content>
-						<C.Section title="Actions">
-							<C.Row>
-								<C.Button
-									text={active ? "Stop" : "Start"}
-									icon="meter"
-									onPress={active ? stop : () => void start()}
-								/>
-								<C.Button
-									text={forceBlank ? "Unblank" : "Force blank"}
-									icon="image"
-									onPress={() => void toggleForceBlank()}
-								/>
-							</C.Row>
-						</C.Section>
-						<C.Section title="Status">
-							<C.Status>
-								<Text>{status}</Text>
-							</C.Status>
-						</C.Section>
-					</C.Content>
-				</C.Container>
-			</C.Page>
-
-			{/* HyperOS-safe blank: JS Modal on top of everything when near / force */}
-			<Modal
-				visible={blankVisible}
-				animationType="none"
-				transparent={false}
-				statusBarTranslucent
-				onRequestClose={() => {
-					setForceBlank(false);
-					void ProximityScreen.setBlanked(false).catch(() => {
-						// ignore
-					});
-				}}
-			>
-				<Pressable
-					style={styles.blank}
-					onPress={() => {
-						if (forceBlank) {
-							setForceBlank(false);
-							void ProximityScreen.setBlanked(false).catch(() => {
-								// ignore
-							});
-						}
-					}}
-				>
-					<View style={styles.blank} />
-				</Pressable>
-			</Modal>
-		</>
+		<C.Page title="Proximity">
+			<C.Container>
+				<C.Content>
+					<C.Section title="Actions">
+						<C.Row>
+							<C.Button
+								text={active ? "Stop" : "Start"}
+								icon="meter"
+								onPress={active ? stop : () => void start()}
+							/>
+							<C.Button
+								text={forceBlank ? "Unblank" : "Force blank"}
+								icon="image"
+								onPress={() => void toggleForceBlank()}
+							/>
+						</C.Row>
+					</C.Section>
+					<C.Section title="Status">
+						<C.Status>
+							<Text>{status}</Text>
+						</C.Status>
+					</C.Section>
+				</C.Content>
+			</C.Container>
+		</C.Page>
 	);
 };
-
-const styles = StyleSheet.create({
-	blank: {
-		flex: 1,
-		backgroundColor: "#000",
-	},
-});
