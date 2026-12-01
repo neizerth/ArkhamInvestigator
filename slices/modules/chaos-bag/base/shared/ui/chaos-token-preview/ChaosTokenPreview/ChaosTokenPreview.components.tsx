@@ -1,21 +1,16 @@
-import { Alegreya } from "@assets/fonts";
 import {
 	BoardSignatureImage,
 	type BoardSignatureImageProps,
 } from "@modules/board/base/features/base/ui";
-import { Icon, type IconProps } from "@modules/core/icon/shared/ui";
-import { color, font } from "@shared/config";
-import { Text, Value, type ValueProps } from "@shared/ui";
+import { Icon, type IconProps, Text, Value, type ValueProps } from "@shared/ui";
 import type { FC } from "react";
-import { Platform, View, type ViewProps } from "react-native";
+import { View, type ViewProps } from "react-native";
 import styled, { css } from "styled-components/native";
 import { chaosToken } from "../../../config";
 import { ChaosToken } from "../../chaos-token";
 import { ChaosTokenModification } from "../ChaosTokenModification";
 import { ChaosTokenPreviewValue } from "../ChaosTokenPreviewValue";
 import { SealedImage } from "./images";
-
-const ios = Platform.OS === "ios";
 
 type PropsWithSize = {
 	size: number;
@@ -79,7 +74,7 @@ export const RemovedLayer: FC<RemovedLayerProps> = styled(View)`
   align-items: center;
   
 
-  ${({ size }: CancelIconProps) => css`
+  ${({ size }: RemovedLayerProps) => css`
     width: ${size * 0.3}px;
     height: ${size * 0.3}px;
     border-radius: ${size * 0.3}px;
@@ -91,7 +86,7 @@ export const RemovedLayer: FC<RemovedLayerProps> = styled(View)`
 type RemoveIconpProps = IconProps & PropsWithSize;
 
 export const RemovedIcon: FC<RemoveIconpProps> = styled(Icon)`
-  color: ${color.text};
+  color: ${({ theme }) => theme.color.text};
   ${({ size }: CancelIconProps) => css`
     font-size: ${size * 0.2}px;
     line-height: ${size * 0.2}px;
@@ -185,22 +180,24 @@ export const SealedCount: typeof View = styled(View)`
 `;
 
 export const SealedCountText: typeof Text = styled(Text)`
-	font-family: ${Alegreya.regular};
+  ${({ theme: { color, font, fontFamily, platform } }) => css`
+	font-family: ${fontFamily.Alegreya.regular};
   color: ${color.light10};
   font-size: ${font.size.default}px;
-	line-height: ${font.size.default * (ios ? 1 : 0.9)}px;
+	line-height: ${font.size.default * (platform.ios ? 1 : 0.9)}px;
 	text-align: center;
-  bottom: ${ios ? 0 : 3}px;
-`;
+  bottom: ${platform.ios ? 0 : 3}px;
+`}`;
 
 export const SealedTitle: typeof Text = styled(Text).attrs({
 	numberOfLines: 1,
 })`
+  ${({ theme: { color, font, fontFamily } }) => css`
   position: absolute;
   z-index: 3;
   bottom: -5px;
   padding: 0 3px;
-	font-family: ${Alegreya.regular};
+	font-family: ${fontFamily.Alegreya.regular};
   background-color: #c12422;
   color: ${color.light10};
   font-size: 12px;
@@ -208,7 +205,7 @@ export const SealedTitle: typeof Text = styled(Text).attrs({
   border-radius: 20px;
   white-space: nowrap;
 	text-align: center;
-`;
+`}`;
 
 export const SealedPreview: typeof View = styled(View)`
   position: absolute;

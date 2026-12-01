@@ -1,4 +1,4 @@
-import { ChaosOdds } from "@expo-modules/chaos-odds";
+import { ChaosOddsService } from "@expo-modules/chaos-odds/src/lib/ChaosOddsService";
 import { CopyText } from "@modules/core/clipboard/entities/ui";
 import { ArtworksFragment } from "@modules/core/theme/shared/ui";
 import { selectMediaVersion } from "@modules/signature/base/shared/lib";
@@ -151,7 +151,7 @@ export const AboutPage = (props: AboutPageProps) => {
 					</CopyText>
 				</List.Item>
 				<List.Item>
-					<Bold>Chaos Odds Version</Bold>: {ChaosOdds.version()}
+					<Bold>Chaos Odds Version</Bold>: {ChaosOddsService.version()}
 				</List.Item>
 			</List>
 			<Title>{t`Device Info`}</Title>

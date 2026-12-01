@@ -1,13 +1,19 @@
+# Cursor/VS Code Git UI can't render ANSI spinners — keep hook output plain.
+no_tty: true
+colors: false
+
 pre-commit:
-  parallel: true
+  # sequential: check --write rewrites files, types must see the result
+  parallel: false
   commands:
-    lint:
-      files: git diff --name-only --cached
+    check:
+      priority: 1
       glob: "*.{js,ts,jsx,tsx}"
-      run: npm run lint
+      run: npx @biomejs/biome check --write --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
     types:
-      files: git diff --name-only --cached
-      glob: "*.{js,ts,jsx,tsx}"
+      priority: 2
+      glob: "*.{ts,tsx}"
       run: npm run ts:check
 commit-msg:
   parallel: true

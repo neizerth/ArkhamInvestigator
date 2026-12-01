@@ -3,7 +3,8 @@
 	"compilerOptions": {
 		"paths": {
 			"@assets/*": ["../../assets/*"],
-			"@modules/*": ["../../slices/modules/*"]
+			"@modules/*": ["../../slices/modules/*"],
+			"@shared/model": ["../../slices/shared/model"]
 		}
 	}
 }

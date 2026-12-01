@@ -1,22 +1,16 @@
 import type { Faction } from "@shared/model";
 
 import type { FC } from "react";
-import { Platform } from "react-native";
-
 import { View } from "react-native";
 import type { ViewProps } from "react-native";
 import styled, { css } from "styled-components/native";
 
-import { ArkhamDigits } from "@assets/fonts";
-import { Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color, factionColor, size } from "@shared/config";
+import { factionColor } from "@shared/config";
 import type { PropsWithFaction } from "@shared/model/ui";
-import { UnscaledText } from "@shared/ui";
+import { Icon, UnscaledText } from "@shared/ui";
 import Color from "color";
 import { SignatureImage, type SignatureImageProps } from "../signature-image";
-
-const ios = Platform.OS === "ios";
 
 const getSelectionColor = (faction: Faction) => {
 	const color = factionColor[faction].darkColor;
@@ -78,17 +72,17 @@ export const Info: typeof View = styled(View)`
   height: 40px;
   justify-content: center;
   background-color: rgba(0, 0, 0, 0.4);
-  border-radius: 0 ${size.borderRadius.large}px 0 0;
+  border-radius: 0 ${({ theme }) => theme.size.borderRadius.large}px 0 0;
   padding: 4px 8px;
-  ${
-		ios &&
+  ${({ theme }) =>
+		theme.platform.ios &&
 		css`
     padding: 8px;
-  `
-	}
+  `}
 `;
 
 export const SelectedCount: typeof View = styled(View)`
+  ${({ theme: { color, size } }) => css`
   position: absolute;
   flex-direction: row;
   z-index: 1;
@@ -101,21 +95,20 @@ export const SelectedCount: typeof View = styled(View)`
   background-color: ${color.light10};
   border-radius: ${size.borderRadius.large}px;
   padding: 4px;
-`;
+`}`;
 
 export const Count: typeof UnscaledText = styled(UnscaledText)`
-  font-family: ${ArkhamDigits.fill};
+  font-family: ${({ theme }) => theme.fontFamily.ArkhamDigits.fill};
   font-size: 12px;
 `;
 
 export const ExtraIcon: typeof Icon = styled(Icon)`
   font-size: 22px;
   text-align: center;
-  color: ${color.white};
-  ${
-		!ios &&
+  color: ${({ theme }) => theme.color.white};
+  ${({ theme }) =>
+		!theme.platform.ios &&
 		css`
     top: -4px
-  `
-	}
+  `}
 `;

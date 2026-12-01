@@ -1,4 +1,3 @@
-import { color, statusBarHeight } from "@shared/config";
 import type { FC } from "react";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
@@ -12,7 +11,7 @@ import { InvestigatorBackground } from "../layout/investigator-background/Invest
 export const Container: typeof View = styled(View)`
   flex: 1;
   position: relative;
-  background-color: ${color.dark30};
+  background-color: ${({ theme }) => theme.color.dark30};
 `;
 
 export const Background: typeof InvestigatorBackground = styled(
@@ -36,7 +35,7 @@ export const Header: FC<HeaderProps> = styled(BoardHeader)`
   z-index: 3;
   left: 0;
   right: 0;
-  top: ${statusBarHeight}px;
+  top: ${({ theme }) => theme.statusBarHeight}px;
   ${({ descriptionShown }: HeaderProps) => css`
     z-index: ${descriptionShown ? 2 : 3};
   `}

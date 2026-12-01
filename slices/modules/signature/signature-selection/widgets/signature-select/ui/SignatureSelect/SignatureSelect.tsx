@@ -1,5 +1,4 @@
 import { selectArtworksEnabled } from "@modules/core/theme/shared/lib";
-
 import { toggleSelectedSignature } from "@modules/signature/signature-selection/entities/lib";
 import {
 	selectDisabledSignatureCodes,
@@ -12,8 +11,9 @@ import { useAppDispatch, useAppSelector } from "@shared/lib/hooks";
 import type { InvestigatorSignatureGroup } from "arkham-investigator-data";
 import { useCallback } from "react";
 import { GestureDetector } from "react-native-gesture-handler";
+import { FACTION_SELECT_ITEM_SIZE } from "../../config";
 import * as C from "./SignatureSelect.components";
-import { useData } from "./useData";
+import { useSignatureSections } from "./lib";
 import { useFactionSwipes } from "./useFactionSwipes";
 import { useImageSize } from "./useImageSize";
 
@@ -44,7 +44,7 @@ export const SignatureSelect = () => {
 	const selectedImages = useAppSelector(selectSelectedSignatureImages);
 	const faction = factionFilterValue || "guardian";
 
-	const sections = useData({
+	const sections = useSignatureSections({
 		faction,
 		artworksEnabled,
 		columns,
@@ -55,8 +55,12 @@ export const SignatureSelect = () => {
 	return (
 		<GestureDetector gesture={gesture}>
 			<C.Container>
-				<C.FactionSelect value={faction} />
-				<C.Content>
+				<C.FactionSelect
+					key="faction-select"
+					size={FACTION_SELECT_ITEM_SIZE}
+					value={faction}
+				/>
+				<C.Content key="content">
 					<List
 						sections={sections}
 						onChange={onChange}

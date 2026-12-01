@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import styled from "styled-components/native";
+import styled, { css } from "styled-components/native";
 import { FactionSelect as BaseFactionSelect } from "../FactionSelect";
 import { SignatureSelectFooter } from "../SignatureSelectFooter";
 
@@ -9,32 +9,45 @@ import { getFooterStyle, getListPaddingBottom } from "./SignatureSelect.styles";
 
 export const Container: typeof View = styled(View)`
   flex: 1;
+	${({ theme: { safeAreaInsets, orientation, size } }) => css`
+		padding: 0px ${safeAreaInsets.left}px;
+		flex-direction: ${orientation.landscape ? "row" : "column"};
+		gap: ${orientation.landscape ? size.gap.small : 0}px;
+	`}
 `;
-
-const paddingBottom = getListPaddingBottom();
 
 export const Content: typeof View = styled(View)`
   flex: 1;
 `;
 
-const attrs = {
-	contentContainerStyle: {
-		paddingBottom,
-	},
-};
-
 export const PreviewList: typeof SignaturePreviewList = styled(
 	SignaturePreviewList,
-).attrs(attrs)`
+).attrs(({ theme }) => ({
+	contentContainerStyle: {
+		paddingBottom: getListPaddingBottom(theme),
+	},
+}))`
 `;
 
-export const List: typeof SignatureList = styled(SignatureList).attrs(attrs)`
+export const List: typeof SignatureList = styled(SignatureList).attrs(
+	({ theme }) => ({
+		contentContainerStyle: {
+			paddingBottom: getListPaddingBottom(theme),
+		},
+	}),
+)`
 `;
 
 export const FactionSelect: typeof BaseFactionSelect = styled(
 	BaseFactionSelect,
 )`
-  margin: -5px auto 0px auto;
+	margin: 0px auto 0px auto;
+	${({ theme: { orientation } }) =>
+		orientation.landscape &&
+		css`
+		margin: 5px -5px 0px 0px;
+		top: -10px;
+	`}
 `;
 
 export const Footer: typeof SignatureSelectFooter = styled(
@@ -42,5 +55,5 @@ export const Footer: typeof SignatureSelectFooter = styled(
 )`
   position: absolute;
   z-index: 1;
-  ${getFooterStyle()};
+  ${({ theme }) => getFooterStyle(theme)}
 `;
