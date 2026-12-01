@@ -1,6 +1,8 @@
 import { seatHintFromAccel } from "@modules/core/device/entities/motion";
 import { Text } from "@shared/ui";
-import { Accelerometer } from "expo-sensors";
+// Barrel `expo-sensors` eagerly requireNativeModule('ExponentPedometer');
+// that throws if the pedometer native module is missing from the binary.
+import Accelerometer from "expo-sensors/build/Accelerometer";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
 import * as C from "./MotionDiagnosticsPage.components";

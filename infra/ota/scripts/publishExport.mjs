@@ -39,6 +39,63 @@ async function sha256Base64Url(filePath) {
 	return hash.digest("base64url");
 }
 
+/** Hermes bytecode magic: c6 1f bc 03 */
+async function isHermesBytecode(filePath) {
+	const fd = await fs.open(filePath, "r");
+	try {
+		const buf = Buffer.alloc(4);
+		await fd.read(buf, 0, 4, 0);
+		return (
+			buf[0] === 0xc6 && buf[1] === 0x1f && buf[2] === 0xbc && buf[3] === 0x03
+		);
+	} finally {
+		await fd.close();
+	}
+}
+
+/**
+ * Resolve launch bundle from either:
+ * - dist/ota-export/<platform>/bundle.js|.hbc  (normalized layout)
+ * - dist/ota-export/metadata.json (raw `expo export` output)
+ */
+async function resolveLaunchBundle(sourceDir, platform) {
+	const platformDir = path.join(sourceDir, platform);
+	const candidates = [
+		path.join(platformDir, "bundle.hbc"),
+		path.join(platformDir, "bundle.js"),
+		path.join(platformDir, "index.hbc"),
+		path.join(platformDir, "index.js"),
+	];
+	for (const p of candidates) {
+		if (existsSync(p)) return { bundlePath: p, platformDir };
+	}
+	if (existsSync(platformDir)) {
+		const names = await fs.readdir(platformDir);
+		const hit = names.find(
+			(name) => name.endsWith(".hbc") || name.endsWith(".js"),
+		);
+		if (hit) {
+			return { bundlePath: path.join(platformDir, hit), platformDir };
+		}
+	}
+
+	const metaPath = path.join(sourceDir, "metadata.json");
+	if (existsSync(metaPath)) {
+		const meta = JSON.parse(await fs.readFile(metaPath, "utf8"));
+		const rel = meta?.fileMetadata?.[platform]?.bundle;
+		if (rel) {
+			const bundlePath = path.join(sourceDir, rel);
+			if (existsSync(bundlePath)) {
+				return { bundlePath, platformDir: null, meta };
+			}
+		}
+	}
+
+	throw new Error(
+		`Launch bundle not found for ${platform} under ${sourceDir}. Run expo export then publish.`,
+	);
+}
+
 /**
  * @param {object} opts
  * @param {import('@aws-sdk/client-s3').S3Client} opts.client
@@ -96,47 +153,56 @@ export async function publishExport({
 	};
 
 	const createdAt = new Date().toISOString();
-	const platformDir = path.join(sourceDir, platform);
+	const resolved = await resolveLaunchBundle(sourceDir, platform);
+	const { bundlePath, meta } = resolved;
 
-	let bundlePath = [
-		path.join(platformDir, "bundle.js"),
-		path.join(platformDir, "index.js"),
-	].find((p) => existsSync(p));
-
-	if (!bundlePath && existsSync(platformDir)) {
-		const js = (await fs.readdir(platformDir)).find((name) =>
-			name.endsWith(".js"),
-		);
-		if (js) bundlePath = path.join(platformDir, js);
-	}
-	if (!bundlePath || !existsSync(bundlePath)) {
-		throw new Error(
-			`Launch bundle not found under ${platformDir}. Expected bundle.js`,
-		);
-	}
-
-	const launchKey = `updates/${updateId}/${platform}/bundle.js`;
+	const hermes = await isHermesBytecode(bundlePath);
+	// Keep Hermes as .hbc — renaming to .js caused iOS ErrorRecovery crashes after download.
+	const launchExt = hermes ? "hbc" : "js";
+	const launchKey = `updates/${updateId}/${platform}/bundle.${launchExt}`;
 	const launchHash = await sha256Base64Url(bundlePath);
-	await putFile(launchKey, bundlePath, "application/javascript");
+	const launchContentType = "application/javascript";
+	console.log(
+		`launch bundle: ${bundlePath} hermes=${hermes} -> s3://${bucket}/${launchKey}`,
+	);
+	await putFile(launchKey, bundlePath, launchContentType);
 
-	const assetsDir = path.join(platformDir, "assets");
 	const assets = [];
-	if (existsSync(assetsDir)) {
+	const pushAsset = async (filePath, keyName, fileExtension) => {
+		const assetKey = `updates/${updateId}/${platform}/assets/${keyName}`;
+		const hash = await sha256Base64Url(filePath);
+		await putFile(assetKey, filePath, "application/octet-stream");
+		assets.push({
+			key: keyName,
+			contentType: "application/octet-stream",
+			urlPath: `/assets/${assetKey}`,
+			hash,
+			fileExtension: fileExtension || undefined,
+		});
+	};
+
+	const assetsDir = resolved.platformDir
+		? path.join(resolved.platformDir, "assets")
+		: null;
+	if (assetsDir && existsSync(assetsDir)) {
 		for (const name of await fs.readdir(assetsDir)) {
 			const filePath = path.join(assetsDir, name);
 			const stat = await fs.stat(filePath);
 			if (!stat.isFile()) continue;
-			const assetKey = `updates/${updateId}/${platform}/assets/${name}`;
-			const hash = await sha256Base64Url(filePath);
 			const ext = path.extname(name).replace(".", "") || undefined;
-			await putFile(assetKey, filePath, "application/octet-stream");
-			assets.push({
-				key: name,
-				contentType: "application/octet-stream",
-				urlPath: `/assets/${assetKey}`,
-				hash,
-				fileExtension: ext,
-			});
+			await pushAsset(filePath, name, ext);
+		}
+	} else if (meta?.fileMetadata?.[platform]?.assets) {
+		for (const asset of meta.fileMetadata[platform].assets) {
+			const filePath = path.join(sourceDir, asset.path);
+			if (!existsSync(filePath)) {
+				throw new Error(`Missing asset from metadata: ${asset.path}`);
+			}
+			const base = path.basename(asset.path);
+			const ext = asset.ext || undefined;
+			const keyName =
+				ext && !base.endsWith(`.${ext}`) ? `${base}.${ext}` : base;
+			await pushAsset(filePath, keyName, ext);
 		}
 	}
 
@@ -146,15 +212,17 @@ export async function publishExport({
 		runtimeVersion: runtime,
 		launchAsset: {
 			key: "bundle",
-			contentType: "application/javascript",
+			contentType: launchContentType,
 			urlPath: `/assets/${launchKey}`,
 			hash: launchHash,
+			fileExtension: `.${launchExt}`,
 		},
 		assets,
 		metadata: {},
 		extra: {
 			channel,
 			originPublish,
+			hermes,
 		},
 	};
 
