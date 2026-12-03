@@ -424,7 +424,6 @@
 	"multiplayer.code.error": "Failed to connect to the game. Check the code or network settings.",
 	"multiplayer.waitingForHost": "Waiting for host to start",
 	"multiplayer.self": "You",
-	"multiplayer.locationPermissionRequired": "Location permission is required to search for games",
 	"multiplayer.autoDiscoverDisabled": "Automatic game search is disabled",
 
 	"navbar.height": "Navbar height",

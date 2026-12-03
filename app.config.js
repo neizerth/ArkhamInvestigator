@@ -92,7 +92,6 @@ module.exports = {
         "android.permission.BLUETOOTH_CONNECT",
         "android.permission.BLUETOOTH_SCAN",
         "android.permission.NFC",
-        "android.permission.ACCESS_FINE_LOCATION",
       ],
       // expo-sensors (Pedometer/DeviceMotion) merges this in; we only use
       // Accelerometer for table-tilt seat pick — avoid Play "health app" policy.
@@ -153,6 +152,7 @@ module.exports = {
         "react-native-ble-plx",
         {
           isBackgroundEnabled: false,
+          neverForLocation: true,
           bluetoothAlwaysPermission:
             "Allow $(PRODUCT_NAME) to connect to remote NFC readers over Bluetooth.",
         },
@@ -198,6 +198,7 @@ module.exports = {
       "react-native-navigation-mode",
       // Late: override applicationId after Expo sets it from android.package.
       ["./plugins/withAndroidApplicationId", { applicationId: packageId }],
+      "./plugins/withAndroidLocationScope",
     ],
     experiments: {
       typedRoutes: true,

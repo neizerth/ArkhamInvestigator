@@ -7,7 +7,7 @@ import { runBleScan } from "./lib";
 export const BleDiagnosticsPage = () => {
 	const [busy, setBusy] = useState(false);
 	const [status, setStatus] = useState(
-		"Scan for nearby BLE devices (e.g. remote NFC managers). Android will ask for Nearby devices / Location.",
+		"Scan for nearby BLE devices (e.g. remote NFC managers). Android 12+ asks for Nearby devices. Android 11 and older also asks for location.",
 	);
 
 	const scan = async () => {

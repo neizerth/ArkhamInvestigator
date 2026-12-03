@@ -1,4 +1,3 @@
-import { requestAndroidPermission } from "@modules/core/device/shared/lib/logic";
 import { log } from "@modules/core/log/shared/config";
 import { TCP_SERVER_NAME } from "@modules/core/network/shared/config";
 import {
@@ -22,17 +21,8 @@ import {
 } from "@modules/core/network/shared/lib";
 import { createPageVisitFilter } from "@modules/core/router/shared/lib";
 import { routes } from "@shared/config";
-import type { ReturnAwaited } from "@shared/model";
 import type { Service } from "react-native-zeroconf";
-import {
-	call,
-	delay,
-	put,
-	race,
-	select,
-	take,
-	takeLatest,
-} from "redux-saga/effects";
+import { delay, put, race, select, take, takeLatest } from "redux-saga/effects";
 
 const SELF_DISCOVERY_TIMEOUT_MS = 5000;
 const RESTART_COOLDOWN_MS = 15000;
@@ -60,15 +50,6 @@ function* worker() {
 
 	if (networkType === "none" && currentIP) {
 		yield put(setIP(null));
-	}
-
-	const access: ReturnAwaited<typeof requestAndroidPermission> = yield call(
-		requestAndroidPermission,
-		"ACCESS_FINE_LOCATION",
-	);
-
-	if (access && access !== "granted") {
-		return;
 	}
 
 	const nickname: ReturnType<typeof selectNickname> =

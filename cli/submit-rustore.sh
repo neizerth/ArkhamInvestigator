@@ -16,6 +16,9 @@
 #   RUSTORE_PACKAGE_NAME   (default: com.arkhaminvestigator)
 #   RUSTORE_APP_NAME       (default: Investigator)
 #   RUSTORE_PUBLISH_TYPE   (default: MANUAL — INSTANTLY | MANUAL | DELAYED)
+#   RUSTORE_APP_TYPE       (default: GAMES — GAMES | MAIN)
+#                          Must match seo tags already on the active version.
+#                          Tag 45 (Multiplayer Game) is GAMES-only; MAIN is rejected.
 #   RUSTORE_WHATS_NEW      (default: "Release <version>")
 #
 # Usage:
@@ -39,6 +42,9 @@ APK_PATH="${1:-${VERSION}.apk}"
 PACKAGE_NAME="${RUSTORE_PACKAGE_NAME:-com.arkhaminvestigator}"
 APP_NAME="${RUSTORE_APP_NAME:-Investigator}"
 PUBLISH_TYPE="${RUSTORE_PUBLISH_TYPE:-MANUAL}"
+# Active RuStore listing uses GAMES search tags (id 45). Sending MAIN makes
+# create-draft copy those tags onto a non-game version and RuStore returns 400.
+APP_TYPE="${RUSTORE_APP_TYPE:-GAMES}"
 WHATS_NEW="${RUSTORE_WHATS_NEW:-Release ${VERSION}}"
 API_BASE="https://public-api.rustore.ru"
 
@@ -147,8 +153,8 @@ api_post "Create draft" 60 \
 	"${API_BASE}/public/v1/application/${PACKAGE_NAME}/version" \
 	-H "Content-Type: application/json" \
 	-H "Public-Token: ${JWE}" \
-	-d "$(jq -n --arg name "$APP_NAME" --arg pt "$PUBLISH_TYPE" --arg wn "$WHATS_NEW" \
-		'{appName: $name, appType: "MAIN", publishType: $pt, whatsNew: $wn}')"
+	-d "$(jq -n --arg name "$APP_NAME" --arg at "$APP_TYPE" --arg pt "$PUBLISH_TYPE" --arg wn "$WHATS_NEW" \
+		'{appName: $name, appType: $at, publishType: $pt, whatsNew: $wn}')"
 
 # body may be a scalar version id or an object
 VERSION_ID=$(jq -r '
