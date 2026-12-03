@@ -80,7 +80,7 @@ export const ProximityDiagnosticsPage = () => {
 	const toggleForceBlank = async () => {
 		const next = !forceBlank;
 		setForceBlank(next);
-		if (Platform.OS === "android") {
+		if (Platform.OS !== "web") {
 			try {
 				await ProximityScreen.setBlanked(next);
 			} catch {
@@ -120,9 +120,22 @@ export const ProximityDiagnosticsPage = () => {
 
 		subRef.current = ProximityScreen.addListener(
 			"onProximityChange",
-			({ near, value, maxRange, wakeLockHeld, eventCount }) => {
+			({
+				near,
+				value,
+				maxRange,
+				wakeLockHeld,
+				eventCount,
+				monitoringEnabled,
+				polls,
+			}) => {
+				// Native auto-blanks on near; keep force-blank if user toggled it.
 				if (!near && !forceBlankRef.current) {
 					void ProximityScreen.setBlanked(false).catch(() => {
+						// ignore
+					});
+				} else if (near && Platform.OS === "android") {
+					void ProximityScreen.setBlanked(true).catch(() => {
 						// ignore
 					});
 				}
@@ -131,14 +144,30 @@ export const ProximityDiagnosticsPage = () => {
 						? ` value=${value.toFixed(2)}${
 								typeof maxRange === "number" ? `/${maxRange.toFixed(2)}` : ""
 							}`
-						: " value=?";
+						: Platform.OS === "ios"
+							? " value=n/a (iOS bool-only)"
+							: " value=?";
 				const lock =
 					typeof wakeLockHeld === "boolean"
 						? ` lock=${wakeLockHeld ? "held" : "no"}`
 						: "";
 				const n = typeof eventCount === "number" ? ` events=${eventCount}` : "";
+				const mon =
+					typeof monitoringEnabled === "boolean"
+						? ` mon=${monitoringEnabled ? "on" : "OFF"}`
+						: "";
+				const p = typeof polls === "number" ? ` polls=${polls}` : "";
+				const stuck =
+					!near &&
+					typeof polls === "number" &&
+					polls >= 20 &&
+					(eventCount ?? 1) <= 1
+						? " — sensor stuck FAR (try Phone app to ear / unplug USB)"
+						: "";
 				setStatus(
-					near ? `NEAR — blanking.${raw}${lock}${n}` : `FAR.${raw}${lock}${n}`,
+					near
+						? `NEAR — blanking.${raw}${lock}${n}${mon}${p}`
+						: `FAR.${raw}${lock}${n}${mon}${p}${stuck}`,
 				);
 			},
 		);
@@ -146,7 +175,9 @@ export const ProximityDiagnosticsPage = () => {
 		await ProximityScreen.activate();
 		setActive(true);
 		setStatus(
-			`Listening. ${formatInfo(info)}. Cover earpiece — value should drop, near→true.`,
+			Platform.OS === "ios"
+				? `Listening. ${formatInfo(info)}. Cover the top earpiece grill (not the screen) — near→true, screen blanks.`
+				: `Listening. ${formatInfo(info)}. Cover earpiece — value should drop, near→true.`,
 		);
 	};
 

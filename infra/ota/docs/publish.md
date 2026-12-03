@@ -29,13 +29,24 @@ See [`../rex/README.md`](../rex/README.md). DNS for `ota-rex.ahlcg.org` must **n
 
 ## Publish
 
-Prepare:
+Export (Hermes `.hbc` — do **not** rename to `.js`):
 
+```bash
+npx expo export --platform ios --output-dir dist/ota-export
+# or android
+npx expo export --platform android --output-dir dist/ota-export
 ```
-dist/ota-export/
-  android/
-    bundle.js
-    assets/...
+
+`ota:publish` reads either raw `metadata.json` from `expo export`, or a normalized
+`dist/ota-export/<platform>/bundle.hbc` layout. Hermes bytecode must match the
+Hermes inside the installed binary (same RN / same lockfile as the store build).
+A mismatched or `.hbc→.js` rename causes download-to-100% then `ErrorRecovery` crash
+(especially with `disableAntiBrickingMeasures`).
+
+Broken iOS update → rollback pointer (clients return to embedded):
+
+```bash
+npm run ota:promote -- --type rollback --channel production --runtime 55.0.0 --platform ios
 ```
 
 **Both origins** (same `updateId`):

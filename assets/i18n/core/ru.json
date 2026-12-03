@@ -27,7 +27,6 @@
 	"multiplayer.playersCount": "Игроков",
 	"multiplayer.code.error": "Не удалось подключиться к игре. Проверьте код или настройки сети.",
 	"multiplayer.self": "Вы",
-	"multiplayer.locationPermissionRequired": "Нужен доступ к местоположению для поиска игр",
 	"multiplayer.autoDiscoverDisabled": "Автоматический поиск игр отключен",
 
 	"navbar.height": "Высота панели навигации",

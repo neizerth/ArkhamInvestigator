@@ -14,7 +14,6 @@ export async function requestBlePermissions(): Promise<BlePermissionResult> {
 			const result = await PermissionsAndroid.requestMultiple([
 				PermissionsAndroid.PERMISSIONS.BLUETOOTH_SCAN,
 				PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT,
-				PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
 			]);
 
 			const denied = Object.entries(result)
@@ -24,7 +23,7 @@ export async function requestBlePermissions(): Promise<BlePermissionResult> {
 			if (denied.length > 0) {
 				return {
 					ok: false,
-					summary: `Bluetooth permission denied: ${denied.join(", ")}. Allow Nearby devices / Location for AI Dev.`,
+					summary: `Bluetooth permission denied: ${denied.join(", ")}. Allow Nearby devices.`,
 				};
 			}
 

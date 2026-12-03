@@ -8,7 +8,38 @@ cd "$ROOT"
 
 UDID="${IOS_DEVICE_UDID:-}"
 BUNDLE_ID="${IOS_BUNDLE_ID:-com.arkhaminvestigator.dev}"
-APP_NAME="${IOS_APP_NAME:-AIDev.app}"
+EXPECT_BUNDLE_ID="com.arkhaminvestigator.dev"
+
+current_bundle_id() {
+  # Prefer Debug PRODUCT_BUNDLE_IDENTIFIER from the Xcode project.
+  sed -n 's/.*PRODUCT_BUNDLE_IDENTIFIER = \([^;]*\);.*/\1/p' \
+    ios/Investigator.xcodeproj/project.pbxproj 2>/dev/null | head -1
+}
+
+ensure_dev_ios_project() {
+  if [ ! -f ios/Investigator.xcodeproj/project.pbxproj ]; then
+    echo "ios/ missing — running development prebuild..." >&2
+    npm run i:pd
+    return
+  fi
+  current="$(current_bundle_id || true)"
+  if [ "$current" != "$EXPECT_BUNDLE_ID" ]; then
+    echo "ios/ bundle id is '${current:-unknown}', need $EXPECT_BUNDLE_ID" >&2
+    echo "Running development prebuild (npm run i:pd)..." >&2
+    npm run i:pd
+  fi
+}
+
+find_built_app() {
+  # Expo PRODUCT_NAME follows app.config name ("AI Dev" → "AI Dev.app").
+  # Keep AIDev.app as a legacy fallback.
+  ls -dt \
+    "$HOME"/Library/Developer/Xcode/DerivedData/Investigator-*/Build/Products/Debug-iphoneos/"AI Dev.app" \
+    "$HOME"/Library/Developer/Xcode/DerivedData/Investigator-*/Build/Products/Debug-iphoneos/AIDev.app \
+    2>/dev/null | head -1 || true
+}
+
+ensure_dev_ios_project
 
 set +e
 if [ -n "$UDID" ]; then
@@ -19,10 +50,10 @@ fi
 EXPO_STATUS=$?
 set -e
 
-APP="$(ls -dt "$HOME"/Library/Developer/Xcode/DerivedData/Investigator-*/Build/Products/Debug-iphoneos/"$APP_NAME" 2>/dev/null | head -1 || true)"
+APP="$(find_built_app)"
 
 if [ -z "$APP" ] || [ ! -d "$APP" ]; then
-  echo "No built $APP_NAME found under DerivedData; expo exit=$EXPO_STATUS" >&2
+  echo "No built AI Dev.app / AIDev.app under DerivedData; expo exit=$EXPO_STATUS" >&2
   exit "${EXPO_STATUS:-1}"
 fi
 

@@ -1,13 +1,17 @@
 export type ProximityChangeEvent = {
 	near: boolean;
-	/** Raw sensor centimetres (Android). */
+	/** Raw cm on Android; on iOS binary 0=near / 1=far (no hardware distance). */
 	value?: number;
-	/** Sensor maximumRange (Android). */
+	/** Sensor maximumRange (Android) or 1 on iOS. */
 	maxRange?: number;
 	/** Whether PROXIMITY_SCREEN_OFF wake lock is held (Android). */
 	wakeLockHeld?: boolean;
-	/** Number of native sensor callbacks since activate. */
+	/** Number of near/far transitions (+ initial) since activate. */
 	eventCount?: number;
+	/** iOS: UIDevice.isProximityMonitoringEnabled at sample time. */
+	monitoringEnabled?: boolean;
+	/** iOS: poll ticks while activated (notification fallback). */
+	polls?: number;
 };
 
 export type ProximitySensorInfo = {

@@ -1,4 +1,3 @@
-import { AndroidPermissionFragment } from "@modules/core/device/shared/ui";
 import {
 	selectHostIP,
 	selectNetworkDiscoveryEnabled,
@@ -18,16 +17,10 @@ export type HostDiscoveryProps = ViewProps & {
 };
 
 export const HostDiscovery = (props: HostDiscoveryProps) => {
-	const { t } = useTranslation();
 	return (
 		<C.Container {...props}>
 			<StoreDisplay selector={selectNetworkDiscoveryEnabled}>
-				<AndroidPermissionFragment
-					permission="ACCESS_FINE_LOCATION"
-					fallback={<Text>{t`multiplayer.locationPermissionRequired`}</Text>}
-				>
-					<Container {...props} />
-				</AndroidPermissionFragment>
+				<Container {...props} />
 			</StoreDisplay>
 		</C.Container>
 	);
