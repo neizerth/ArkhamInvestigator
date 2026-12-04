@@ -21,7 +21,7 @@
 		"expo:lint": "expo lint",
 		"circular": "npx madge --circular slices/",
 		"t": "npm run ts:check",
-		"ts:check": "./node_modules/tsgo/bin/tsc",
+		"ts:check": "./node_modules/tsgo/bin/tsc --incremental --tsBuildInfoFile .cache/tsconfig.tsbuildinfo",
 		"f": "npm run format",
 		"lint": "npx @biomejs/biome check ./slices ./modules",
 		"format": "npx @biomejs/biome check --write ./slices ./modules",
