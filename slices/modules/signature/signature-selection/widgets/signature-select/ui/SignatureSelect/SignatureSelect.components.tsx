@@ -5,12 +5,14 @@ import { SignatureSelectFooter } from "../SignatureSelectFooter";
 
 import { SignatureList } from "@modules/signature/base/entities/ui";
 import { SignaturePreviewList } from "@modules/signature/base/features/base/ui";
+import { Orientation } from "expo-screen-orientation";
 import { getFooterStyle, getListPaddingBottom } from "./SignatureSelect.styles";
 
 export const Container = styled(View)`
   flex: 1;
 	${({ theme: { safeAreaInsets, orientation, size } }) => css`
-		padding: 0px ${safeAreaInsets.left}px;
+		padding-left: ${orientation.orientation === Orientation.LANDSCAPE_LEFT ? 0 : safeAreaInsets.left}px;
+		padding-right: ${safeAreaInsets.right}px;
 		flex-direction: ${orientation.landscape ? "row" : "column"};
 		gap: ${orientation.landscape ? size.gap.small : 0}px;
 	`}

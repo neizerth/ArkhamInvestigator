@@ -1,6 +1,7 @@
-import { useLandscapeOrientation } from "@modules/core/device/entities/base/lib";
+import { selectScreenOrientation } from "@modules/core/device/shared/lib";
 import { size } from "@shared/config";
-import { getGridItemSize } from "@shared/lib";
+import { getGridItemSize, useAppSelector } from "@shared/lib";
+import { Orientation } from "expo-screen-orientation";
 import { useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { FACTION_SELECT_ITEM_SIZE } from "../../config";
@@ -9,11 +10,18 @@ export const minColumnsCount = 3;
 export const maxImageSize = 100;
 
 export const useImageSize = () => {
-	const isLandscape = useLandscapeOrientation();
+	const orientation = useAppSelector(selectScreenOrientation);
+	const isLandscape =
+		orientation === Orientation.LANDSCAPE_RIGHT ||
+		orientation === Orientation.LANDSCAPE_LEFT;
+
 	const insets = useSafeAreaInsets();
 	const window = useWindowDimensions();
 
-	const horizontalInsets = insets.left + insets.right;
+	const leftInsets =
+		orientation === Orientation.LANDSCAPE_LEFT ? 0 : insets.left;
+
+	const horizontalInsets = leftInsets + insets.right;
 
 	const width = isLandscape
 		? window.width -
