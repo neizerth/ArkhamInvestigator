@@ -1,10 +1,10 @@
 import { CrimsonPro, EBGaramond, FZShuTi, FangSong } from "@assets/fonts";
 import { SanCn } from "@assets/fonts";
 import { Yoon } from "@assets/fonts";
-import { color } from "@shared/config";
 import { type KeyConfig, getKeyConfig } from "@shared/lib";
 import type { ComponentStyleMap } from "@shared/ui";
 import type { TextStyle } from "react-native";
+import type { DefaultTheme } from "styled-components/native";
 import { boardText } from "../../config";
 
 const zhComponentStyles: ComponentStyleMap = {
@@ -72,12 +72,14 @@ type GetComponentStylesOptions = {
 	language: string;
 	unit: number;
 	ios: boolean;
+	theme: DefaultTheme;
 };
 
 export const getInvestigatorTextStyle = ({
 	language,
 	unit,
 	ios,
+	theme,
 }: GetComponentStylesOptions) => {
 	const iconFontSize = unit * boardText.ratio.icon;
 	const fontSize = unit * boardText.ratio.text;
@@ -112,7 +114,7 @@ export const getInvestigatorTextStyle = ({
 			break: {
 				height: fontSize * 2.7,
 			},
-			color: color.text,
+			color: theme.color.text,
 		},
 		ko: {
 			...localeComponentStyles.ko,

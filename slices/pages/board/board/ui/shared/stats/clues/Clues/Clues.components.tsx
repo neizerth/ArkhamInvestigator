@@ -1,7 +1,7 @@
 import { Icon, type IconProps } from "@modules/core/icon/shared/ui";
 import { ClueStatBackground } from "@modules/core/theme/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color, gameAssets } from "@shared/config";
+import { gameAssets } from "@shared/config";
 import { Value as BaseValue } from "@shared/ui";
 import type { FC } from "react";
 import styled, { css } from "styled-components/native";
@@ -18,15 +18,15 @@ export const Container = styled(BaseContainer)`
 `;
 
 export const Value = styled(BaseValue)`
-  color: ${color.clue};
+  color: ${({ theme }) => theme.color.clue};
 `;
 
-export const Picker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs(({ theme }) => ({
 	valueStyle: {
-		color: color.clue,
+		color: theme.color.clue,
 	},
 	itemHeight: assetsSize.main,
-})`
+}))`
   position: absolute;
 `;
 

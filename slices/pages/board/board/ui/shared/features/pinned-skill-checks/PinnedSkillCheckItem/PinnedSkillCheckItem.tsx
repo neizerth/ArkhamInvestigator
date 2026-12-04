@@ -20,6 +20,7 @@ import { useAppDispatch, useAppSelector } from "@shared/lib";
 import { useCallback, useMemo } from "react";
 import type { ViewProps } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
+import { useTheme } from "styled-components/native";
 import * as C from "./PinnedSkillCheckItem.components";
 import { getExpressionDisplayStyle } from "./PinnedSkilllCheckItem.styles";
 
@@ -33,6 +34,7 @@ export const PinnedSkillCheckItem = ({
 	isLast,
 	...props
 }: PinnedSkillCheckItemProps) => {
+	const theme = useTheme();
 	const dispatch = useAppDispatch();
 	const language = useAppSelector(selectCurrentLanguage);
 	const tapToHide = useAppSelector(selectTapToHidePins);
@@ -50,7 +52,7 @@ export const PinnedSkillCheckItem = ({
 
 	const odds = showOdds && skillOddsMatrix?.[0];
 
-	const displayStyle = getExpressionDisplayStyle(language);
+	const displayStyle = getExpressionDisplayStyle(theme, language);
 
 	const { id, type } = item;
 

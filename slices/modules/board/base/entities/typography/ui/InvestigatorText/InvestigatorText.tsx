@@ -7,14 +7,15 @@ import type { InvestigatorTextProps } from "./InvestigatorText.types";
 
 export const InvestigatorText = (props: InvestigatorTextProps) => {
 	const { text, locale } = props.investigator;
-	const { platform } = useTheme();
+	const theme = useTheme();
 
 	const { unit = 0 } = props;
 
 	const styleSheet = getInvestigatorTextStyle({
 		language: locale,
 		unit,
-		ios: platform.ios,
+		ios: theme.platform.ios,
+		theme,
 	});
 
 	const componentStyles = mergeDeepRight(

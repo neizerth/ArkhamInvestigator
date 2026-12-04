@@ -1,14 +1,13 @@
 import { ChaosBagRevealedToken } from "@modules/chaos-bag/reveal/base/entities/ui";
 import { Icon } from "@modules/core/icon/shared/ui";
 import { GameText } from "@modules/core/theme/shared/ui";
-import { color, size } from "@shared/config";
 import { Row } from "@shared/ui";
 import type { FC } from "react";
 import { View, type ViewProps } from "react-native";
-import styled from "styled-components/native";
+import styled, { type DefaultTheme } from "styled-components/native";
 
 export const Container = styled(View)`
-  padding-top: ${size.gap.default}px
+  padding-top: ${({ theme }) => theme.size.gap.default}px
 `;
 
 export const Table = styled(View)`
@@ -20,22 +19,22 @@ type TrProps = ViewProps & {
 };
 
 export const Tr: FC<TrProps> = styled(Row)`
-  ${({ last }: TrProps) =>
+  ${({ last, theme }: TrProps & { theme: DefaultTheme }) =>
 		!last &&
 		`
     border-bottom-width: 1px;
-    border-bottom-color: ${color.title};
+    border-bottom-color: ${theme.color.title};
   `}
 `;
 
 export const Option = styled(Row)`
   align-items: center;
-  gap: ${size.gap.small}px;
+  gap: ${({ theme }) => theme.size.gap.small}px;
   padding: 5px 0px;
 `;
 
 export const CheckIcon = styled(Icon)`
-  color: ${color.text};
+  color: ${({ theme }) => theme.color.text};
 `;
 
 export const Vr = styled(View)`
@@ -49,7 +48,7 @@ type TdProps = ViewProps & {
 export const Td: FC<TdProps> = styled(View)`
   align-items: center;
   justify-content: center;
-  padding: ${size.gap.small}px ${size.gap.small}px;
+  padding: ${({ theme }) => theme.size.gap.small}px ${({ theme }) => theme.size.gap.small}px;
   ${({ width }: TdProps) => width && `width: ${width}px;`}
 `;
 
@@ -67,8 +66,8 @@ export const Text = styled(GameText).attrs({
 `;
 
 export const Effect = styled(Td)`
-  padding-left: ${size.gap.default}px;
+  padding-left: ${({ theme }) => theme.size.gap.default}px;
   padding-right: 0px;
-  gap: ${size.gap.small}px;
+  gap: ${({ theme }) => theme.size.gap.small}px;
   flex: 1;
 `;

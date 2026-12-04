@@ -1,6 +1,5 @@
 import { Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color } from "@shared/config";
 import { Row } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
@@ -25,10 +24,10 @@ export const OneMore = styled(TouchableOpacity)`
   height: 48px;
   justify-content: center;
   align-items: center;
-  border: 1px dashed ${color.dark10};
+  border: 1px dashed ${({ theme }) => theme.color.dark10};
   border-radius: 30px;
 `;
 
 export const Plus = styled(Icon)`
-  color: ${color.dark10};
+  color: ${({ theme }) => theme.color.dark10};
 `;

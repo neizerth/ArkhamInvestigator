@@ -8,8 +8,10 @@ import styled, { css } from "styled-components/native";
 export const Container = styled(View)`
   justify-content: flex-end;
   filter: drop-shadow(0 0 5px rgb(0, 0, 0, 1));
-  ${({ theme: { size, color, navbarHeight, statusBarHeight } }) => css`
-    padding: ${statusBarHeight + size.gap.default}px ${size.gap.default}px ${navbarHeight + size.gap.small}px;
+  ${({
+		theme: { size, color, navbarHeight, statusBarHeight, safeAreaInsets },
+	}) => css`
+    padding: ${statusBarHeight + safeAreaInsets.top + size.gap.default}px ${size.gap.default + safeAreaInsets.left}px ${navbarHeight + size.gap.small + safeAreaInsets.bottom}px ${size.gap.default + safeAreaInsets.left}px;
     background-color: ${color.modal.background.light};
   `}
 `;

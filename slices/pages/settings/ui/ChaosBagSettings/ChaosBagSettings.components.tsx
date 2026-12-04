@@ -1,4 +1,3 @@
-import { size } from "@shared/config";
 import { Row as BaseRow, Section as BaseSection } from "@shared/ui";
 import { StoreCheckbox } from "@widgets/control/store-checkbox";
 import { View } from "react-native";
@@ -7,11 +6,11 @@ import styled from "styled-components/native";
 export const Container = styled(View)`
 `;
 
-export const Section = styled(BaseSection).attrs({
+export const Section = styled(BaseSection).attrs(({ theme }) => ({
 	bodyStyle: {
-		gap: size.gap.default,
+		gap: theme.size.gap.default,
 	},
-})`
+}))`
 `;
 
 export const Row = styled(BaseRow)`

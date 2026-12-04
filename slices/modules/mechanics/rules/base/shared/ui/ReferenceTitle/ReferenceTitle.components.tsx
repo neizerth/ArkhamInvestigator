@@ -1,6 +1,5 @@
 import { Arkhamic, Conkordia, FZLiBian, SanCn } from "@assets/fonts";
 import { withLocale } from "@modules/core/i18n/shared/lib";
-import { color } from "@shared/config";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
@@ -18,7 +17,7 @@ export const UnderlineGroup = styled(View)`
 export const Underline = styled(View)`
   flex: 1;
   height: 1px;
-  background-color: ${color.text};
+  background-color: ${({ theme }) => theme.color.text};
 `;
 
 export const Title = withLocale({

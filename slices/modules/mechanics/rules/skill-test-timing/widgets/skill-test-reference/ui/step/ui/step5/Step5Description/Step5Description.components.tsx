@@ -1,5 +1,4 @@
 import { ChaosBagRevealedToken } from "@modules/chaos-bag/reveal/base/entities/ui";
-import { color, size } from "@shared/config";
 import { Row, Text } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
@@ -25,12 +24,12 @@ export const SignView = styled(View)`
 `;
 
 export const Sign = styled(Text)`
-  color: ${color.text};
+  color: ${({ theme }) => theme.color.text};
   font-size: 22px;
 `;
 
 export const Result = styled(Item)`
-  gap: ${size.gap.small}px;
+  gap: ${({ theme }) => theme.size.gap.small}px;
   justify-content: flex-end;
-  padding-right: ${size.gap.small}px
+  padding-right: ${({ theme }) => theme.size.gap.small}px
 `;

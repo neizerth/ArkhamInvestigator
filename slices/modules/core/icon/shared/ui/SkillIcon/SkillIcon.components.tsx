@@ -1,4 +1,3 @@
-import { color } from "@shared/config";
 import type { PropsWithSkill } from "@shared/model";
 import type { FC } from "react";
 import { View } from "react-native";
@@ -20,7 +19,7 @@ export const Background: FC<IconProps & PropsWithSkill & PropsWithTheme> =
   top: 0;
   z-index: 1;
   ${({ skillType, dark }: PropsWithSkill & PropsWithTheme) => css`
-    color: ${color.skill[skillType][dark ? "dark" : "light"]};
+    color: ${({ theme }) => theme.color.skill[skillType][dark ? "dark" : "light"]};
   `}
 `;
 

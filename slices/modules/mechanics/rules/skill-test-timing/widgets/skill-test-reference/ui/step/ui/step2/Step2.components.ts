@@ -1,5 +1,4 @@
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color } from "@shared/config";
 import type { SkillType } from "@shared/model";
 import {
 	Value as BaseValue,
@@ -13,17 +12,17 @@ import styled, { css } from "styled-components/native";
 export const Container = styled(View)`
 `;
 
-export const Control = styled(NumericControl).attrs({
+export const Control = styled(NumericControl).attrs(({ theme }) => ({
 	buttonStyle: {
 		backgroundColor: "transparent",
 	},
 	textStyle: {
-		color: color.title,
+		color: theme.color.title,
 	},
 	disabledTextStyle: {
-		color: color.gray20,
+		color: theme.color.gray20,
 	},
-})`
+}))`
   
 `;
 
@@ -40,6 +39,6 @@ type ValueProps = BaseValueProps & {
 export const Value: FC<ValueProps> = styled(BaseValue)`
   font-size: 22px;
   ${({ skillType }: ValueProps) => css`
-    color: ${color.skill[skillType].light};
+    color: ${({ theme }) => theme.color.skill[skillType].light};
   `}
 `;

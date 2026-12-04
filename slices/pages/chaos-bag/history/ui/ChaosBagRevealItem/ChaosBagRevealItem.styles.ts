@@ -1,6 +1,6 @@
 import { Copasetic } from "@assets/fonts";
-import { color, font } from "@shared/config";
 import type { TextStyle, ViewStyle } from "react-native";
+import type { DefaultTheme } from "styled-components/native";
 
 type ReturnStyle = {
 	statStyle: TextStyle;
@@ -9,17 +9,19 @@ type ReturnStyle = {
 	expressionStyle: ViewStyle;
 };
 
-export const getExpressionDisplayStyles = (): ReturnStyle => {
-	const fontSize = font.size.small;
+export const getExpressionDisplayStyles = (
+	theme: DefaultTheme,
+): ReturnStyle => {
+	const fontSize = theme.font.size.small;
 	const statStyle = {
-		fontSize: font.size.small * 0.9,
+		fontSize: theme.font.size.small * 0.9,
 		lineHeight: fontSize,
 	};
 	return {
 		statStyle,
 		textStyle: {
 			fontSize,
-			color: color.light10,
+			color: theme.color.light10,
 			fontFamily: Copasetic.regular,
 			lineHeight: fontSize * 1.1,
 		},

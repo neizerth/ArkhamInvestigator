@@ -18,7 +18,17 @@ const migrate = createMigrate(
 );
 
 const rootReducer = combineReducers(reducers);
-const reducer = persistReducer(
+
+type RootReducerState = ReturnType<typeof rootReducer>;
+
+export type RootState = RootReducerState & {
+	_persist: {
+		version: number;
+		rehydrated: boolean;
+	};
+};
+
+const reducer = persistReducer<RootReducerState>(
 	{
 		...persistStorageConfig,
 		migrate,

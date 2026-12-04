@@ -2,9 +2,9 @@ import { selectDescriptionHeight } from "@modules/board/base/entities/descriptio
 import { selectPickerSize } from "@modules/core/control/entities/picker/lib";
 import type { PickerSize } from "@modules/core/control/entities/picker/model";
 import { selectNavbarHeight } from "@modules/core/device/shared/lib";
-import { size } from "@shared/config";
 import { useAppSelector } from "@shared/lib";
 import type { ViewStyle } from "react-native";
+import { useTheme } from "styled-components/native";
 
 const pickerSizeStyle: Record<PickerSize, ViewStyle> = {
 	small: {
@@ -15,6 +15,7 @@ const pickerSizeStyle: Record<PickerSize, ViewStyle> = {
 };
 
 export const useFooterStyle = () => {
+	const theme = useTheme();
 	const descriptionHeight = useAppSelector(selectDescriptionHeight("current"));
 	const pickerSize = useAppSelector(selectPickerSize);
 	const navbarHeight = useAppSelector(selectNavbarHeight);
@@ -22,7 +23,7 @@ export const useFooterStyle = () => {
 	const style = pickerSizeStyle[pickerSize];
 
 	const container: ViewStyle = {
-		paddingBottom: descriptionHeight + size.gap.small + navbarHeight,
+		paddingBottom: descriptionHeight + theme.size.gap.small + navbarHeight,
 		...style,
 	};
 

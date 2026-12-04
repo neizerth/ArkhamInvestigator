@@ -1,5 +1,4 @@
 import { Copasetic } from "@assets/fonts";
-import { color } from "@shared/config";
 import { UnscaledText, type UnscaledTextProps } from "@shared/ui";
 import type { FC } from "react";
 import type { RuleSet } from "styled-components";
@@ -39,6 +38,6 @@ export const Text: FC<TextProps> = styled(UnscaledText)`
   ${({ selected }: TextProps) =>
 		selected &&
 		css`
-    color: ${color.dark10};
+    color: ${({ theme }) => theme.color.dark10};
   `}
 `;

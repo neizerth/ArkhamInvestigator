@@ -1,6 +1,5 @@
 import { Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color } from "@shared/config";
 import styled from "styled-components/native";
 
 export const Container = styled(TouchableOpacity)`
@@ -12,5 +11,5 @@ export const Container = styled(TouchableOpacity)`
 
 export const CloseIcon = styled(Icon)`
   font-size: 24px;
-  color: ${color.light10};
+  color: ${({ theme }) => theme.color.light10};
 `;

@@ -8,6 +8,7 @@ import { useAppDispatch, useAppSelector } from "@shared/lib";
 import { useCallback } from "react";
 import type { ListRenderItemInfo, ViewProps } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
+import { useTheme } from "styled-components/native";
 import * as C from "./ChaosBagRevealItem.components";
 import { getExpressionDisplayStyles } from "./ChaosBagRevealItem.styles";
 
@@ -21,6 +22,7 @@ export const ChaosBagRevealItem = ({
 	position,
 	...props
 }: ChaosBagRevealItemProps) => {
+	const theme = useTheme();
 	const dispatch = useAppDispatch();
 
 	const { boardId, tokens, id } = item;
@@ -72,7 +74,7 @@ export const ChaosBagRevealItem = ({
 		onLongPress: removeItem,
 	});
 
-	const expressionStyles = getExpressionDisplayStyles();
+	const expressionStyles = getExpressionDisplayStyles(theme);
 
 	return (
 		<GestureDetector gesture={longPress}>

@@ -6,6 +6,7 @@ import type { ImageBackgroundProps } from "@shared/ui";
 import { memo, useMemo } from "react";
 import type { ViewStyle } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
+import { useTheme } from "styled-components/native";
 import * as C from "./InvestigatorTitle.components";
 import { getTitleStyle } from "./InvestigatorTitle.styles";
 
@@ -53,7 +54,8 @@ export const InvestigatorTitle = (props: InvestigatorTitleProps) => {
 	const name = formatGameText(props.name);
 	const subname = formatGameText(props.subname);
 
-	const style = getTitleStyle(props);
+	const theme = useTheme();
+	const style = getTitleStyle({ ...props, theme });
 
 	const showId = !unique && !single;
 

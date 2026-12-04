@@ -1,6 +1,6 @@
-import { color } from "@shared/config";
 import type { PropsWithFaction } from "@shared/model";
 import type { ViewProps } from "react-native";
+import { useTheme } from "styled-components/native";
 import * as C from "./FactionSVGPattern.components";
 import { factionPatternWidth, factionPatterns, patternHeight } from "./images";
 
@@ -11,6 +11,7 @@ export type FactionSVGPatternProps = ViewProps &
 	};
 
 export const FactionSVGPattern = (props: FactionSVGPatternProps) => {
+	const theme = useTheme();
 	const { faction, width, height } = props;
 
 	const Pattern = factionPatterns[faction];
@@ -32,7 +33,7 @@ export const FactionSVGPattern = (props: FactionSVGPatternProps) => {
 				patternHeight={patternHeight}
 				resizeMode={resizeMode}
 			>
-				<Pattern color={color.white} />
+				<Pattern color={theme.color.white} />
 			</C.Background>
 		</C.Container>
 	);

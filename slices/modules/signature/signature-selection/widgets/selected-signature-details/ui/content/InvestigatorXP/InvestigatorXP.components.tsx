@@ -1,6 +1,5 @@
 import { Alegreya } from "@assets/fonts";
 import { Icon } from "@modules/core/icon/shared/ui";
-import { size } from "@shared/config";
 import { NumericControl, Row, Text } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
@@ -22,7 +21,7 @@ export const Value = styled(Text)`
 `;
 
 export const Controls = styled(Row)`
-  padding-top: ${size.gap.default}px;
+  padding-top: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const ControlIcon = styled(Icon)`

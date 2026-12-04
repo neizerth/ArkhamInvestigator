@@ -1,5 +1,5 @@
-import { size } from "@shared/config";
 import type { TextStyle, ViewStyle } from "react-native";
+import type { DefaultTheme } from "styled-components/native";
 
 export const columnStyles: ViewStyle[] = [
 	{
@@ -12,14 +12,14 @@ export const columnStyles: ViewStyle[] = [
 	{ flex: 1 },
 ];
 
-export const headerStyle: ViewStyle = {
-	paddingBlock: size.gap.small,
+export const getHeaderStyle = (theme: DefaultTheme): ViewStyle => ({
+	paddingBlock: theme.size.gap.small,
 	alignItems: "center",
-};
+});
 
-export const cellStyle: ViewStyle = {
-	paddingBlock: size.gap.small,
-};
+export const getCellStyle = (theme: DefaultTheme): ViewStyle => ({
+	paddingBlock: theme.size.gap.small,
+});
 
 export const cellTextStyle: TextStyle = {};
 

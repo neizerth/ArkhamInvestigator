@@ -1,7 +1,6 @@
 import { Enthalpy298 } from "@assets/fonts";
 import { withLocale } from "@modules/core/i18n/shared/lib";
 import { type DefinedIconProps, Icon } from "@modules/core/icon/shared/ui";
-import { color, font, size } from "@shared/config";
 import { Row } from "@shared/ui";
 import type { FC } from "react";
 import styled from "styled-components/native";
@@ -33,8 +32,8 @@ export const Pin: FC<DefinedIconProps> = styled(Icon).attrs({
 	icon: "pushpin",
 })`
   position: absolute;
-  right: ${-size.gap.medium}px;
-  top: ${-size.gap.small}px;
+  right: ${({ theme }) => -theme.size.gap.medium}px;
+  top: ${({ theme }) => -theme.size.gap.small}px;
   color: ${skillCheckColor.checkIcon};
   font-size: 12px;
 `;
@@ -55,13 +54,13 @@ const zhTextConfig = {
 };
 
 export const TitleText = withLocale({
-	style: {
+	style: (theme) => ({
 		default: {
 			fontFamily: Enthalpy298.regular,
 			lineHeight: 25,
-			color: color.light10,
-			fontSize: font.size.small,
-			backgroundColor: color.dark30,
+			color: theme.color.light10,
+			fontSize: theme.font.size.small,
+			backgroundColor: theme.color.dark30,
 			paddingVertical: 2,
 			paddingHorizontal: 5,
 			borderRadius: 2,
@@ -73,5 +72,5 @@ export const TitleText = withLocale({
 		},
 		zh: zhTextConfig,
 		"zh-cn": zhTextConfig,
-	},
+	}),
 });

@@ -3,7 +3,6 @@ import {
 	ChaosTokenPreview,
 } from "@modules/chaos-bag/base/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color, size } from "@shared/config";
 import { NumericControl, Row } from "@shared/ui";
 import styled from "styled-components/native";
 
@@ -16,14 +15,14 @@ export const TokenButton = styled(TouchableOpacity)`
 `;
 
 export const Content = styled(Row)`
-	gap: ${size.gap.small}px;
+	gap: ${({ theme }) => theme.size.gap.small}px;
 	align-items: center;
 `;
 
 export const Value = styled(ChaosTokenCounter)`
 `;
 
-export const Control = styled(NumericControl).attrs({
+export const Control = styled(NumericControl).attrs(({ theme }) => ({
 	buttonStyle: {
 		// backgroundColor: "#D6CFB9",
 		backgroundColor: "transparent",
@@ -32,14 +31,14 @@ export const Control = styled(NumericControl).attrs({
 	},
 	textStyle: {
 		// color: color.text,
-		color: color.light10,
+		color: theme.color.light10,
 	},
 	minTextStyle: {
-		color: color.dark10,
+		color: theme.color.dark10,
 	},
 	maxTextStyle: {
-		color: color.dark10,
+		color: theme.color.dark10,
 	},
-})`
+}))`
 	gap: 0px;
 `;

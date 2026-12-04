@@ -1,5 +1,5 @@
 import { DoomStatBackground } from "@modules/core/theme/shared/ui";
-import { color, gameAssets } from "@shared/config";
+import { gameAssets } from "@shared/config";
 import styled from "styled-components/native";
 import { assetsSize } from "../../../../../config";
 import { withStat } from "../../../../../lib";
@@ -13,15 +13,15 @@ export const Container = styled(BaseContainer)`
   
 `;
 
-export const Picker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs(({ theme }) => ({
 	valueStyle: {
-		color: color.doom.dark,
+		color: theme.color.doom.dark,
 	},
 	textStyle: {
-		color: color.black,
+		color: theme.color.black,
 	},
 	stroke: false,
 	itemHeight: assetsSize.main,
-})`
+}))`
   position: absolute;
 `;

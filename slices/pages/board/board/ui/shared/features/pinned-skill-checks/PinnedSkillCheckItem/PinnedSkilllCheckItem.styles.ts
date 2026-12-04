@@ -1,9 +1,10 @@
 import { CrimsonPro, EBGaramond, FangSong, Yoon } from "@assets/fonts";
-import { color, font } from "@shared/config";
 import { getKeyConfig } from "@shared/lib";
 import type { ExpressionDisplayProps } from "@widgets/game/skill-check";
+import type { DefaultTheme } from "styled-components/native";
 
 export const getExpressionDisplayStyle = (
+	theme: DefaultTheme,
 	language?: string,
 ): Partial<ExpressionDisplayProps> => {
 	const zhConfig = {
@@ -12,8 +13,8 @@ export const getExpressionDisplayStyle = (
 
 	const getTextStyle = getKeyConfig({
 		default: {
-			color: color.text,
-			fontSize: font.size.default,
+			color: theme.color.text,
+			fontSize: theme.font.size.default,
 			lineHeight: 20,
 			fontFamily: CrimsonPro.regular,
 		},
@@ -34,7 +35,7 @@ export const getExpressionDisplayStyle = (
 			gap: 2,
 		},
 		statStyle: {
-			fontSize: font.size.small,
+			fontSize: theme.font.size.small,
 		},
 		textStyle,
 	};

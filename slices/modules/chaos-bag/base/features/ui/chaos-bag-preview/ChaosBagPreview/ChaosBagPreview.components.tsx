@@ -1,6 +1,5 @@
 import { BlessCurseControl } from "@modules/chaos-bag/base/entities/ui";
 import { ContextModal } from "@modules/core/modal/shared/base/ui";
-import { color, font, size } from "@shared/config";
 import { Button } from "@shared/ui";
 import { Row, Text, TextView } from "@shared/ui";
 import type { FC } from "react";
@@ -11,12 +10,12 @@ import { ChaosBagPreviewToken } from "../ChaosBagPreviewToken";
 
 const screen = Dimensions.get("screen");
 
-export const Container = styled(ContextModal).attrs({
+export const Container = styled(ContextModal).attrs(({ theme }) => ({
 	contentStyle: {
-		backgroundColor: color.dark30,
-		gap: size.gap.small,
+		backgroundColor: theme.color.dark30,
+		gap: theme.size.gap.small,
 	},
-})`
+}))`
   flex: 1;
 `;
 
@@ -26,7 +25,7 @@ export const Content = styled(View)`
 `;
 
 export const BlessCurse = styled(BlessCurseControl)`
-  padding-top: ${size.gap.small}px;
+  padding-top: ${({ theme }) => theme.size.gap.small}px;
 `;
 
 type SealedProps = ViewProps & {
@@ -37,7 +36,7 @@ export const Sealed: FC<SealedProps> = styled(View)`
   ${({ only }: SealedProps) =>
 		!only &&
 		css`
-    padding-top: ${size.gap.small}px;
+    padding-top: ${({ theme }) => theme.size.gap.small}px;
   `}
 `;
 
@@ -48,9 +47,9 @@ export const List: typeof FlatList = styled(FlatList).attrs({
 		alignItems: "center",
 	},
 })`
-  padding-bottom: ${size.gap.default}px;
+  padding-bottom: ${({ theme }) => theme.size.gap.default}px;
   border-bottom-width: 1px;
-  border-bottom-color: ${color.dark20};
+  border-bottom-color: ${({ theme }) => theme.color.dark20};
 
   max-height: ${maxHeight}px;
 `;
@@ -69,15 +68,15 @@ export const Title = styled(Text)`
 
 export const Hint = styled(TextView)`
   text-align: center;
-  margin-bottom: ${size.gap.small}px;
+  margin-bottom: ${({ theme }) => theme.size.gap.small}px;
 `;
 
-export const RevealButton = styled(Button).attrs({
+export const RevealButton = styled(Button).attrs(({ theme }) => ({
 	textStyle: {
-		fontSize: font.size.small,
+		fontSize: theme.font.size.small,
 	},
-})`
-  margin: ${size.gap.default}px auto 0px;
-  border: 0px solid ${color.dark10};
+}))`
+  margin: ${({ theme }) => theme.size.gap.default}px auto 0px;
+  border: 0px solid ${({ theme }) => theme.color.dark10};
   border-top-width: 1px;
 `;

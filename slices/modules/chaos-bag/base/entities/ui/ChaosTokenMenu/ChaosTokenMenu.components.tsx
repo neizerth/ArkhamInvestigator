@@ -1,24 +1,23 @@
 import { chaosToken } from "@modules/chaos-bag/base/shared/config";
 import type { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color } from "@shared/config";
 import { Button } from "@shared/ui";
 import { type TextStyle, View } from "react-native";
-import styled from "styled-components/native";
+import styled, { type DefaultTheme } from "styled-components/native";
 
 export const Container: typeof TouchableOpacity = styled(View)`
 
 `;
 
-const iconStyle: TextStyle = {
+const getIconStyle = (theme: DefaultTheme): TextStyle => ({
 	textAlign: "center",
 	fontSize: 18,
 	lineHeight: 18,
-	color: color.light10,
-};
+	color: theme.color.light10,
+});
 
-export const Action = styled(Button).attrs({
-	iconStyle,
-})`
+export const Action = styled(Button).attrs(({ theme }) => ({
+	iconStyle: getIconStyle(theme),
+}))`
   position: absolute;
   width: 30px;
   height: 30px;
@@ -29,45 +28,45 @@ export const Action = styled(Button).attrs({
 `;
 
 export const Remove = styled(Action)`
-  background-color: ${color.doom.dark};
+  background-color: ${({ theme }) => theme.color.doom.dark};
   bottom: -5px;
   left: 50%;
   transform: translateX(-14px);
 `;
 
-export const Reveal = styled(Action).attrs({
+export const Reveal = styled(Action).attrs(({ theme }) => ({
 	iconStyle: {
-		...iconStyle,
-		color: color.dark40,
+		...getIconStyle(theme),
+		color: theme.color.dark40,
 	},
-})`
+}))`
   background-color: ${chaosToken.color.selected};
   left: -7px;
   top: 0px;
 `;
 
-export const Close = styled(Action).attrs({
+export const Close = styled(Action).attrs(({ theme }) => ({
 	iconStyle: {
-		...iconStyle,
-		color: color.dark10,
+		...getIconStyle(theme),
+		color: theme.color.dark10,
 		fontSize: 14,
 	},
-})`
-  background-color: ${color.light10};
+}))`
+  background-color: ${({ theme }) => theme.color.light10};
   padding-left: 1px;
   right: -7px;
   top: 0px;
 `;
 
-export const Resolve = styled(Action).attrs({
+export const Resolve = styled(Action).attrs(({ theme }) => ({
 	iconStyle: {
-		...iconStyle,
-		color: color.light10,
+		...getIconStyle(theme),
+		color: theme.color.light10,
 		fontSize: 20,
 		lineHeight: 20,
 	},
-})`
-  background-color: ${color.black};
+}))`
+  background-color: ${({ theme }) => theme.color.black};
   padding-left: 2px;
   padding-top: 1px;
   left: -7px;

@@ -1,4 +1,3 @@
-import { color, size } from "@shared/config";
 import { ActivityIndicator, View } from "react-native";
 import styled from "styled-components/native";
 import { LayoutContainer } from "../../LayoutContainer";
@@ -6,20 +5,20 @@ import { ExpressionDisplay } from "../ExpressionDisplay";
 import { ExpressionHistoryMemo as ExpressionHistory } from "../history/ExpressionHistory";
 
 export const Container = styled(View)`
-  padding: ${size.gap.default}px;
-  padding-bottom: ${size.gap.large}px;
+  padding: ${({ theme }) => theme.size.gap.default}px;
+  padding-bottom: ${({ theme }) => theme.size.gap.large}px;
   align-items: center;
-  gap: ${size.gap.large}px;
-  padding: ${size.gap.default}px ${size.gap.large}px;
+  gap: ${({ theme }) => theme.size.gap.large}px;
+  padding: ${({ theme }) => theme.size.gap.default}px ${({ theme }) => theme.size.gap.large}px;
 `;
 
 export const Content = styled(LayoutContainer)`
   flex: 1;
-  padding: 0px ${size.gap.default}px;
+  padding: 0px ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Current = styled(View)`
-  gap: ${size.gap.default}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const History = styled(ExpressionHistory).attrs({
@@ -34,10 +33,10 @@ export const HistoryContainer = styled(View)`
   flex: 1;
 `;
 
-export const Loader = styled(ActivityIndicator).attrs({
-	color: color.dark10,
-})`
-  padding: ${size.gap.default}px 0;
+export const Loader = styled(ActivityIndicator).attrs(({ theme }) => ({
+	color: theme.color.dark10,
+}))`
+  padding: ${({ theme }) => theme.size.gap.default}px 0;
   flex: 1;
 `;
 

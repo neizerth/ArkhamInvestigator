@@ -6,7 +6,7 @@ import { ResultValue as BaseResultValue } from "@modules/chaos-bag/result/shared
 import { IconNumber, StatIcon } from "@modules/core/icon/shared/ui";
 import { SignaturePreview } from "@modules/signature/base/entities/ui";
 import type { SignaturePreviewProps } from "@modules/signature/base/entities/ui";
-import { color, factionColor } from "@shared/config";
+import { factionColor } from "@shared/config";
 import { Row, Text } from "@shared/ui";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
@@ -56,13 +56,6 @@ export const Result = styled(Row)`
   align-items: center;
 `;
 
-const valueAttrs = {
-	stroke: true,
-	strokeStyle: {
-		color: color.text,
-	},
-};
-
 export const ResultValue = styled(BaseResultValue)`
   font-size: 20px;
 `;
@@ -72,8 +65,13 @@ export const DifficultyType = styled(Text)`
   top: -1px;
 `;
 
-export const Value = styled(IconNumber).attrs(valueAttrs)`
-  color: ${color.white};
+export const Value = styled(IconNumber).attrs(({ theme }) => ({
+	stroke: true,
+	strokeStyle: {
+		color: theme.color.text,
+	},
+}))`
+  color: ${({ theme }) => theme.color.white};
   font-size: 20px;
 `;
 

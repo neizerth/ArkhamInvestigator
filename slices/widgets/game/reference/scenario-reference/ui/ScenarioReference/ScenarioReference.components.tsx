@@ -3,7 +3,6 @@ import { scenarioReferenceImage } from "@assets/images/game/reference";
 import { withLocale } from "@modules/core/i18n/shared/lib";
 import { Icon } from "@modules/core/icon/shared/ui";
 import { ReferenceTitle } from "@modules/mechanics/rules/base/shared/ui";
-import { color, size } from "@shared/config";
 import { ImageBackground } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
@@ -11,12 +10,12 @@ import { currentScenarioReferenceSize as refSize } from "../../config";
 import { refUnit as unit, refPx as upx } from "../../lib";
 import { ScenarioReferenceEffects } from "../ScenarioReferenceEffects";
 
-export const Container = styled(ImageBackground).attrs({
+export const Container = styled(ImageBackground).attrs(({ theme }) => ({
 	source: scenarioReferenceImage,
 	imageStyle: {
-		borderRadius: size.borderRadius.large,
+		borderRadius: theme.size.borderRadius.large,
 	},
-})`
+}))`
 	position: relative;
   width: ${refSize.width}px;
 	height: ${refSize.height}px;
@@ -75,7 +74,7 @@ export const ReferenceIconContainer = styled(View)`
 `;
 
 export const ReferenceIcon = styled(Icon)`
-	color: ${color.text};
+	color: ${({ theme }) => theme.color.text};
 	font-size: ${upx(7)};
 	line-height: ${upx(6)};
 `;

@@ -1,9 +1,9 @@
 import type { RevealedChaosBagTokenCancelType } from "@modules/chaos-bag/reveal/base/shared/model";
 import { isChaosTokenModified } from "@modules/chaos-bag/value/shared/lib";
 import type { ChaosTokenValue } from "@modules/chaos-bag/value/shared/model";
-import { size } from "@shared/config";
 import { memo } from "react";
 import type { ViewProps } from "react-native";
+import { useTheme } from "styled-components/native";
 import { chaosToken } from "../../../config";
 import type { ChaosBagTokenSealData } from "../../../model";
 import type { ChaosTokenConfig } from "../../chaos-token";
@@ -32,15 +32,13 @@ export type ChaosTokenPreviewProps = ViewProps &
 		disabled?: boolean;
 	};
 
-const defaultPadding = size.gap.small;
-
 export const ChaosTokenPreview = ({
 	type,
 	sealed,
 	sealedCount = 0,
 	sealData,
 	sealOffset = 2,
-	tokenPadding = defaultPadding,
+	tokenPadding,
 	selected = false,
 	highlight = true,
 	showValue = false,
@@ -51,12 +49,14 @@ export const ChaosTokenPreview = ({
 	defaultValue,
 	...props
 }: ChaosTokenPreviewProps) => {
+	const theme = useTheme();
+	const padding = tokenPadding ?? theme.size.gap.small;
 	const { size = chaosToken.size.default } = props;
 	const options = {
 		sealed,
 		size,
 		offset: sealOffset,
-		padding: tokenPadding,
+		padding,
 	};
 	const style = getChaosTokentPreviewStyles(options);
 

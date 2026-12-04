@@ -1,15 +1,16 @@
 import { selectScreenOrientation } from "@modules/core/device/shared/lib";
-import { size } from "@shared/config";
 import { getGridItemSize, useAppSelector } from "@shared/lib";
 import { Orientation } from "expo-screen-orientation";
 import { useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTheme } from "styled-components/native";
 import { FACTION_SELECT_ITEM_SIZE } from "../../config";
 
 export const minColumnsCount = 3;
 export const maxImageSize = 100;
 
 export const useImageSize = () => {
+	const theme = useTheme();
 	const orientation = useAppSelector(selectScreenOrientation);
 	const isLandscape =
 		orientation === Orientation.LANDSCAPE_RIGHT ||
@@ -27,14 +28,14 @@ export const useImageSize = () => {
 		? window.width -
 			FACTION_SELECT_ITEM_SIZE -
 			horizontalInsets -
-			size.gap.small
+			theme.size.gap.small
 		: window.width;
 
 	return getGridItemSize({
 		containerSize: width,
-		gap: size.gap.default,
+		gap: theme.size.gap.default,
 		maxItemSize: maxImageSize,
 		minCount: minColumnsCount,
-		padding: size.gap.default * 2,
+		padding: theme.size.gap.default * 2,
 	});
 };

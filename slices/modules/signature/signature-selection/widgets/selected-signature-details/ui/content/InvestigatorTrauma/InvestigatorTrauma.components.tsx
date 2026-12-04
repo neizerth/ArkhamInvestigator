@@ -1,6 +1,5 @@
 import { Alegreya } from "@assets/fonts";
 import { HealthValue, SanityValue } from "@modules/board/base/entities/base/ui";
-import { size } from "@shared/config";
 import { NumericControl, Row, Text } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
@@ -14,7 +13,7 @@ export const Title = styled(Text)`
 `;
 
 export const Controls = styled(Row)`
-  padding-top: ${size.gap.default}px;
+  padding-top: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Control = styled(NumericControl)`

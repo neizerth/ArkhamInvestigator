@@ -7,15 +7,14 @@ import {
 } from "@assets/fonts";
 import { withLocale } from "@modules/core/i18n/shared/lib";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color, font, size } from "@shared/config";
 import { Row, TextView } from "@shared/ui";
 import { SkillCheckExpressionDisplay } from "@widgets/game/skill-check";
-import styled from "styled-components/native";
+import styled, { type DefaultTheme } from "styled-components/native";
 
 export const Item = styled(TouchableOpacity)`
   align-items: center;
 	flex-direction: row;
-	padding: ${size.gap.small}px;
+	padding: ${({ theme }) => theme.size.gap.small}px;
 `;
 
 export const ItemContent = styled(Row)`
@@ -27,11 +26,11 @@ const zhTitleTextConfig = {
 	fontFamily: SourceHanSansCN.bold,
 };
 
-const titleTextStyle = {
+const titleTextStyle = (theme: DefaultTheme) => ({
 	default: {
-		color: color.text,
+		color: theme.color.text,
 		fontFamily: CrimsonPro.bold,
-		fontSize: font.size.default,
+		fontSize: theme.font.size.default,
 	},
 	ru: {
 		fontFamily: EBGaramond.bold,
@@ -41,7 +40,7 @@ const titleTextStyle = {
 	},
 	zh: zhTitleTextConfig,
 	"zh-cn": zhTitleTextConfig,
-};
+});
 
 export const Title = withLocale({
 	Component: TextView,
@@ -52,11 +51,11 @@ const zhTextConfig = {
 	fontFamily: SourceHanSansCN.bold,
 };
 
-const textStyle = {
+const textStyle = (theme: DefaultTheme) => ({
 	default: {
-		color: color.text,
+		color: theme.color.text,
 		fontFamily: CrimsonPro.regular,
-		fontSize: font.size.default,
+		fontSize: theme.font.size.default,
 	},
 	ru: {
 		fontFamily: EBGaramond.regular,
@@ -66,7 +65,7 @@ const textStyle = {
 	},
 	zh: zhTextConfig,
 	"zh-cn": zhTextConfig,
-};
+});
 
 export const Text = withLocale({
 	Component: TextView,

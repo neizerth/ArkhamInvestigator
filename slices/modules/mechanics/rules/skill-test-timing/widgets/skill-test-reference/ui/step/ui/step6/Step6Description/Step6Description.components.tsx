@@ -1,5 +1,4 @@
 import { AutoFail, AutoSuccessThin } from "@modules/chaos-bag/base/shared/ui";
-import { color, size } from "@shared/config";
 import type { SkillType } from "@shared/model";
 import { Row, Text } from "@shared/ui";
 import {
@@ -17,12 +16,12 @@ export const Container = styled(View)`
 export const Content = styled(Row)`
   align-items: center;
   justify-content: center;
-  gap: ${size.gap.small}px;
+  gap: ${({ theme }) => theme.size.gap.small}px;
 `;
 
 export const Group = styled(Row)`
   position: relative;
-  gap: ${size.gap.small}px;
+  gap: ${({ theme }) => theme.size.gap.small}px;
 `;
 
 export const Modifier = styled(View)`
@@ -51,15 +50,15 @@ export const Value: FC<ValueProps> = styled(BaseValue).attrs({
   ${({ skillType }: ValueProps) =>
 		skillType &&
 		css`
-    color: ${color.skill[skillType].light}
+    color: ${({ theme }) => theme.color.skill[skillType].light}
   `}
 `;
 
-export const Difficulty = styled(BaseValue).attrs({
+export const Difficulty = styled(BaseValue).attrs(({ theme }) => ({
 	textStyle: {
-		color: color.text,
+		color: theme.color.text,
 	},
-})`
+}))`
   font-size: 22px;
 `;
 
@@ -67,7 +66,7 @@ export const Sign = styled(Text)`
   font-size: 22px;
   line-height: 22px;
   top: 2px;
-  color: ${color.text};
+  color: ${({ theme }) => theme.color.text};
 `;
 
 export const Result = styled(View)`

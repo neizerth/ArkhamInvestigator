@@ -6,28 +6,20 @@ import { useAppDispatch, useAppSelector } from "@shared/lib";
 import { range } from "ramda";
 import { useCallback, useMemo } from "react";
 import type { ViewProps } from "react-native";
+import { useTheme } from "styled-components/native";
 
 import { setCustomChaosBagSkillValue } from "@modules/chaos-bag/base/entities/lib";
 import {
 	selectChaosBagSkillCheckType,
 	selectChaosBagSkillValue,
 } from "@modules/chaos-bag/reveal/base/shared/lib";
-import { color } from "@shared/config";
 import type { InvestigatorBoardNumericStat } from "@shared/model";
 import * as C from "./SkillValuePicker.components";
 
 export type SkillValuePickerProps = ViewProps;
 
-const colors: Partial<
-	Record<
-		InvestigatorBoardNumericStat,
-		{
-			light: string;
-		}
-	>
-> = color.skill;
-
 export const SkillValuePicker = (props: SkillValuePickerProps) => {
+	const theme = useTheme();
 	const dispatch = useAppDispatch();
 	const skillValue = useAppSelector(selectChaosBagSkillValue);
 	const skillType = useAppSelector(selectChaosBagSkillCheckType);
@@ -41,10 +33,13 @@ export const SkillValuePicker = (props: SkillValuePickerProps) => {
 		if (!skillType) {
 			return;
 		}
+		const colors: Partial<
+			Record<InvestigatorBoardNumericStat, { light: string }>
+		> = theme.color.skill;
 		return {
 			color: colors[skillType]?.light,
 		};
-	}, [skillType]);
+	}, [skillType, theme]);
 
 	const renderSkillValue: PickerListRenderItem<number> = useCallback(
 		({ item }) => {

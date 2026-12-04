@@ -1,8 +1,7 @@
-import { color } from "@shared/config";
 import { UnscaledText } from "@shared/ui";
 import styled from "styled-components/native";
 
 export const Traits = styled(UnscaledText)`
   text-align: center;
-  color: ${color.text}
+  color: ${({ theme }) => theme.color.text}
 `;

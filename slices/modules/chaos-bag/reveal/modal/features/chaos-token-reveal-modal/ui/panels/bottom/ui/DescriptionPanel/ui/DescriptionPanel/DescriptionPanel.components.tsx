@@ -2,7 +2,6 @@ import { ChaosTokenOption } from "@modules/chaos-bag/base/features/ui";
 import { Icon } from "@modules/core/icon/shared/ui";
 import { GameText } from "@modules/core/theme/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color, font, size } from "@shared/config";
 import type { FC } from "react";
 import { View, type ViewProps } from "react-native";
 import styled, { css } from "styled-components/native";
@@ -12,10 +11,10 @@ type ContainerProps = ViewProps & {
 };
 
 export const Container: FC<ContainerProps> = styled(View)`
-  margin: ${size.gap.default}px -50px 0;
-  padding: ${size.gap.default}px;
+  margin: ${({ theme }) => theme.size.gap.default}px -50px 0;
+  padding: ${({ theme }) => theme.size.gap.default}px;
   background-color: rgba(0, 0, 0, 0.5);
-  border-radius: ${size.borderRadius.default}px;
+  border-radius: ${({ theme }) => theme.size.borderRadius.default}px;
   align-items: center;
   ${({ last }: ContainerProps) =>
 		!last &&
@@ -27,7 +26,7 @@ export const Container: FC<ContainerProps> = styled(View)`
 export const Content = styled(TouchableOpacity)`
 	flex-direction: row;
   align-items: center;
-	padding: 0 ${size.gap.default}px;
+	padding: 0 ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Effect = styled(GameText).attrs({
@@ -43,8 +42,8 @@ export const Effect = styled(GameText).attrs({
 		},
 	},
 })`
-  font-size: ${font.size.small}px;
-  color: ${color.light10};
+  font-size: ${({ theme }) => theme.font.size.small}px;
+  color: ${({ theme }) => theme.color.light10};
 `;
 
 type ExpandProps = ViewProps & {
@@ -63,22 +62,22 @@ export const Expand: FC<ExpandProps> = styled(View)<ExpandProps>`
 
 export const ExpandIcon = styled(Icon)`
   font-size: 11px;
-	color: ${color.light10};
+	color: ${({ theme }) => theme.color.light10};
 `;
 
 export const Options = styled(View)`
-	gap: ${size.gap.small}px;
+	gap: ${({ theme }) => theme.size.gap.small}px;
 	width: 100%;
 	justify-content: flex-end;
 	right: -4px;
 `;
 
-export const Option = styled(ChaosTokenOption).attrs({
+export const Option = styled(ChaosTokenOption).attrs(({ theme }) => ({
 	labelStyle: {
-		color: color.light10,
+		color: theme.color.light10,
 	},
-})`
-  font-size: ${font.size.small}px;
-  color: ${color.light10};
+}))`
+  font-size: ${({ theme }) => theme.font.size.small}px;
+  color: ${({ theme }) => theme.color.light10};
 	padding-left: 40px;
 `;

@@ -1,5 +1,5 @@
 import { ActionStatBackground } from "@modules/core/theme/shared/ui";
-import { color, gameAssets, size } from "@shared/config";
+import { gameAssets } from "@shared/config";
 import { Value } from "@shared/ui";
 import type { FC } from "react";
 import { View } from "react-native";
@@ -21,7 +21,7 @@ export const Background = styled(BaseBackground)`
 `;
 
 export const Container = styled(View)`
-  padding-top: ${size.gap.xl}px;
+  padding-top: ${({ theme }) => theme.size.gap.xl}px;
 `;
 
 export const Content = styled(View)`
@@ -39,10 +39,10 @@ export const Special = styled(SpecialActions)`
 
 export const BaseActions: FC<DefinedBaseStatPickerProps> = styled(
 	BaseStatPicker,
-).attrs({
+).attrs(({ theme }) => ({
 	statType: "actions",
 	valueStyle: {
-		color: color.action,
+		color: theme.color.action,
 		fontSize: 42,
 	},
 	itemHeight: assetsSize.main,
@@ -53,20 +53,20 @@ export const BaseActions: FC<DefinedBaseStatPickerProps> = styled(
 		top: -10,
 	},
 	gap: 5,
-})`
+}))`
 `;
 
 export const DiffValue = styled(Value)`
   font-size: 30px;
-  color: ${color.action};
+  color: ${({ theme }) => theme.color.action};
 `;
 
-export const Picker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs(({ theme }) => ({
 	valueStyle: {
-		color: color.action,
+		color: theme.color.action,
 	},
 	itemHeight: assetsSize.action + 5,
-})`
+}))`
 	position: absolute;
 	z-index: 2;
 `;

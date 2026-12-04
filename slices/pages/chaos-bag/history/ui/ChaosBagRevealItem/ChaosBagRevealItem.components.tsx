@@ -3,7 +3,7 @@ import {
 	SignaturePreview,
 	type SignaturePreviewProps,
 } from "@modules/signature/base/entities/ui";
-import { color, factionColor, font, size } from "@shared/config";
+import { factionColor } from "@shared/config";
 import { Row, Text } from "@shared/ui";
 import { SkillCheckExpressionDisplay } from "@widgets/game/skill-check";
 import { View } from "react-native";
@@ -12,13 +12,13 @@ import styled, { css } from "styled-components/native";
 import { ChaosBagRevalItemSkillCheck } from "../ChaosBagRevalItemSkillCheck";
 
 export const Container = styled(Row)`
-  padding: ${size.gap.small}px ${size.gap.default}px;
+  padding: ${({ theme }) => theme.size.gap.small}px ${({ theme }) => theme.size.gap.default}px;
   align-items: center;
-  gap: ${size.gap.small}px;
+  gap: ${({ theme }) => theme.size.gap.small}px;
 `;
 
 export const SkillCheck = styled(ChaosBagRevalItemSkillCheck)`
-  margin-right: ${size.gap.large}px;
+  margin-right: ${({ theme }) => theme.size.gap.large}px;
 `;
 
 export const Image = styled(SignaturePreview)`
@@ -29,13 +29,15 @@ export const Image = styled(SignaturePreview)`
   `}
 `;
 
-export const TokenList: typeof FlatList = styled(FlatList).attrs({
-	contentContainerStyle: {
-		paddingRight: size.gap.default,
-	},
-})`
+export const TokenList: typeof FlatList = styled(FlatList).attrs(
+	({ theme }) => ({
+		contentContainerStyle: {
+			paddingRight: theme.size.gap.default,
+		},
+	}),
+)`
   border-radius: 32px;
-	padding: ${size.gap.small}px ${size.gap.default}px;
+	padding: ${({ theme }) => theme.size.gap.small}px ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const List = styled(View)`
@@ -50,11 +52,11 @@ export const Title = styled(View)`
 `;
 
 export const TitleText = styled(Text)`
-  font-size: ${font.size.small}px;
+  font-size: ${({ theme }) => theme.font.size.small}px;
 
-  padding: 0 ${size.gap.small}px;
-  background-color: ${color.dark20};
-  border-radius: ${size.borderRadius.default}px;
+  padding: 0 ${({ theme }) => theme.size.gap.small}px;
+  background-color: ${({ theme }) => theme.color.dark20};
+  border-radius: ${({ theme }) => theme.size.borderRadius.default}px;
 `;
 
 export const Token = styled(ChaosBagRevealedToken)`
@@ -64,18 +66,18 @@ export const Token = styled(ChaosBagRevealedToken)`
 export const Separator = styled(View)`
   width: 1px;
   height: 15px;
-  background-color: ${color.dark10};
+  background-color: ${({ theme }) => theme.color.dark10};
 `;
 
 export const Position = styled(Text)`
-  font-size: ${font.size.large}px;
+  font-size: ${({ theme }) => theme.font.size.large}px;
   text-align: center;
   width: 36px;
 `;
 
 export const Expression = styled(SkillCheckExpressionDisplay)`
-  color: ${color.light10};
-  background-color: ${color.dark20};
+  color: ${({ theme }) => theme.color.light10};
+  background-color: ${({ theme }) => theme.color.dark20};
   padding: 2px 5px;
   border-radius: 2px;
 `;

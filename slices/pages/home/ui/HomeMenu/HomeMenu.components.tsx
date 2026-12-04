@@ -4,7 +4,6 @@ import {
 	type DefinedIconProps,
 } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color, size } from "@shared/config";
 import { Row, Text } from "@shared/ui";
 import type { FC } from "react";
 import { View } from "react-native";
@@ -37,7 +36,7 @@ export const Button = styled(TouchableOpacity)`
 export const Icon = styled(BaseIcon)`
   font-size: 26px;
   line-height: 26px;
-  color: ${color.gray10};
+  color: ${({ theme }) => theme.color.gray10};
 `;
 
 export const ThemeIcon = styled(Icon)`
@@ -55,7 +54,7 @@ export const SupportIcon: FC<DefinedIconProps> = styled(Icon).attrs({
   `;
 
 export const Hint = styled(Text)`
-  padding-inline: ${size.gap.large}px;
+  padding-inline: ${({ theme }) => theme.size.gap.large}px;
   font-family: ${Alegreya.italic};
-  color: ${color.gray10};
+  color: ${({ theme }) => theme.color.gray10};
 `;

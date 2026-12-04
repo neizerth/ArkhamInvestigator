@@ -1,11 +1,10 @@
 import { ChaosToken } from "@modules/chaos-bag/base/shared/ui";
-import { size } from "@shared/config";
 import { Row } from "@shared/ui";
 import styled from "styled-components/native";
 
 export const Container = styled(Row)`
-  gap: ${size.gap.default}px;
-  padding: ${size.gap.default}px ${size.gap.small}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
+  padding: ${({ theme }) => theme.size.gap.default}px ${({ theme }) => theme.size.gap.small}px;
   flex-wrap: wrap;
 `;
 

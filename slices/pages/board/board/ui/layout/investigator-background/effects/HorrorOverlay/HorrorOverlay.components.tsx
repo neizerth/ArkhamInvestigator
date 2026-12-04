@@ -2,8 +2,6 @@ import { Image, View } from "react-native";
 import styled from "styled-components/native";
 
 import { horrorImages } from "@assets/images/game/effects/horror";
-import { color } from "@shared/config";
-
 export const Container = styled(View)`
   position: relative;
 `;
@@ -36,11 +34,11 @@ export const RR1 = styled(HorrorImage).attrs({
   opacity: 0.1;
 `;
 
-export const Scratches = styled(HorrorImage).attrs({
+export const Scratches = styled(HorrorImage).attrs(({ theme }) => ({
 	source: horrorImages.scratches,
 	resizeMode: "cover",
-	tintColor: color.sanity,
-})`
+	tintColor: theme.color.sanity,
+}))`
   width: 100%;
   height:100%;
   top: 0;
@@ -49,11 +47,11 @@ export const Scratches = styled(HorrorImage).attrs({
   opacity: 0.2;
 `;
 
-export const Fog = styled(HorrorImage).attrs({
+export const Fog = styled(HorrorImage).attrs(({ theme }) => ({
 	source: horrorImages.fog,
 	resizeMode: "cover",
-	tintColor: color.sanity,
-})`
+	tintColor: theme.color.sanity,
+}))`
   width: 100%;
   height:100%;
   top: 0;

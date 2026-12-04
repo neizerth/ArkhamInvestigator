@@ -1,7 +1,6 @@
 import { ChaosTokenOption } from "@modules/chaos-bag/base/features/ui";
 import { Icon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color } from "@shared/config";
 import { Row } from "@shared/ui";
 import type { FC } from "react";
 import type { ViewProps } from "react-native";
@@ -59,7 +58,7 @@ export const Expand: FC<ExpandProps> = styled(View)<ExpandProps>`
 `;
 
 export const ExpandIcon = styled(Icon)`
-  color: ${color.text};
+  color: ${({ theme }) => theme.color.text};
   font-size: 10px;
 `;
 
@@ -74,11 +73,11 @@ export const OptionContainer = styled(View)`
 
 `;
 
-export const Option = styled(ChaosTokenOption).attrs({
+export const Option = styled(ChaosTokenOption).attrs(({ theme }) => ({
 	controlStyle: {
-		color: color.text,
+		color: theme.color.text,
 	},
-})`
+}))`
 `;
 
 export const OptionText = styled(Text).attrs({

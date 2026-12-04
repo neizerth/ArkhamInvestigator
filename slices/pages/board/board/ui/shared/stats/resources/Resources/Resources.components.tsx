@@ -1,5 +1,5 @@
 import { ResourceStatBackground } from "@modules/core/theme/shared/ui";
-import { color, gameAssets, size } from "@shared/config";
+import { gameAssets } from "@shared/config";
 import * as UI from "@shared/ui";
 import type { FC } from "react";
 import { View } from "react-native";
@@ -16,8 +16,8 @@ const BaseContent = withStat(ResourceStatBackground, {
 
 export const Container = styled(View)`
 	position: relative;
-	margin-top: ${-size.gap.xxl}px;
-	padding-top: ${size.gap.xxl}px;
+	margin-top: ${({ theme }) => -theme.size.gap.xxl}px;
+	padding-top: ${({ theme }) => theme.size.gap.xxl}px;
 	min-width: ${assetsSize.main}px;
 	align-items: center;
 `;
@@ -27,15 +27,15 @@ export const Content = styled(BaseContent)`
 `;
 
 export const Value = styled(UI.Value)`
-  color: ${color.resource};
+  color: ${({ theme }) => theme.color.resource};
 `;
 
 export const UpkeepResources: FC<DefinedBaseStatPickerProps> = styled(
 	BaseStatPicker,
-).attrs({
+).attrs(({ theme }) => ({
 	statType: "upkeepResourcesIncrease",
 	valueStyle: {
-		color: color.resource,
+		color: theme.color.resource,
 		fontSize: 42,
 	},
 	itemHeight: assetsSize.main,
@@ -46,14 +46,14 @@ export const UpkeepResources: FC<DefinedBaseStatPickerProps> = styled(
 		top: -0,
 	},
 	gap: 5,
-})`
+}))`
 `;
 
-export const Picker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs(({ theme }) => ({
 	valueStyle: {
-		color: color.resource,
+		color: theme.color.resource,
 	},
 	itemHeight: assetsSize.resource,
-})`
+}))`
 	position: absolute
 `;

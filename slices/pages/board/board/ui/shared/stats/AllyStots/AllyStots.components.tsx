@@ -1,5 +1,5 @@
 import { AllyStatBackground } from "@modules/core/theme/shared/ui";
-import { color, gameAssets } from "@shared/config";
+import { gameAssets } from "@shared/config";
 import * as UI from "@shared/ui";
 import type { FC } from "react";
 import { View } from "react-native";
@@ -26,15 +26,15 @@ export const Container = styled(View)`
 `;
 
 export const Value = styled(UI.Value)`
-  color: ${color.ally};
+  color: ${({ theme }) => theme.color.ally};
 `;
 
 export const BaseAllySlots: FC<DefinedBaseStatPickerProps> = styled(
 	BaseStatPicker,
-).attrs({
+).attrs(({ theme }) => ({
 	statType: "allySlots",
 	valueStyle: {
-		color: color.ally,
+		color: theme.color.ally,
 		fontSize: 42,
 	},
 	itemHeight: assetsSize.ally,
@@ -45,15 +45,15 @@ export const BaseAllySlots: FC<DefinedBaseStatPickerProps> = styled(
 		top: -40,
 	},
 	gap: 5,
-})`
+}))`
 `;
 
-export const Picker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs(({ theme }) => ({
 	valueStyle: {
-		color: color.ally,
+		color: theme.color.ally,
 	},
 	itemHeight: assetsSize.main,
-})`
+}))`
     position: absolute;
     z-index: 1;
   `;

@@ -1,10 +1,9 @@
 import { Icon as BaseIcon } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { size } from "@shared/config";
 import styled from "styled-components/native";
 
 export const Container = styled(TouchableOpacity)`
-  padding: ${size.gap.small}px;
+  padding: ${({ theme }) => theme.size.gap.small}px;
   transform: translateY(2px);
 `;
 

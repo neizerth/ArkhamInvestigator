@@ -1,5 +1,5 @@
-import { font } from "@shared/config";
 import { StyleSheet } from "react-native";
+import { useTheme } from "styled-components/native";
 import * as C from "./IconNumber.components";
 import type { IconNumberComponentProps } from "./IconNumber.types";
 
@@ -8,7 +8,10 @@ export const StrokedIconNumber = ({
 	contentContainerStyle,
 	...props
 }: IconNumberComponentProps) => {
-	const { fontSize = font.size.default } = StyleSheet.flatten(props.style);
+	const theme = useTheme();
+	const { fontSize = theme.font.size.default } = StyleSheet.flatten(
+		props.style,
+	);
 
 	const strokeStyle = [props.style, props.strokeStyle, { fontSize }];
 

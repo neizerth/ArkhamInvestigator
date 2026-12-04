@@ -1,5 +1,5 @@
 import { HandSizeStatBackground } from "@modules/core/theme/shared/ui";
-import { color, gameAssets, size } from "@shared/config";
+import { gameAssets } from "@shared/config";
 import * as UI from "@shared/ui";
 import type { FC } from "react";
 import { View } from "react-native";
@@ -19,22 +19,22 @@ export const Content = styled(BaseContainer)`
 
 export const Container = styled(View)`
   position: relative;
-	padding-top: ${size.gap.xxl}px;
-	padding-bottom: ${size.gap.default}px;
+	padding-top: ${({ theme }) => theme.size.gap.xxl}px;
+	padding-bottom: ${({ theme }) => theme.size.gap.default}px;
 	min-width: ${assetsSize.main}px;
 	align-items: center;
 `;
 
 export const Value = styled(UI.Value)`
-  color: ${color.handSize};
+  color: ${({ theme }) => theme.color.handSize};
 `;
 
 export const BaseHandSize: FC<DefinedBaseStatPickerProps> = styled(
 	BaseStatPicker,
-).attrs({
+).attrs(({ theme }) => ({
 	statType: "handSize",
 	valueStyle: {
-		color: color.handSize,
+		color: theme.color.handSize,
 		fontSize: 42,
 	},
 	itemHeight: assetsSize.main,
@@ -45,15 +45,15 @@ export const BaseHandSize: FC<DefinedBaseStatPickerProps> = styled(
 		top: -5,
 	},
 	gap: 5,
-})`
+}))`
 `;
 
-export const Picker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs(({ theme }) => ({
 	valueStyle: {
-		color: color.handSize,
+		color: theme.color.handSize,
 	},
 	itemHeight: assetsSize.main,
-})`
+}))`
     position: absolute;
     z-index: 1;
   `;

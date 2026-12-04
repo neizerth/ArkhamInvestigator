@@ -5,6 +5,7 @@ import {
 import { useAppSelector } from "@shared/lib";
 import { useCallback, useState } from "react";
 import type { ViewProps } from "react-native";
+import { useTheme } from "styled-components/native";
 import * as C from "./ExpressionPanel.components";
 import { getExpressionDisplayStyles } from "./ExpressionPanel.styles";
 
@@ -14,7 +15,8 @@ export const ExpressionPanel = (props: ExpressionPanelProps) => {
 	const expression = useAppSelector(selectChaosBagSkillCheckExpression);
 	const title = useAppSelector(selectChaosBagSkillCheckTitle);
 
-	const styles = getExpressionDisplayStyles();
+	const theme = useTheme();
+	const styles = getExpressionDisplayStyles(theme);
 
 	const hasTitle = Boolean(title);
 

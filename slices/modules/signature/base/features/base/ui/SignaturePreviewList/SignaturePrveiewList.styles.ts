@@ -1,5 +1,5 @@
-import { size } from "@shared/config";
+import type { DefaultTheme } from "styled-components/native";
 
-export const defaultContentContainerStyle = {
-	gap: size.gap.default,
-};
+export const getDefaultContentContainerStyle = (theme: DefaultTheme) => ({
+	gap: theme.size.gap.default,
+});

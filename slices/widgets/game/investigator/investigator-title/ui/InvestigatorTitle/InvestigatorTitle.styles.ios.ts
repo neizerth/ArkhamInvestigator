@@ -1,16 +1,17 @@
 import { Arkhamic, CrimsonPro, EBGaramond, FZLiBian } from "@assets/fonts";
 import { Conkordia } from "@assets/fonts";
 import { SanCn } from "@assets/fonts";
-import { color, font } from "@shared/config";
 import { getKeyConfig } from "@shared/lib";
 import type { PropsWithFaction } from "@shared/model";
 import { mergeDeepRight } from "ramda";
 import type { TextStyle, ViewStyle } from "react-native";
+import type { DefaultTheme } from "styled-components/native";
 
 type GetTitleStyleOptions = PropsWithFaction & {
 	height: number;
 	language?: string;
 	parallel?: boolean;
+	theme: DefaultTheme;
 };
 
 type ReturnStyle = {
@@ -26,9 +27,9 @@ type ReturnStyle = {
 };
 
 export const getTitleStyle = (options: GetTitleStyleOptions) => {
-	const { height, language, faction, parallel } = options;
+	const { height, language, faction, parallel, theme } = options;
 	const vh = height / 100;
-	const textColor = parallel ? color.white : color.text;
+	const textColor = parallel ? theme.color.white : theme.color.text;
 
 	const defaultFactionStyle = getKeyConfig<Partial<ReturnStyle>>({
 		default: {
@@ -308,7 +309,7 @@ export const getTitleStyle = (options: GetTitleStyleOptions) => {
 		height: "54%",
 	};
 	const titleContent: ViewStyle = {
-		gap: 2 * vh * font.scale,
+		gap: 2 * vh * theme.font.scale,
 	};
 	const subtitle: ViewStyle = {
 		height: "35%",
@@ -327,7 +328,7 @@ export const getTitleStyle = (options: GetTitleStyleOptions) => {
 	};
 
 	const id: TextStyle = {
-		color: color.dark10,
+		color: theme.color.dark10,
 	};
 
 	const base = {

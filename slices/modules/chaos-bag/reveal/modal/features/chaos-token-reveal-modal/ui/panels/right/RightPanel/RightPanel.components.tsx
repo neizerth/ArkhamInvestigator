@@ -1,6 +1,5 @@
 import { IconNumber, type IconNumberProps } from "@modules/core/icon/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color, size } from "@shared/config";
 import { Text } from "@shared/ui";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
@@ -12,7 +11,7 @@ export const Container = styled(View)`
 `;
 
 export const Content = styled(View)`
-  padding: ${size.gap.small}px 0;
+  padding: ${({ theme }) => theme.size.gap.small}px 0;
   flex: 1;
   justify-content: space-between;
   align-items: flex-start;
@@ -22,7 +21,7 @@ const ValueSymbol = styled(Text)`
   position: absolute;
   top: -7px;
   left: -10px;
-  color: ${color.white};
+  color: ${({ theme }) => theme.color.white};
   font-size: 25px;
 `;
 
@@ -36,7 +35,7 @@ export const ResultSymbol = styled(ValueSymbol)`
 `;
 
 export const Item = styled(View)`
-  padding-top: ${size.gap.medium}px;
+  padding-top: ${({ theme }) => theme.size.gap.medium}px;
   justify-content: center;
   align-items: center;
   position: relative;
@@ -53,13 +52,13 @@ export const Button = styled(TouchableOpacity)`
   
 `;
 
-export const Value = styled(IconNumber).attrs({
+export const Value = styled(IconNumber).attrs(({ theme }) => ({
 	stroke: true,
 	strokeStyle: {
-		color: color.text,
+		color: theme.color.text,
 	},
-})`
-  color: ${color.white};
+}))`
+  color: ${({ theme }) => theme.color.white};
   min-width: 38px;
   ${({ value }: IconNumberProps) => css`
     font-size: ${valueFontSize[value.toString().length] || 25}px;

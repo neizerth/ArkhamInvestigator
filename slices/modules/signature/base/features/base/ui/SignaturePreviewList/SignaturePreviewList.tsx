@@ -4,9 +4,10 @@ import type { Defined } from "@shared/model";
 import type { InvestigatorSignatureGroup } from "arkham-investigator-data";
 import { useCallback } from "react";
 import { type ListRenderItemInfo, Platform } from "react-native";
+import { useTheme } from "styled-components/native";
 import { SignaturePreview } from "../../../../entities/ui/SignaturePreview/SignaturePreview";
 import * as C from "./SignaturePreviewList.components";
-import { defaultContentContainerStyle } from "./SignaturePrveiewList.styles";
+import { getDefaultContentContainerStyle } from "./SignaturePrveiewList.styles";
 
 const ios = Platform.OS === "ios";
 const removeClippedSubviews = REMOVE_CLIPPED_SUBVIEWS && !ios;
@@ -28,6 +29,7 @@ export const SignaturePreviewList = ({
 	selectedImages,
 	...props
 }: SignaturePreviewListProps) => {
+	const theme = useTheme();
 	const toggleSelected = useCallback(
 		(item: InvestigatorSignatureGroup) => () => onChange(item),
 		[onChange],
@@ -91,7 +93,7 @@ export const SignaturePreviewList = ({
 		<C.Container
 			{...props}
 			contentContainerStyle={[
-				defaultContentContainerStyle,
+				getDefaultContentContainerStyle(theme),
 				props.contentContainerStyle,
 			]}
 			renderItem={renderItem}

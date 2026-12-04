@@ -2,7 +2,6 @@ import { CrimsonPro, EBGaramond, FangSong, Yoon } from "@assets/fonts";
 import { IconButton } from "@shared/ui";
 
 import { withLocale } from "@modules/core/i18n/shared/lib";
-import { color, size } from "@shared/config";
 import type { FC } from "react";
 import { Platform, View, type ViewProps } from "react-native";
 import styled, { css } from "styled-components/native";
@@ -57,13 +56,13 @@ export const Content: FC<ContentProps> = styled(View)`
 export const Header = styled(ReferenceSectionHeader)`
 `;
 
-export const PlayIcon = styled(IconButton).attrs({
+export const PlayIcon = styled(IconButton).attrs(({ theme }) => ({
 	iconStyle: {
 		fontSize: 14,
 		lineHeight: 14,
-		color: color.title,
+		color: theme.color.title,
 	},
-})`
+}))`
 	padding: 5px;
 `;
 
@@ -96,11 +95,11 @@ export const PhaseBackground = styled(Background).attrs({
 `;
 
 export const Hint = withLocale({
-	style: {
+	style: (theme) => ({
 		default: {
 			fontFamily: CrimsonPro.italic,
 			fontSize: phaseContentFontSize,
-			color: color.rulesText,
+			color: theme.color.rulesText,
 			paddingHorizontal: 13,
 			paddingBottom: 2,
 		},
@@ -116,15 +115,15 @@ export const Hint = withLocale({
 		"zh-cn": {
 			fontFamily: FangSong.italic,
 		},
-	},
+	}),
 });
 
 export const Details = styled(View)`
-	gap: ${size.gap.small}px;
+	gap: ${({ theme }) => theme.size.gap.small}px;
 `;
 
 export const Steps = styled(View)`
-	gap: ${size.gap.default}px;
+	gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Step = styled(ReferenceSectionStep)`

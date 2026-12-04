@@ -1,7 +1,6 @@
 import { Alegreya } from "@assets/fonts";
 import { GameText } from "@modules/core/theme/shared/ui";
 import { SignatureSkills } from "@modules/signature/base/shared/ui";
-import { color, font, size } from "@shared/config";
 import { Column, Row, UnscaledText } from "@shared/ui";
 import { Image as BaseImage } from "expo-image";
 import { View } from "react-native";
@@ -14,17 +13,17 @@ import { InvestigatorXP } from "../InvestigatorXP";
 
 export const Container = styled(View)`
   flex-grow: 1;
-  gap: ${size.gap.default}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Details = styled(Column)`
-  gap: ${size.gap.default}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Traits = styled(UnscaledText)`
-  font-size: ${font.size.default}px;
+  font-size: ${({ theme }) => theme.font.size.default}px;
   font-family: ${Alegreya.bold};
-  color: ${color.light10};
+  color: ${({ theme }) => theme.color.light10};
 
   max-width: 220px;
 `;
@@ -38,7 +37,7 @@ const imageStyle = css`
   max-width: 110px;
   height: 110px;
   flex: 1;
-  border-radius: ${size.borderRadius.default}px;
+  border-radius: ${({ theme }) => theme.size.borderRadius.default}px;
 `;
 
 export const Image = styled(BaseImage)`
@@ -51,20 +50,20 @@ export const ImageContainer = styled(Row)`
 `;
 
 export const InvestigatorText = styled(GameText)`
-  font-size: ${font.size.default}px;
+  font-size: ${({ theme }) => theme.font.size.default}px;
   font-family: ${Alegreya.medium};
-  color: ${color.light10};
+  color: ${({ theme }) => theme.color.light10};
 `;
 
 export const InvestigatorTextContainer = styled(View)`
   padding: 2px 0px 2px 6px;
   border-left-width: 2px;
-  border-left-color: ${color.dark10};
+  border-left-color: ${({ theme }) => theme.color.dark10};
 `;
 
 export const MainInfo = styled(Row)`
   justify-content: space-between;
-  gap: ${size.gap.default}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Stats = styled(InvestigatorStats)`
@@ -77,7 +76,7 @@ export const Trauma = styled(InvestigatorTrauma)`
 
 export const Settings = styled(View)`
   justify-content: space-between;
-  gap: ${size.gap.default}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const StatSettings = styled(Row)`

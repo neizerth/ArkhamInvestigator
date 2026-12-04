@@ -21,7 +21,7 @@ export const Overlay = styled(BaseOverlay)`
 
 export const Container = styled(View)`
   position: relative;
-  padding-top: ${({ theme }) => theme.statusBarHeight + theme.size.gap.small}px;
+  padding-top: ${({ theme }) => theme.safeAreaInsets.top + theme.size.gap.small}px;
 `;
 
 export const Header = styled(BoardHeader)`

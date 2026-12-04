@@ -1,6 +1,4 @@
 import { IconButton } from "@shared/ui";
-
-import { color, size } from "@shared/config";
 import { Row } from "@shared/ui";
 import styled from "styled-components/native";
 import { StepDoom, StepResources } from "../../step";
@@ -17,12 +15,12 @@ export const Resources = styled(StepResources)`
 
 `;
 
-export const UpkeepControl = styled(IconButton).attrs({
+export const UpkeepControl = styled(IconButton).attrs(({ theme }) => ({
 	iconStyle: {
 		fontSize: 20,
 		lineHeight: 20,
-		color: color.title,
+		color: theme.color.title,
 	},
-})`
-  padding: ${size.gap.small}px;
+}))`
+  padding: ${({ theme }) => theme.size.gap.small}px;
 `;

@@ -6,7 +6,6 @@ import {
 	TouchableOpacity,
 	type TouchableOpacityProps,
 } from "@modules/core/touch/shared/ui";
-import { color } from "@shared/config";
 import { withIcon } from "@shared/lib/hoc";
 import { type ImageBackgroundProps, Row, UnscaledText } from "@shared/ui";
 import type { FC } from "react";
@@ -67,7 +66,7 @@ export const Arrow: FC<ArrowProps> = styled(Icon).attrs({
   font-size: 16px;
   line-height: 16px;
   ${({ parallel }: ArrowProps) => css`
-    color: ${parallel ? color.white : color.dark20};
+    color: ${({ theme }) => (parallel ? theme.color.white : theme.color.dark20)};
   `}
   text-shadow: 0 0 1px rgba(255, 255, 255, 0.2);
 `;

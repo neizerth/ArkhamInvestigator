@@ -13,6 +13,7 @@ import { signedNumber } from "@shared/lib";
 import { useAppSelector } from "@shared/lib";
 import type { InvestigatorSkillType } from "@shared/model";
 import { useCallback } from "react";
+import { useTheme } from "styled-components/native";
 import * as C from "../Skill.components";
 import { getSkillValueStyle } from "../Skill.styles";
 
@@ -32,6 +33,7 @@ export const useSkillRenderItem = ({
 	const isParallel = useAppSelector(selectCurrentIsParallel);
 	const showModifiers = useAppSelector(selectAlwaysShowSkillModifiers);
 	const artworksEnabled = useAppSelector(selectArtworksEnabled);
+	const theme = useTheme();
 
 	const renderItem = useCallback<PickerListRenderItem<number>>(
 		(props: PickerItemInfo<number>) => {
@@ -50,6 +52,7 @@ export const useSkillRenderItem = ({
 				signed: showInfo,
 				baseValue: baseValue,
 				showIcon: artworksEnabled,
+				theme,
 			});
 
 			return (
@@ -81,6 +84,7 @@ export const useSkillRenderItem = ({
 			showInfo,
 			showModifiers,
 			artworksEnabled,
+			theme,
 		],
 	);
 

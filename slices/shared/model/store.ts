@@ -7,7 +7,10 @@ import type {
 	ThunkAction,
 } from "@reduxjs/toolkit";
 import type { TakeableChannel } from "redux-saga";
-import type { createStore } from "../lib/store/store";
+import type {
+	RootState as StoreRootState,
+	createStore,
+} from "../lib/store/store";
 
 export type AppThunk<
 	ReturnType = void,
@@ -24,8 +27,7 @@ export type AppSelector<ReturnType = unknown> = (
 
 // Infer the type of makeStore
 export type AppStore = ReturnType<typeof createStore>["store"];
-// Infer the `RootState` and `AppDispatch` types from the store itself
-export type RootState = ReturnType<AppStore["getState"]>;
+export type RootState = StoreRootState;
 export type AppDispatch = AppStore["dispatch"];
 export type AppThunkCreator = ActionCreator<AppThunk>;
 export type AppActionCreator<T> =

@@ -3,12 +3,11 @@ import {
 	ScenarioDifficultySelect,
 	ScenarioDifficultyTokens,
 } from "@modules/stories/entities/ui";
-import { color, font, size } from "@shared/config";
 import { Checkbox as BaseCheckbox, Button, Row } from "@shared/ui";
 import { ScrollView } from "@shared/ui";
 import { Dimensions, View } from "react-native";
 
-import styled from "styled-components/native";
+import styled, { css } from "styled-components/native";
 import { StoreCheckbox } from "../../../store-checkbox";
 import { ReferenceCardSelect } from "../ReferenceCardSelect";
 import { ReferenceStorySelect } from "../ReferenceStorySelect";
@@ -16,7 +15,7 @@ import { ReferenceStorySelect } from "../ReferenceStorySelect";
 const screen = Dimensions.get("screen");
 
 export const Container = styled(View)`
-  gap: ${size.gap.default}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Body = styled(View)`
@@ -24,19 +23,26 @@ export const Body = styled(View)`
 `;
 
 export const Header = styled(View)`
+
+  ${({ theme }) =>
+		theme.orientation.landscape &&
+		css`
+    flex-direction: row;
+    gap: ${theme.size.gap.default}px;
+  `}
 `;
 
-export const ScrollArea = styled(ScrollView).attrs({
+export const ScrollArea = styled(ScrollView).attrs(({ theme }) => ({
 	contentContainerStyle: {
-		gap: size.gap.default,
+		gap: theme.size.gap.default,
 	},
-})`
+}))`
   max-height: ${screen.height - 290}px;
 `;
 
 export const Content = styled(View)`
-  gap: ${size.gap.default}px;
-  padding: 0 ${size.gap.small}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
+  padding: 0 ${({ theme }) => theme.size.gap.small}px;
 `;
 
 export const Checkbox = styled(StoreCheckbox)`
@@ -62,34 +68,34 @@ export const DifficultySelect = styled(ScenarioDifficultySelect)`
 `;
 
 export const ReferenceText = styled(GameText)`
-  color: ${color.light10};
-  font-size: ${font.size.default}px;
+  color: ${({ theme }) => theme.color.light10};
+  font-size: ${({ theme }) => theme.font.size.default}px;
 `;
 
 export const ReferencePreview = styled(View)`
-  border: 1px solid ${color.light10};
-  padding: ${size.gap.default}px;
-  border-radius: ${size.borderRadius.default}px;
+  border: 1px solid ${({ theme }) => theme.color.light10};
+  padding: ${({ theme }) => theme.size.gap.default}px;
+  border-radius: ${({ theme }) => theme.size.borderRadius.default}px;
 `;
 
 export const Actions = styled(Row)`
-  padding: 0 ${size.gap.small}px;
-  gap: ${size.gap.default}px;
+  padding: 0 ${({ theme }) => theme.size.gap.small}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Cancel = styled(Button)`
-  background-color: ${color.dark15};
+  background-color: ${({ theme }) => theme.color.dark15};
   flex: 1;
 `;
 
-export const Ok = styled(Button).attrs({
+export const Ok = styled(Button).attrs(({ theme }) => ({
 	textStyle: {
-		color: color.text,
+		color: theme.color.text,
 	},
 	iconStyle: {
-		color: color.text,
+		color: theme.color.text,
 	},
-})`
-  background-color: ${color.light10};
+}))`
+  background-color: ${({ theme }) => theme.color.light10};
   flex: 1;
 `;

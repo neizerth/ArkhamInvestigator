@@ -1,7 +1,6 @@
 import { IconButton } from "@shared/ui";
 
 import { SkillTestReference } from "@modules/mechanics/rules/skill-test-timing/widgets/skill-test-reference";
-import { color, size } from "@shared/config";
 import { Row } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
@@ -11,24 +10,24 @@ export const Container = styled(View)`
   justify-content: center;
   align-items: center;
 
-  background-color: ${color.modal.background.dark};
+  background-color: ${({ theme }) => theme.color.modal.background.dark};
 `;
 
 export const Content = styled(View)`
-  gap: ${size.gap.default}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Menu = styled(Row)`
   justify-content: space-between;
 `;
 
-export const Button = styled(IconButton).attrs({
+export const Button = styled(IconButton).attrs(({ theme }) => ({
 	iconStyle: {
 		fontSize: 20,
 		lineHeight: 20,
-		color: color.light10,
+		color: theme.color.light10,
 	},
-})`
+}))`
   
 `;
 

@@ -1,4 +1,4 @@
-import { color, factionColor, font, size } from "@shared/config";
+import { factionColor } from "@shared/config";
 import type { FC } from "react";
 import { View } from "react-native";
 import type { TextProps, ViewProps } from "react-native";
@@ -20,9 +20,6 @@ export type TextWithFaction = ElementWithFaction<TextProps>;
 const getBackgroundColor = (faction: Faction) =>
 	factionColor[faction].darkBackground;
 
-const textColor = color.light15;
-const borderRadius = size.borderRadius.default;
-
 export const Background = styled(FactionSVGPattern)`
   position: absolute;
   z-index: 1;
@@ -35,26 +32,26 @@ export const Background = styled(FactionSVGPattern)`
 `;
 
 export const Container = styled(View)`
-  border-radius: ${borderRadius}px;
+  border-radius: ${({ theme }) => theme.size.borderRadius.default}px;
 `;
 
 export const Header: ViewWithFaction = styled(View)`
   ${({ faction }: PropsWithFaction) => css`
     background-color: ${getBackgroundColor(faction)};
   `}
-  border-radius: ${borderRadius}px ${borderRadius}px 0px 0px;
+  border-radius: ${({ theme }) => theme.size.borderRadius.default}px ${({ theme }) => theme.size.borderRadius.default}px 0px 0px;
   position: relative;
   overflow: hidden;
   flex-direction: row;
   align-items: center;
-  gap: ${size.gap.medium}px;
+  gap: ${({ theme }) => theme.size.gap.medium}px;
   height: 55px;
 `;
 
 export const Body: ViewWithFaction = styled(View)`
   flex: 1;
   
-  border-radius: 0px 0px ${borderRadius}px ${borderRadius}px;
+  border-radius: 0px 0px ${({ theme }) => theme.size.borderRadius.default}px ${({ theme }) => theme.size.borderRadius.default}px;
   ${({ faction }: PropsWithFaction) => css`
     background-color: ${getBackgroundColor(faction)};
   `}
@@ -64,24 +61,24 @@ export const Body: ViewWithFaction = styled(View)`
 export const Content = styled(View)`
   flex: 1;
   
-  border-radius: ${borderRadius}px;
-  background-color: ${color.dark30};
-  padding: ${size.gap.medium}px 0px;
-  gap: ${size.gap.default}px;
+  border-radius: ${({ theme }) => theme.size.borderRadius.default}px;
+  background-color: ${({ theme }) => theme.color.dark30};
+  padding: ${({ theme }) => theme.size.gap.medium}px 0px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const ScrollContainer = styled(ScrollView)`
   flex: 1;
-  padding: 0 ${size.gap.default}px;
+  padding: 0 ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Actions = styled(Row)`
-  padding: 0 ${size.gap.default}px;
-  gap: ${size.gap.default}px;
+  padding: 0 ${({ theme }) => theme.size.gap.default}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Action = styled(Button)`
-  background-color: ${color.dark15};
+  background-color: ${({ theme }) => theme.color.dark15};
   flex: 1;
 `;
 
@@ -106,7 +103,7 @@ export const Icon = styled(ThemeFactionFontIcon)`
   font-size: 32px;
   line-height: 32px;
   width: 32px;
-  color: ${textColor};
+  color: ${({ theme }) => theme.color.light15};
 `;
 
 export type CloseIconProps = Omit<IconProps, "icon">;
@@ -116,7 +113,7 @@ export const CloseIcon: FC<CloseIconProps> = styled(BaseIcon).attrs({
 })`
   font-size: 20px;
   width: 20px;
-  color: ${textColor};
+  color: ${({ theme }) => theme.color.light15};
 `;
 
 export const Close = styled(TouchableOpacity)`
@@ -132,9 +129,9 @@ export const HeaderContent = styled(View)`
   flex-direction: row;
   position: relative;
   z-index: 2;
-  padding: ${size.gap.small}px ${size.gap.medium}px;
+  padding: ${({ theme }) => theme.size.gap.small}px ${({ theme }) => theme.size.gap.medium}px;
   padding-right: 0;
-  gap: ${size.gap.medium}px;
+  gap: ${({ theme }) => theme.size.gap.medium}px;
 `;
 
 export { View as ScrollContent };
@@ -142,12 +139,12 @@ export { View as ScrollContent };
 export const HeaderTextContent = styled(View)`
   flex: 1;
   width: 100%;
-  padding: ${size.gap.small}px 0;
+  padding: ${({ theme }) => theme.size.gap.small}px 0;
 `;
 
 const HeaderText = styled(GameText)`
-  font-size: ${font.size.default}px;
-  color: ${textColor};
+  font-size: ${({ theme }) => theme.font.size.default}px;
+  color: ${({ theme }) => theme.color.light15};
 `;
 
 export const Title = styled(HeaderText).attrs({

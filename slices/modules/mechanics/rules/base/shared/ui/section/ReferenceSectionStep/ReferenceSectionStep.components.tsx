@@ -1,7 +1,6 @@
 import { Icon } from "@modules/core/icon/shared/ui";
 import { GameText, type GameTextProps } from "@modules/core/theme/shared/ui";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color, size } from "@shared/config";
 import { defaultGameTextComponentStyles } from "@shared/ui";
 import type { FC } from "react";
 import { View } from "react-native";
@@ -24,7 +23,7 @@ export const Touchable = styled(TouchableOpacity)`
 export const Content = styled(View)`
 	flex-direction: row;
   justify-content: space-between;
-  gap: ${size.gap.default}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
   align-items: center;
 	z-index: 2;
 `;
@@ -71,7 +70,7 @@ export const Text: FC<TextProps> = styled(GameText).attrs(
 export const ToggleIcon = styled(Icon)`
 	font-size: 10px;
 	line-height: 10px;
-	color: ${color.title};
+	color: ${({ theme }) => theme.color.title};
 `;
 
 type ToggleProps = ViewProps & {

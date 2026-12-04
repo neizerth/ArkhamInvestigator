@@ -1,4 +1,3 @@
-import { color, size } from "@shared/config";
 import { Row, ScrollView } from "@shared/ui";
 import {
 	IconKeyboardButton,
@@ -30,6 +29,6 @@ export const Rule = styled(View)`
   flex: 1;
   width: 1px;
   height: 20px;
-  background-color: ${color.dark20};
-  margin: 0 ${size.gap.small}px;
+  background-color: ${({ theme }) => theme.color.dark20};
+  margin: 0 ${({ theme }) => theme.size.gap.small}px;
 `;

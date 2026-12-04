@@ -1,16 +1,15 @@
 import { ThemeFactionFontIcon } from "@modules/core/theme/shared/ui";
-import { font, size } from "@shared/config";
 import { Row } from "@shared/ui";
 import { Image } from "expo-image";
 import styled from "styled-components/native";
 
 export const Container = styled(Row)`
   justify-content: space-between;
-  gap: ${size.gap.default}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Faction = styled(ThemeFactionFontIcon)`
-  font-size: ${font.size.default}px;
+  font-size: ${({ theme }) => theme.font.size.default}px;
   width: 24px;
   text-align: center;
 `;
@@ -18,5 +17,5 @@ export const Faction = styled(ThemeFactionFontIcon)`
 export const InvestigatorImage = styled(Image)`
   width: 30px;
   aspect-ratio: 1;
-  border-radius: ${size.borderRadius.default}px;
+  border-radius: ${({ theme }) => theme.size.borderRadius.default}px;
 `;

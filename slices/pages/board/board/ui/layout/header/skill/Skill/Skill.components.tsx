@@ -1,6 +1,5 @@
 import { PickerMemo as BasePicker } from "@modules/core/control/entities/picker/ui";
 import { IconNumber, SkillIcon } from "@modules/core/icon/shared/ui";
-import { color } from "@shared/config";
 import { Row as BaseRow, Value as BaseValue } from "@shared/ui";
 import { Pressable, View } from "react-native";
 import styled from "styled-components/native";
@@ -42,7 +41,7 @@ export const Background = styled(View)`
 `;
 
 export const Value = styled(IconNumber)`
-  color: ${color.text};
+  color: ${({ theme }) => theme.color.text};
 `;
 
 export const ValueDiff = styled(View)`

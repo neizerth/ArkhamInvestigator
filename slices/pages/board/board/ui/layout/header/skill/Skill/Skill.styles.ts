@@ -1,6 +1,6 @@
-import { color } from "@shared/config";
 import type { SkillType } from "@shared/model";
 import type { TextStyle, ViewStyle } from "react-native";
+import type { DefaultTheme } from "styled-components/native";
 
 const { round: rnd } = Math;
 
@@ -45,6 +45,7 @@ type GetSkillValueStyleOptions = {
 	baseValue: number;
 	signed: boolean;
 	showIcon?: boolean;
+	theme: DefaultTheme;
 };
 
 export const getSkillValueStyle = ({
@@ -54,11 +55,12 @@ export const getSkillValueStyle = ({
 	signed,
 	width,
 	showIcon,
+	theme,
 }: GetSkillValueStyleOptions) => {
 	const vw = rnd(width / 10);
 	const digitsCount = value.toString().length ?? 0;
 
-	const textColor = isParallel ? color.white : color.text;
+	const textColor = isParallel ? theme.color.white : theme.color.text;
 
 	const unsignedValueSize: Record<number, number> = {
 		1: rnd(9 * vw),
@@ -106,7 +108,7 @@ export const getSkillValueStyle = ({
 
 	const diff: TextStyle = {
 		fontSize: diffFontSize,
-		color: color.skill[type].light,
+		color: theme.color.skill[type].light,
 	};
 	const diffContainerRight = showIcon ? rnd(-vw * 1.5) : rnd(vw);
 	const diffContainer: ViewStyle = {

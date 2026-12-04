@@ -1,4 +1,3 @@
-import { color, font, size } from "@shared/config";
 import {
 	Button as BaseButton,
 	Row as BaseRow,
@@ -8,37 +7,37 @@ import { ContentPage } from "@widgets/content";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Page = styled(ContentPage).attrs({
+export const Page = styled(ContentPage).attrs(({ theme }) => ({
 	contentStyle: {
-		paddingLeft: size.gap.default,
-		paddingRight: size.gap.default,
+		paddingLeft: theme.size.gap.default,
+		paddingRight: theme.size.gap.default,
 	},
-})`
+}))`
 `;
 
-export const Section = styled(BaseSection).attrs({
+export const Section = styled(BaseSection).attrs(({ theme }) => ({
 	bodyStyle: {
-		gap: size.gap.default,
+		gap: theme.size.gap.default,
 	},
-})`
+}))`
 `;
 
-export const Button = styled(BaseButton).attrs({
+export const Button = styled(BaseButton).attrs(({ theme }) => ({
 	textStyle: {
-		fontSize: font.size.default,
+		fontSize: theme.font.size.default,
 	},
-})`
+}))`
 	flex: 1;
 `;
 
 export const Container = styled(View)`
-  background-color: ${color.dark40};
+  background-color: ${({ theme }) => theme.color.dark40};
   flex: 1;
   align-self: stretch;
 `;
 
 export const Content = styled(View)`
-  gap: ${size.gap.large}px;
+  gap: ${({ theme }) => theme.size.gap.large}px;
   width: 100%;
 `;
 
@@ -49,8 +48,8 @@ export const Row = styled(BaseRow)`
 `;
 
 export const Status = styled(View)`
-  padding: ${size.gap.default}px;
-  background-color: ${color.dark30};
-  border-radius: ${size.borderRadius.default}px;
+  padding: ${({ theme }) => theme.size.gap.default}px;
+  background-color: ${({ theme }) => theme.color.dark30};
+  border-radius: ${({ theme }) => theme.size.borderRadius.default}px;
   width: 100%;
 `;

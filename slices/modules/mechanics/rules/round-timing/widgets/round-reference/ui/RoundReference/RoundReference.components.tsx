@@ -3,7 +3,6 @@ import {
 	ReferenceSectionHeader,
 	ReferenceTitle,
 } from "@modules/mechanics/rules/base/shared/ui";
-import { color, font, size } from "@shared/config";
 import { View } from "react-native";
 import { FlatList } from "react-native-gesture-handler";
 import styled from "styled-components/native";
@@ -14,7 +13,7 @@ export const Container = styled(ReferenceBackground)`
 
 export const Content = styled(View)`
   flex: 1;
-  gap: ${size.gap.default}px;
+  gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
 export const Title = styled(View)`
@@ -38,8 +37,8 @@ export const ActivePhase = styled(ReferenceSectionHeader).attrs({
 `;
 
 export const TitleContent = styled(ReferenceTitle)`
-	font-size: ${font.size.large}px;
-  color: ${color.title};
+	font-size: ${({ theme }) => theme.font.size.large}px;
+  color: ${({ theme }) => theme.color.title};
 `;
 
 export const Phases: typeof FlatList = styled(FlatList)`

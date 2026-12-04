@@ -1,7 +1,6 @@
 import { Copasetic, Enthalpy298, LineSeedKR, ZhenShuai } from "@assets/fonts";
 import { withLocale } from "@modules/core/i18n/shared/lib";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
-import { color, font } from "@shared/config";
 import { View } from "react-native";
 import styled from "styled-components/native";
 import { SkillCheckExpressionDisplay } from "../../../../../../../../../../../widgets/game/skill-check";
@@ -24,23 +23,23 @@ export const Content = styled(TouchableOpacity)`
 `;
 
 export const Expression = styled(SkillCheckExpressionDisplay)`
-  color: ${color.light10};
-  background-color: ${color.dark30};
+  color: ${({ theme }) => theme.color.light10};
+  background-color: ${({ theme }) => theme.color.dark30};
   padding: 2px 5px;
   border-radius: 2px;
 `;
 
 export const Title = withLocale({
-	style: {
+	style: (theme) => ({
 		default: {
 			fontFamily: Copasetic.regular,
 			lineHeight: 25,
-			color: color.light10,
-			fontSize: font.size.small,
+			color: theme.color.light10,
+			fontSize: theme.font.size.small,
 			paddingVertical: 2,
 			paddingHorizontal: 5,
-			backgroundColor: color.dark30,
-			textAlign: "center",
+			backgroundColor: theme.color.dark30,
+			textAlign: "center" as const,
 		},
 		ru: {
 			fontFamily: Enthalpy298.regular,
@@ -51,5 +50,5 @@ export const Title = withLocale({
 		},
 		zh: zhTextConfig,
 		"zh-cn": zhTextConfig,
-	},
+	}),
 });

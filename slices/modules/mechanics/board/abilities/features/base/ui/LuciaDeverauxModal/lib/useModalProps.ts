@@ -4,11 +4,11 @@ import { createConfirmModalAction } from "@modules/core/modal/shared/actions/con
 import { selectModalData } from "@modules/core/modal/shared/base/lib";
 import type { BaseModalAction } from "@modules/core/modal/shared/base/model";
 import type { BoardSelectModalProps } from "@modules/core/modal/widgets/ui";
-import { color } from "@shared/config";
 import { useAppSelector, whereId } from "@shared/lib";
 import { prop } from "ramda";
 import { compact } from "ramda-adjunct";
 import { useMemo } from "react";
+import { useTheme } from "styled-components/native";
 import { selectWoundedBoards } from "./selectWoundedBoards";
 
 type Props = BoardSelectModalProps<
@@ -17,6 +17,7 @@ type Props = BoardSelectModalProps<
 >;
 
 export const useModalProps = (selectedBoardId?: number): Props | null => {
+	const theme = useTheme();
 	const data = useAppSelector(
 		selectModalData,
 	) as BoardSelectModalData<BaseModalAction> | null;
@@ -53,7 +54,7 @@ export const useModalProps = (selectedBoardId?: number): Props | null => {
 								boardId,
 							},
 							style: {
-								backgroundColor: color.health,
+								backgroundColor: theme.color.health,
 							},
 						}),
 					board.horror > 0 &&
@@ -72,7 +73,7 @@ export const useModalProps = (selectedBoardId?: number): Props | null => {
 								boardId,
 							},
 							style: {
-								backgroundColor: color.sanity,
+								backgroundColor: theme.color.sanity,
 							},
 						}),
 				])
@@ -88,5 +89,5 @@ export const useModalProps = (selectedBoardId?: number): Props | null => {
 				actions,
 			},
 		};
-	}, [board, data, woundedBoards]);
+	}, [board, data, theme, woundedBoards]);
 };

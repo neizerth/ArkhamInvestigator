@@ -6,18 +6,20 @@ import { useAppDispatch, useAppSelector } from "@shared/lib";
 import { Text, defaultTableRenderData } from "@shared/ui";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "styled-components/native";
 import { headers, testGroups } from "../config";
 import { useRunChaosOddsTest } from "../lib";
 import * as C from "./ChaosOddsPerformancePage.components";
 import {
-	cellStyle,
 	cellTextStyle,
 	columnStyles,
 	formatDuration,
-	headerStyle,
+	getCellStyle,
+	getHeaderStyle,
 } from "./ChaosOddsPerformancePage.style";
 
 export const ChaosOddsPerformancePage = () => {
+	const theme = useTheme();
 	const dispatch = useAppDispatch();
 	const { t } = useTranslation();
 	const completedTests = useAppSelector(
@@ -65,8 +67,8 @@ export const ChaosOddsPerformancePage = () => {
 					headers={headers}
 					renderData={defaultTableRenderData}
 					columnStyles={columnStyles}
-					headerStyle={headerStyle}
-					cellStyle={cellStyle}
+					headerStyle={getHeaderStyle(theme)}
+					cellStyle={getCellStyle(theme)}
 					cellTextStyle={cellTextStyle}
 				/>
 			</C.Content>
