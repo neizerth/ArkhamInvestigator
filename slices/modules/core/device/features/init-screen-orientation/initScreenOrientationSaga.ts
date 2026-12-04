@@ -9,7 +9,7 @@ import {
 } from "../../shared/lib";
 import { createScreenOrientationChannel } from "./createScreenOrientationChannel";
 
-export function* worker() {
+export function* worker(): Generator {
 	const screenOrientationChannel: ReturnType<
 		typeof createScreenOrientationChannel
 	> = yield call(createScreenOrientationChannel);

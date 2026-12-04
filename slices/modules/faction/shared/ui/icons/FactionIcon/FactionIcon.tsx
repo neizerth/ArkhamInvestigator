@@ -14,7 +14,7 @@ export const FactionIcon = ({
 	return (
 		<C.Container style={contentContainerStyle}>
 			{faction === "neutral" ? (
-				<C.NeutralIcon />
+				<C.NeutralIcon icon="neutral" />
 			) : (
 				<C.FactionImage faction={faction} />
 			)}

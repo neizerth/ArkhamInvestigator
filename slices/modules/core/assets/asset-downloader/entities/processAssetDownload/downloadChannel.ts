@@ -36,9 +36,12 @@ export const downloadChannel = ({
 			},
 		);
 
+		let settled = false;
+
 		downloadResumable
 			.downloadAsync()
 			.then((result) => {
+				settled = true;
 				emit({
 					type: "result",
 					value: result,
@@ -46,6 +49,7 @@ export const downloadChannel = ({
 				emit(END);
 			})
 			.catch((error) => {
+				settled = true;
 				emit({
 					type: "error",
 					value: new Error(error),
@@ -53,7 +57,10 @@ export const downloadChannel = ({
 			});
 
 		return () => {
-			downloadResumable.pauseAsync();
+			if (settled) {
+				return;
+			}
+			downloadResumable.pauseAsync().catch(() => {});
 		};
 	});
 };

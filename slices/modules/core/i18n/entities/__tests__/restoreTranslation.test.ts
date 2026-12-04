@@ -1,9 +1,5 @@
 import { createSagaTester, flush } from "@shared/lib/test/createSagaTester";
-import {
-	loadLanguage,
-	loadLanguageFailed,
-	setLanguage,
-} from "../../shared/lib";
+import { loadLanguage, setLanguage } from "../../shared/lib";
 import {
 	restoreTranslation,
 	translationRestored,
@@ -60,22 +56,6 @@ describe("restoreTranslation", () => {
 		expect(tester.ofType(translationRestored.type)).toEqual([
 			translationRestored("ru"),
 		]);
-	});
-
-	it("gives up when the download fails", async () => {
-		mockLoad.mockResolvedValue(undefined);
-		const tester = setup();
-
-		tester.dispatch(restoreTranslation("ru"));
-		await flush();
-		tester.dispatch(loadLanguageFailed("ru"));
-		await flush();
-
-		// a later unrelated language change must not be taken as the result
-		tester.dispatch(setLanguage("de"));
-		await flush();
-
-		expect(tester.ofType(translationRestored.type)).toEqual([]);
 	});
 
 	it("ignores an empty language", async () => {

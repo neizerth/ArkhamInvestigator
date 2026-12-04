@@ -21,11 +21,7 @@ export const Content: typeof View = styled(View)`
 export const SkillValuePickerContainer: typeof View = styled(View)`
 `;
 
-export const SkillPicker: typeof SkillValuePicker = styled(
-	SkillValuePicker,
-).attrs({
-	gap: 50,
-})`
+export const SkillPicker: typeof SkillValuePicker = styled(SkillValuePicker)`
   z-index: 5;
 `;
 

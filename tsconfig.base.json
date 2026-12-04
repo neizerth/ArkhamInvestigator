@@ -4,6 +4,7 @@
 		"strict": true,
 		"esModuleInterop": true,
 		"ignoreDeprecations": "6.0",
+		"types": ["*"],
 		"sourceMap": true,
 		"paths": {
 			"@assets/*": ["./assets/*"],

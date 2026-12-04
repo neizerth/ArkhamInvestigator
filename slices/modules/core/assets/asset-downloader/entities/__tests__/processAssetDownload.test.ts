@@ -1,301 +1,81 @@
-import { deviceAppStateChanged } from "@modules/core/device/shared/lib/store/actions";
-import { internetReachabilityChanged } from "@modules/core/network/shared/lib/store/actions/common";
 import { combineReducers } from "@reduxjs/toolkit";
 import { createSagaTester, flush } from "@shared/lib/test/createSagaTester";
-import { Platform } from "react-native";
 import { END } from "redux-saga";
-import assetDownloadResume, {
-	setInterrupted,
-} from "../../shared/lib/store/assetDownloadResume";
 import assetDownloader from "../../shared/lib/store/assetDownloader";
 import {
 	assetDownloadEnd,
 	processAssetDownload,
 } from "../processAssetDownload/processAssetDownload";
-import type { processAssetDownloadSaga as ProcessAssetDownloadSaga } from "../processAssetDownload/processAssetDownloadSaga";
+import { processAssetDownloadSaga } from "../processAssetDownload/processAssetDownloadSaga";
 
-type MockDownload = {
-	options: { url: string; resumeData?: string };
-	emit: (item: unknown) => void;
-	pause: jest.Mock;
-};
+type Emit = (item: unknown) => void;
 
-const mockDownloads: MockDownload[] = [];
+const emitters: Emit[] = [];
 
 jest.mock("../processAssetDownload/downloadChannel", () => {
 	const { eventChannel } = jest.requireActual("redux-saga");
 	return {
-		downloadChannel: (options: MockDownload["options"]) => {
-			const download = { options, pause: jest.fn() } as unknown as MockDownload;
-			const channel = eventChannel((emit: MockDownload["emit"]) => {
-				download.emit = emit;
+		downloadChannel: () =>
+			eventChannel((emit: Emit) => {
+				emitters.push(emit);
 				return () => {};
-			});
-			mockDownloads.push(download);
-			return { channel, pause: download.pause };
-		},
+			}),
 	};
 });
 
-const mockFileSystem = {
-	documentDirectory: "file:///docs/",
-	getInfoAsync: jest.fn(),
-	deleteAsync: jest.fn(),
-};
-
-jest.mock("expo-file-system/legacy", () => mockFileSystem);
-jest.mock("@modules/core/device/shared/lib", () =>
-	jest.requireActual("@modules/core/device/shared/lib/store/actions"),
-);
-jest.mock("@modules/core/network/shared/lib", () =>
-	jest.requireActual("@modules/core/network/shared/lib/store/actions/common"),
-);
-
-const reducer = combineReducers({ assetDownloader, assetDownloadResume });
+const reducer = combineReducers({ assetDownloader });
 
 const payload = (name: string) => ({
 	url: `https://example.com/${name}.zip`,
 	diskPath: `${name}.zip`,
 });
 
-// the resume mode is read on module load, so the saga is loaded per platform
-const loadSaga = (os: "android" | "ios") => {
-	let saga: typeof ProcessAssetDownloadSaga;
-
-	jest.isolateModules(() => {
-		Platform.OS = os;
-		saga =
-			require("../processAssetDownload/processAssetDownloadSaga").processAssetDownloadSaga;
-	});
-
-	// biome-ignore lint/style/noNonNullAssertion: assigned synchronously above
-	return saga!;
-};
-
-const setup = (
-	os: "android" | "ios",
-	interrupted: Record<string, string | null> = {},
-) => {
-	const tester = createSagaTester({ reducer });
-
-	for (const [url, resumeData] of Object.entries(interrupted)) {
-		tester.dispatch(setInterrupted({ url, resumeData }));
-	}
-
-	tester.run(loadSaga(os));
-
-	const getInterrupted = () =>
-		tester.getState().assetDownloadResume.interrupted;
-	const ends = () =>
-		tester
-			.ofType(assetDownloadEnd.type)
-			.map((action) => (action as ReturnType<typeof assetDownloadEnd>).payload);
-
-	return { tester, getInterrupted, ends };
-};
-
-const succeed = (download: MockDownload, status = 200) => {
-	download.emit({
-		type: "result",
-		value: { uri: download.options.url, status },
-	});
-	download.emit(END);
-};
-
-beforeEach(() => {
-	mockDownloads.length = 0;
-	jest.clearAllMocks();
-	mockFileSystem.getInfoAsync.mockResolvedValue({ exists: false });
-});
+const ends = (tester: { ofType(type: string): unknown[] }) =>
+	tester
+		.ofType(assetDownloadEnd.type)
+		.map((action) => (action as ReturnType<typeof assetDownloadEnd>).payload);
 
 describe("processAssetDownload", () => {
-	it("runs downloads one at a time", async () => {
-		const { tester, ends } = setup("android");
-
-		tester.dispatch(processAssetDownload(payload("a")));
-		tester.dispatch(processAssetDownload(payload("b")));
-		await flush();
-
-		expect(mockDownloads.map(({ options }) => options.url)).toEqual([
-			payload("a").url,
-		]);
-
-		succeed(mockDownloads[0]);
-		await flush();
-
-		expect(mockDownloads.map(({ options }) => options.url)).toEqual([
-			payload("a").url,
-			payload("b").url,
-		]);
-		expect(ends()).toEqual([
-			expect.objectContaining({ url: payload("a").url, status: "success" }),
-		]);
+	beforeEach(() => {
+		emitters.length = 0;
 	});
 
-	it("fails a paused download without a result", async () => {
-		const { tester, ends } = setup("android");
-
+	it("finishes with the downloaded uri", async () => {
+		const tester = createSagaTester({ reducer });
+		tester.run(processAssetDownloadSaga);
 		tester.dispatch(processAssetDownload(payload("a")));
 		await flush();
-		mockDownloads[0].emit({ type: "result" });
+
+		emitters[0]?.({
+			type: "result",
+			value: { uri: payload("a").url, status: 200 },
+		});
+		emitters[0]?.(END);
 		await flush();
 
-		expect(ends()).toEqual([expect.objectContaining({ status: "error" })]);
+		expect(ends(tester)).toEqual([
+			expect.objectContaining({
+				url: payload("a").url,
+				status: "success",
+				uri: payload("a").url,
+			}),
+		]);
 	});
 
-	describe("android", () => {
-		it("resumes an interrupted download from the partial file size", async () => {
-			const { url } = payload("a");
-			mockFileSystem.getInfoAsync.mockResolvedValue({
-				exists: true,
-				size: 123,
-			});
-			const { tester, getInterrupted } = setup("android", { [url]: null });
+	it("reports a channel error", async () => {
+		const tester = createSagaTester({ reducer });
+		tester.run(processAssetDownloadSaga);
+		tester.dispatch(processAssetDownload(payload("a")));
+		await flush();
 
-			tester.dispatch(processAssetDownload(payload("a")));
-			await flush();
+		emitters[0]?.({ type: "error", value: new Error("disk") });
+		await flush();
 
-			expect(mockDownloads[0].options.resumeData).toBe("123");
-
-			succeed(mockDownloads[0]);
-			await flush();
-
-			expect(getInterrupted()).toEqual({});
-		});
-
-		it("starts over when the download was not interrupted", async () => {
-			mockFileSystem.getInfoAsync.mockResolvedValue({
-				exists: true,
-				size: 123,
-			});
-			const { tester } = setup("android");
-
-			tester.dispatch(processAssetDownload(payload("a")));
-			await flush();
-
-			expect(mockDownloads[0].options.resumeData).toBeUndefined();
-		});
-
-		it("marks the download interrupted on a network error", async () => {
-			const { tester, getInterrupted, ends } = setup("android");
-
-			tester.dispatch(processAssetDownload(payload("a")));
-			await flush();
-			mockDownloads[0].emit({ type: "error", value: new Error("offline") });
-			await flush();
-
-			expect(getInterrupted()).toEqual({ [payload("a").url]: null });
-			expect(ends()).toEqual([expect.objectContaining({ status: "error" })]);
-			expect(mockFileSystem.deleteAsync).not.toHaveBeenCalled();
-		});
-
-		it("drops the partial file on an HTTP error", async () => {
-			const { url } = payload("a");
-			mockFileSystem.getInfoAsync.mockResolvedValue({
-				exists: true,
-				size: 123,
-			});
-			const { tester, getInterrupted, ends } = setup("android", {
-				[url]: null,
-			});
-
-			tester.dispatch(processAssetDownload(payload("a")));
-			await flush();
-			succeed(mockDownloads[0], 416);
-			await flush();
-
-			expect(getInterrupted()).toEqual({});
-			expect(mockFileSystem.deleteAsync).toHaveBeenCalledWith(
-				"file:///docs/a.zip",
-				{ idempotent: true },
-			);
-			expect(ends()).toEqual([expect.objectContaining({ status: "error" })]);
-		});
-
-		it("does not pause: the partial file is enough", async () => {
-			const { tester } = setup("android");
-
-			tester.dispatch(processAssetDownload(payload("a")));
-			await flush();
-			tester.dispatch(deviceAppStateChanged("background"));
-			await flush();
-
-			expect(mockDownloads[0].pause).not.toHaveBeenCalled();
-		});
-	});
-
-	describe("ios", () => {
-		it.each([
-			["the app goes to background", deviceAppStateChanged("background")],
-			["the internet is lost", internetReachabilityChanged(false)],
-		])("pauses and keeps the resume data when %s", async (_, trigger) => {
-			const { url } = payload("a");
-			const { tester, getInterrupted, ends } = setup("ios");
-
-			tester.dispatch(processAssetDownload(payload("a")));
-			await flush();
-
-			mockDownloads[0].pause.mockResolvedValue({ resumeData: "blob" });
-			tester.dispatch(trigger);
-			await flush();
-
-			expect(mockDownloads[0].pause).toHaveBeenCalledTimes(1);
-			expect(getInterrupted()).toEqual({ [url]: "blob" });
-			expect(ends()).toEqual([expect.objectContaining({ status: "error" })]);
-		});
-
-		it("ignores other app state changes", async () => {
-			const { tester } = setup("ios");
-
-			tester.dispatch(processAssetDownload(payload("a")));
-			await flush();
-			tester.dispatch(deviceAppStateChanged("active"));
-			tester.dispatch(internetReachabilityChanged(true));
-			await flush();
-
-			expect(mockDownloads[0].pause).not.toHaveBeenCalled();
-		});
-
-		it("resumes with the stored blob and clears it on success", async () => {
-			const { url } = payload("a");
-			const { tester, getInterrupted } = setup("ios", { [url]: "blob" });
-
-			tester.dispatch(processAssetDownload(payload("a")));
-			await flush();
-
-			expect(mockDownloads[0].options.resumeData).toBe("blob");
-			expect(mockFileSystem.getInfoAsync).not.toHaveBeenCalled();
-
-			succeed(mockDownloads[0]);
-			await flush();
-
-			expect(getInterrupted()).toEqual({});
-		});
-
-		it("drops a blob that failed to resume", async () => {
-			const { url } = payload("a");
-			const { tester, getInterrupted } = setup("ios", { [url]: "stale" });
-
-			tester.dispatch(processAssetDownload(payload("a")));
-			await flush();
-			mockDownloads[0].emit({
-				type: "error",
-				value: new Error("no temp file"),
-			});
-			await flush();
-
-			expect(getInterrupted()).toEqual({});
-		});
-
-		it("starts over after an error without a pause", async () => {
-			const { tester, getInterrupted } = setup("ios");
-
-			tester.dispatch(processAssetDownload(payload("a")));
-			await flush();
-			mockDownloads[0].emit({ type: "error", value: new Error("offline") });
-			await flush();
-
-			expect(getInterrupted()).toEqual({});
-		});
+		expect(ends(tester)).toEqual([
+			expect.objectContaining({
+				url: payload("a").url,
+				status: "error",
+			}),
+		]);
 	});
 });

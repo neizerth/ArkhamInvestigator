@@ -1,12 +1,10 @@
+import { appStarted } from "@modules/core/app/shared/lib";
 import { combineReducers } from "@reduxjs/toolkit";
-import { createSagaTester } from "@shared/lib/test/createSagaTester";
-import {
-	restoreTranslation,
-	translationRestored,
-} from "../../entities/translation/restoreTranslation/restoreTranslation";
+import { createSagaTester, flush } from "@shared/lib/test/createSagaTester";
+import { restoreTranslation } from "../../entities/translation/restoreTranslation/restoreTranslation";
 import { setLanguage } from "../../shared/lib";
 import i18n from "../../shared/lib/store/i18n";
-import { initI18N } from "../init-i18n/initI18N";
+import { initI18NSaga } from "../init-i18n/initI18NSaga";
 
 jest.mock("@modules/core/i18n/shared/lib/common/StoreTranslation", () => ({
 	StoreTranslation: { load: jest.fn(), save: jest.fn() },
@@ -23,59 +21,30 @@ const setup = (language: string | null) => {
 	if (language) {
 		tester.dispatch(setLanguage(language));
 	}
-	let done = false;
-	tester
-		.run(initI18N)
-		.toPromise()
-		.then(() => {
-			done = true;
-		});
-	return { tester, isDone: () => done };
+	tester.run(initI18NSaga);
+	return tester;
 };
 
-beforeEach(() => {
-	jest.useFakeTimers();
-});
-
-afterEach(() => {
-	jest.useRealTimers();
-});
-
 describe("initI18N", () => {
-	it("waits until the selected language is restored", async () => {
-		const { tester, isDone } = setup("ru");
-		await jest.advanceTimersByTimeAsync(0);
+	it("asks to restore the selected language when the app starts", async () => {
+		const tester = setup("ru");
+
+		tester.dispatch(appStarted());
+		await flush();
 
 		expect(tester.ofType(restoreTranslation.type)).toEqual([
 			restoreTranslation("ru"),
 		]);
-		expect(isDone()).toBe(false);
-
-		// another language restored meanwhile is not ours
-		tester.dispatch(translationRestored("de"));
-		await jest.advanceTimersByTimeAsync(0);
-		expect(isDone()).toBe(false);
-
-		tester.dispatch(translationRestored("ru"));
-		await jest.advanceTimersByTimeAsync(0);
-		expect(isDone()).toBe(true);
 	});
 
-	it("stops waiting after the timeout", async () => {
-		const { isDone } = setup("ru");
+	it("still dispatches restore when no language is selected", async () => {
+		const tester = setup(null);
 
-		await jest.advanceTimersByTimeAsync(4_999);
-		expect(isDone()).toBe(false);
+		tester.dispatch(appStarted());
+		await flush();
 
-		await jest.advanceTimersByTimeAsync(1);
-		expect(isDone()).toBe(true);
-	});
-
-	it("finishes at once without a selected language", async () => {
-		const { tester, isDone } = setup(null);
-		await jest.advanceTimersByTimeAsync(0);
-
-		expect(tester.ofType(restoreTranslation.type)).toEqual([]);
-		expect(isDone()).toBe(true);
+		expect(tester.ofType(restoreTranslation.type)).toEqual([
+			restoreTranslation(null),
+		]);
 	});
 });

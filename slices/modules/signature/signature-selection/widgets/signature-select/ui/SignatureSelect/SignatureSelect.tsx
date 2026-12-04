@@ -13,7 +13,7 @@ import { useCallback } from "react";
 import { GestureDetector } from "react-native-gesture-handler";
 import { FACTION_SELECT_ITEM_SIZE } from "../../config";
 import * as C from "./SignatureSelect.components";
-import { useSignatureSections } from "./lib";
+import { useData } from "./useData";
 import { useFactionSwipes } from "./useFactionSwipes";
 import { useImageSize } from "./useImageSize";
 
@@ -44,7 +44,7 @@ export const SignatureSelect = () => {
 	const selectedImages = useAppSelector(selectSelectedSignatureImages);
 	const faction = factionFilterValue || "guardian";
 
-	const sections = useSignatureSections({
+	const sections = useData({
 		faction,
 		artworksEnabled,
 		columns,

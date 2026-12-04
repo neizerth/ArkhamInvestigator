@@ -54,7 +54,7 @@ const buildIncomeConnect = (
 	nickname: string,
 	socket: ReturnType<typeof makeFakeSocket>,
 ) => ({
-	...connectNetworkClient({ nickname, hostIP: null }),
+	...connectNetworkClient({ nickname, hostIP: "192.168.1.10" }),
 	meta: {
 		source: "tcp" as const,
 		networkId,

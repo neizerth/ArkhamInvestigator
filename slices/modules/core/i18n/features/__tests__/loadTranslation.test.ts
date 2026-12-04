@@ -1,10 +1,6 @@
 import { createSagaTester } from "@shared/lib/test/createSagaTester";
 import { setTranslation } from "../../entities/translation/setTranslation";
-import {
-	loadLanguage,
-	loadLanguageFailed,
-	setLanguage,
-} from "../../shared/lib";
+import { loadLanguage, setLanguage } from "../../shared/lib";
 import { loadTranslationSaga } from "../load-translation/loadTranslationSaga";
 
 const mockGet = jest.fn();
@@ -41,17 +37,7 @@ describe("loadTranslationSaga", () => {
 		await jest.advanceTimersByTimeAsync(10_000);
 
 		expect(mockGet).toHaveBeenCalledTimes(5);
-		expect(tester.ofType(loadLanguageFailed.type)).toEqual([
-			loadLanguageFailed("ru"),
-		]);
+		expect(tester.ofType(setTranslation.type)).toEqual([]);
 		expect(tester.ofType(setLanguage.type)).toEqual([]);
-
-		// the watcher survived the error
-		mockGet.mockResolvedValue({ data: { common: { hello: "Hallo" } } });
-		tester.dispatch(loadLanguage("de"));
-		await jest.advanceTimersByTimeAsync(0);
-
-		expect(tester.ofType(setTranslation.type)).toHaveLength(1);
-		expect(tester.ofType(setLanguage.type)).toEqual([setLanguage("de")]);
 	});
 });

@@ -54,13 +54,8 @@ export const Diff: typeof BaseValue = styled(BaseValue)`
 
 `;
 
-export const Picker: typeof BasePicker = styled(BasePicker).attrs({
-	contentContainerStyle: {
-		justifyContent: "center",
-	},
-})`
-  
-  `;
+export const Picker: typeof BasePicker = styled(BasePicker)`
+`;
 
 export const Icon: typeof SkillIcon = styled(SkillIcon)`
 `;

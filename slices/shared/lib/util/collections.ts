@@ -1,5 +1,13 @@
 import { includesBy } from "./criteria";
 
+export const collect = <T>(data?: T | readonly T[] | null): T[] => {
+	if (data == null) {
+		return [];
+	}
+
+	return (Array.isArray(data) ? data : [data]) as T[];
+};
+
 export const toggleBy = <T>(
 	hasItem: (item: T) => boolean,
 	item: T,

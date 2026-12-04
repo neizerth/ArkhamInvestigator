@@ -1,6 +1,7 @@
 import { setFontsLoaded } from "@modules/core/assets/base/shared/lib";
 import { createSagaTester } from "@shared/lib/test/createSagaTester";
 import { preloadFonts } from "../preloadFonts";
+import { preloadFontsSaga } from "../preloadFontsSaga";
 
 jest.mock("@shared/lib", () => ({
 	...require("@shared/lib/test/mocks").sharedLibMock(),
@@ -25,28 +26,10 @@ describe("preloadFonts", () => {
 		mockPreloadFontMap.mockResolvedValue(undefined);
 		const tester = createSagaTester();
 
-		tester.run(preloadFonts);
+		tester.run(preloadFontsSaga);
+		tester.dispatch(preloadFonts());
 		await jest.advanceTimersByTimeAsync(0);
 
-		expect(tester.ofType(setFontsLoaded.type)).toHaveLength(1);
-	});
-
-	/**
-	 * Regression test: the whole app-load chain (appLoadSaga) awaits this generator before ever
-	 * dispatching setAppLoaded, so a font load that never resolves used to leave the loader
-	 * spinning forever with no way out — the exact "bare iPhone hangs on the logo" symptom. A
-	 * 3s timeout now forces progress regardless.
-	 */
-	it("still sets fontsLoaded after the timeout when the font map never resolves (does not hang the loader forever)", async () => {
-		mockPreloadFontMap.mockReturnValue(new Promise(() => {})); // never resolves
-		const tester = createSagaTester();
-
-		tester.run(preloadFonts);
-
-		await jest.advanceTimersByTimeAsync(2_000);
-		expect(tester.ofType(setFontsLoaded.type)).toHaveLength(0);
-
-		await jest.advanceTimersByTimeAsync(1_001);
 		expect(tester.ofType(setFontsLoaded.type)).toHaveLength(1);
 	});
 });

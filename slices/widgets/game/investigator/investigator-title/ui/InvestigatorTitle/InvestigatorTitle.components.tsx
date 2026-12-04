@@ -10,13 +10,13 @@ import { color } from "@shared/config";
 import { withIcon } from "@shared/lib/hoc";
 import { type ImageBackgroundProps, Row, UnscaledText } from "@shared/ui";
 import type { FC } from "react";
-import { type ImageProps, View } from "react-native";
+import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 
 export const Background: FC<ImageBackgroundProps> = styled(
 	ThemeFactionTitleBackground,
 )`
-  ${({ width, height }: ImageProps) => css`
+  ${({ width, height }: ImageBackgroundProps) => css<ImageBackgroundProps>`
     width: ${width}px;
     height: ${height}px;
   `}

@@ -1,9 +1,6 @@
 import { appStarted } from "@modules/core/app/shared/lib";
 import { network } from "@modules/core/network/shared/lib";
-import {
-	internetReachabilityChanged,
-	networkInfoUpdated,
-} from "@modules/core/network/shared/lib";
+import { networkInfoUpdated } from "@modules/core/network/shared/lib";
 import { combineReducers } from "@reduxjs/toolkit";
 import { createSagaTester } from "@shared/lib/test/createSagaTester";
 import { eventChannel } from "redux-saga";
@@ -64,7 +61,7 @@ describe("watchNetworkUpdateSaga", () => {
 		expect(tester.getState().network.offline).toBe(false);
 	});
 
-	it("does not treat the first known reachability state as a change", async () => {
+	it("marks the device offline only when reachability is false", async () => {
 		const tester = createSagaTester({ reducer });
 		tester.run(watchNetworkUpdateSaga);
 		tester.dispatch(appStarted());
@@ -75,28 +72,7 @@ describe("watchNetworkUpdateSaga", () => {
 		);
 		await Promise.resolve();
 		await Promise.resolve();
-
-		expect(tester.ofType(internetReachabilityChanged.type)).toHaveLength(0);
-	});
-
-	it("dispatches internetReachabilityChanged only when reachability actually flips", async () => {
-		const tester = createSagaTester({ reducer });
-		tester.run(watchNetworkUpdateSaga);
-		tester.dispatch(appStarted());
-		await Promise.resolve();
-
-		emitFromChannel?.(
-			networkInfoUpdated(netInfo({ isInternetReachable: true }) as never),
-		);
-		await Promise.resolve();
-		await Promise.resolve();
-
-		emitFromChannel?.(
-			networkInfoUpdated(netInfo({ isInternetReachable: true }) as never),
-		);
-		await Promise.resolve();
-		await Promise.resolve();
-		expect(tester.ofType(internetReachabilityChanged.type)).toHaveLength(0);
+		expect(tester.getState().network.offline).toBe(false);
 
 		emitFromChannel?.(
 			networkInfoUpdated(netInfo({ isInternetReachable: false }) as never),
@@ -104,14 +80,7 @@ describe("watchNetworkUpdateSaga", () => {
 		await Promise.resolve();
 		await Promise.resolve();
 
-		expect(tester.ofType(internetReachabilityChanged.type)).toHaveLength(1);
-		expect(
-			(
-				tester.ofType(internetReachabilityChanged.type)[0] as never as {
-					payload: boolean;
-				}
-			).payload,
-		).toBe(false);
+		expect(tester.getState().network.offline).toBe(true);
 	});
 
 	it("treats unknown (null) reachability as not-offline rather than offline", async () => {

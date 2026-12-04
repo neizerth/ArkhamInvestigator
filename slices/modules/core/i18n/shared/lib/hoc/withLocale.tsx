@@ -4,6 +4,7 @@ import type { PropsWithStyle } from "@shared/model";
 import { UnscaledText, type UnscaledTextProps } from "@shared/ui";
 import { mergeDeepRight } from "ramda";
 import type { ComponentType, FC } from "react";
+import { type DefaultTheme, useTheme } from "styled-components/native";
 import { selectCurrentLanguage } from "../store";
 
 type WithLocaleProps = PropsWithStyle & {
@@ -12,7 +13,9 @@ type WithLocaleProps = PropsWithStyle & {
 
 export type WithLocaleFontOptions<Props extends WithLocaleProps> = {
 	Component?: ComponentType<Props>;
-	style?: KeyConfig<Props["style"]>;
+	style?:
+		| ((theme: DefaultTheme) => KeyConfig<Props["style"]>)
+		| KeyConfig<Props["style"]>;
 	props?: Record<string, Partial<Props>> & {
 		default?: Partial<Props>;
 	};
@@ -24,8 +27,13 @@ export function withLocale<Props extends WithLocaleProps = UnscaledTextProps>(
 	const { Component = UnscaledText } = options;
 
 	const WithLocale: FC<Props> = (props) => {
+		const theme = useTheme();
 		const defaultLanguage = useAppSelector(selectCurrentLanguage);
 		const language = props.language || defaultLanguage;
+		const styleOption =
+			typeof options.style === "function"
+				? options.style(theme)
+				: options.style;
 
 		const defaultPropsConfig = mergeDeepRight(
 			props,
@@ -43,7 +51,7 @@ export function withLocale<Props extends WithLocaleProps = UnscaledTextProps>(
 			{
 				default: props.style || {},
 			},
-			options.style || {},
+			styleOption || {},
 		);
 
 		const getStyle = getKeyConfig(styleConfig);

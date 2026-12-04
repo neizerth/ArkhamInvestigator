@@ -12,18 +12,18 @@ export type ContainerProps = ViewProps &
 		selected?: boolean;
 	};
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)<ContainerProps>`
   border-radius: ${size.borderRadius.default}px;
   justify-content: center;
   align-items: center;
   border-width: 1px;
   border-color: ${color.dark10};
-  ${(props: ContainerProps) => css`
+  ${(props) => css<ContainerProps>`
     border-color: ${getFactionColor(props)};
   `}
-  ${({ selected, ...props }: ContainerProps) =>
+  ${({ selected, ...props }) =>
 		selected &&
-		css`
+		css<ContainerProps>`
     background-color: ${getFactionColor({
 			...props,
 			alpha: 0.3,
