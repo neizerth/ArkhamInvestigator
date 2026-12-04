@@ -10,7 +10,7 @@ import { View } from "react-native";
 import { css } from "styled-components";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
   height: 40px;
 `;
@@ -50,20 +50,20 @@ export const ToggleIcon: FC<ToggleIconProps> = styled(Icon)`
     `}
 `;
 
-export const MenuIcon: typeof Icon = styled(Icon)`
+export const MenuIcon = styled(Icon)`
   color: ${color.text};
   font-size: 14px;
   width: 18px;
   text-align: center;
 `;
 
-export const MenuLabel: typeof Text = styled(Text).attrs({
+export const MenuLabel = styled(Text).attrs({
 	numberOfLines: 1,
 })`
   color: ${color.text};
 `;
 
-export const Menu: typeof View = styled(View)`
+export const Menu = styled(View)`
   z-index: 1;
   position: absolute;
   top: -5px;

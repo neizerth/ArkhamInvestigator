@@ -8,7 +8,7 @@ import { ContentPage } from "@widgets/content";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Page: typeof ContentPage = styled(ContentPage).attrs({
+export const Page = styled(ContentPage).attrs({
 	contentStyle: {
 		paddingLeft: size.gap.default,
 		paddingRight: size.gap.default,
@@ -16,14 +16,14 @@ export const Page: typeof ContentPage = styled(ContentPage).attrs({
 })`
 `;
 
-export const Section: typeof BaseSection = styled(BaseSection).attrs({
+export const Section = styled(BaseSection).attrs({
 	bodyStyle: {
 		gap: size.gap.default,
 	},
 })`
 `;
 
-export const Button: typeof BaseButton = styled(BaseButton).attrs({
+export const Button = styled(BaseButton).attrs({
 	textStyle: {
 		fontSize: font.size.default,
 	},
@@ -31,24 +31,24 @@ export const Button: typeof BaseButton = styled(BaseButton).attrs({
 	flex: 1;
 `;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   background-color: ${color.dark40};
   flex: 1;
   align-self: stretch;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   gap: ${size.gap.large}px;
   width: 100%;
 `;
 
-export const Row: typeof BaseRow = styled(BaseRow)`
+export const Row = styled(BaseRow)`
   flex-direction: row;
   align-items: center;
   justify-content: stretch;
 `;
 
-export const Status: typeof View = styled(View)`
+export const Status = styled(View)`
   padding: ${size.gap.default}px;
   background-color: ${color.dark30};
   border-radius: ${size.borderRadius.default}px;

@@ -1,7 +1,7 @@
 import styled from "styled-components/native";
 import { ActiveModal } from "../ActiveModal";
 
-export const Modal: typeof ActiveModal = styled(ActiveModal)`
+export const Modal = styled(ActiveModal)`
   position: absolute;
   left: 0;
   right: 0;

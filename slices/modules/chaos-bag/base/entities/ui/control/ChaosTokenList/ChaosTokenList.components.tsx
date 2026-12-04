@@ -8,17 +8,17 @@ export const Container: typeof FlatList = styled(FlatList)`
   
 `;
 
-export const Item: typeof ChaosTokenDetails = styled(ChaosTokenDetails)`
+export const Item = styled(ChaosTokenDetails)`
   border-top-width: 1px;
   border-top-color: ${color.dark20};
 `;
 
-export const BlessCurse: typeof BlessCurseControl = styled(BlessCurseControl)`
+export const BlessCurse = styled(BlessCurseControl)`
 	border-top-width: 1px;
   border-top-color: ${color.dark20};
 `;
 
-export const Token: typeof ChaosTokenDetails = styled(ChaosTokenDetails).attrs({
+export const Token = styled(ChaosTokenDetails).attrs({
 	inputStyle: {
 		alignItems: "center",
 		justifyContent: "center",

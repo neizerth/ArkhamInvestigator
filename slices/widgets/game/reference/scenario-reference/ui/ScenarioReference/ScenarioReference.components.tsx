@@ -11,7 +11,7 @@ import { currentScenarioReferenceSize as refSize } from "../../config";
 import { refUnit as unit, refPx as upx } from "../../lib";
 import { ScenarioReferenceEffects } from "../ScenarioReferenceEffects";
 
-export const Container: typeof ImageBackground = styled(ImageBackground).attrs({
+export const Container = styled(ImageBackground).attrs({
 	source: scenarioReferenceImage,
 	imageStyle: {
 		borderRadius: size.borderRadius.large,
@@ -22,7 +22,7 @@ export const Container: typeof ImageBackground = styled(ImageBackground).attrs({
 	height: ${refSize.height}px;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   position: absolute;
 	padding: 0 ${upx(9)};
 	gap: ${upx(3)};
@@ -31,15 +31,15 @@ export const Content: typeof View = styled(View)`
 	bottom: ${upx(20)};
 `;
 
-export const Header: typeof View = styled(View)`
+export const Header = styled(View)`
 	align-items: center;
 `;
 
-export const Title: typeof ReferenceTitle = styled(ReferenceTitle)`
+export const Title = styled(ReferenceTitle)`
 	
 `;
 
-export const Difficulty: typeof View = styled(View)`
+export const Difficulty = styled(View)`
 	align-items: center;
 `;
 
@@ -64,7 +64,7 @@ export const DifficultyText = withLocale({
 	},
 });
 
-export const ReferenceIconContainer: typeof View = styled(View)`
+export const ReferenceIconContainer = styled(View)`
   position: absolute;
 	top: ${upx(16)};
 	left: 0;
@@ -74,19 +74,17 @@ export const ReferenceIconContainer: typeof View = styled(View)`
 	height: ${upx(7)};
 `;
 
-export const ReferenceIcon: typeof Icon = styled(Icon)`
+export const ReferenceIcon = styled(Icon)`
 	color: ${color.text};
 	font-size: ${upx(7)};
 	line-height: ${upx(6)};
 `;
 
-export const Body: typeof View = styled(View)`
+export const Body = styled(View)`
 	flex: 1;
 `;
 
-export const Tokens: typeof ScenarioReferenceEffects = styled(
-	ScenarioReferenceEffects,
-)`
+export const Tokens = styled(ScenarioReferenceEffects)`
 	align-items: center;
 	flex:1;
 `;

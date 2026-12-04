@@ -25,18 +25,18 @@ const lineScale = asideScale * 0.7;
 const lineHeight = lineSize.height * lineScale;
 const lineWidth = lineSize.width * lineScale;
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
   position: relative;
   justify-content: center;
   align-items: center;
 `;
 
-export const Group: typeof View = styled(View)`
+export const Group = styled(View)`
   flex-shrink: 0;
   position: relative;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   display: inline-flex;
 `;
 
@@ -45,7 +45,7 @@ const asideOffset = {
 	y: asideHeight * 0.09,
 };
 
-export const RuleContainer: typeof View = styled(View)`
+export const RuleContainer = styled(View)`
   position: absolute;
   left: -10px;
   right: 0;
@@ -53,7 +53,7 @@ export const RuleContainer: typeof View = styled(View)`
   bottom: ${asideOffset.y}px;
 `;
 
-export const Rule: typeof Line = styled(Line).attrs({
+export const Rule = styled(Line).attrs({
 	width: lineWidth,
 	height: lineHeight,
 	fill: color.light10,
@@ -61,7 +61,7 @@ export const Rule: typeof Line = styled(Line).attrs({
   
 `;
 
-export const Decoration: typeof Aside = styled(Aside).attrs({
+export const Decoration = styled(Aside).attrs({
 	width: asideWidth,
 	height: asideHeight,
 	fill: color.light10,
@@ -70,11 +70,11 @@ export const Decoration: typeof Aside = styled(Aside).attrs({
   bottom: ${asideOffset.y}px;
 `;
 
-export const Left: typeof Decoration = styled(Decoration)`
+export const Left = styled(Decoration)`
   left: ${asideOffset.x}px;
 `;
 
-export const Right: typeof Decoration = styled(Decoration)`
+export const Right = styled(Decoration)`
   transform: scale(-1, 1);
   right: ${asideOffset.x}px;
 `;

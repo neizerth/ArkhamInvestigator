@@ -9,7 +9,7 @@ export type PropsWithTheme = {
 	dark?: boolean;
 };
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 `;
 
@@ -24,7 +24,7 @@ export const Background: FC<IconProps & PropsWithSkill & PropsWithTheme> =
   `}
 `;
 
-export const Foreground: typeof Icon = styled(Icon)`
+export const Foreground = styled(Icon)`
   position: relative;
   z-index: 2;
   color: white;

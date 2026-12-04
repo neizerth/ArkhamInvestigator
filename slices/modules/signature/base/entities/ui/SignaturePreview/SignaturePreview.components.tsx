@@ -31,7 +31,7 @@ export const Selection: FC<ViewProps & PropsWithFaction> = styled(View)`
   `}
 `;
 
-export const DisabledOverlay: typeof View = styled(View)`
+export const DisabledOverlay = styled(View)`
   position: absolute;
   z-index: 2;
   top: 0;
@@ -55,13 +55,13 @@ export const Picture: FC<PictureProps> = styled(SignatureImage).attrs({
     `}
   `;
 
-export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Container = styled(TouchableOpacity)`
   position: relative;
   overflow: hidden;
   background-color: rgba(0, 0, 0, 0.2);
 `;
 
-export const Info: typeof View = styled(View)`
+export const Info = styled(View)`
   position: absolute;
   flex-direction: row;
   z-index: 1;
@@ -81,7 +81,7 @@ export const Info: typeof View = styled(View)`
   `}
 `;
 
-export const SelectedCount: typeof View = styled(View)`
+export const SelectedCount = styled(View)`
   ${({ theme: { color, size } }) => css`
   position: absolute;
   flex-direction: row;
@@ -97,12 +97,12 @@ export const SelectedCount: typeof View = styled(View)`
   padding: 4px;
 `}`;
 
-export const Count: typeof UnscaledText = styled(UnscaledText)`
+export const Count = styled(UnscaledText)`
   font-family: ${({ theme }) => theme.fontFamily.ArkhamDigits.fill};
   font-size: 12px;
 `;
 
-export const ExtraIcon: typeof Icon = styled(Icon)`
+export const ExtraIcon = styled(Icon)`
   font-size: 22px;
   text-align: center;
   color: ${({ theme }) => theme.color.white};

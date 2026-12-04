@@ -15,18 +15,18 @@ import { ReferenceStorySelect } from "../ReferenceStorySelect";
 
 const screen = Dimensions.get("screen");
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   gap: ${size.gap.default}px;
 `;
 
-export const Body: typeof View = styled(View)`
+export const Body = styled(View)`
   
 `;
 
-export const Header: typeof View = styled(View)`
+export const Header = styled(View)`
 `;
 
-export const ScrollArea: typeof ScrollView = styled(ScrollView).attrs({
+export const ScrollArea = styled(ScrollView).attrs({
 	contentContainerStyle: {
 		gap: size.gap.default,
 	},
@@ -34,63 +34,55 @@ export const ScrollArea: typeof ScrollView = styled(ScrollView).attrs({
   max-height: ${screen.height - 290}px;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   gap: ${size.gap.default}px;
   padding: 0 ${size.gap.small}px;
 `;
 
-export const Checkbox: typeof StoreCheckbox = styled(StoreCheckbox)`
+export const Checkbox = styled(StoreCheckbox)`
   min-height: 40px;
   justify-content: flex-end;
 `;
 
-export const Check: typeof BaseCheckbox = styled(BaseCheckbox)`
+export const Check = styled(BaseCheckbox)`
   flex: 1;
   justify-content: flex-end;
 `;
 
-export const DifficultyTokens: typeof ScenarioDifficultyTokens = styled(
-	ScenarioDifficultyTokens,
-)`
+export const DifficultyTokens = styled(ScenarioDifficultyTokens)`
 `;
 
-export const StorySelect: typeof ReferenceStorySelect = styled(
-	ReferenceStorySelect,
-)`
+export const StorySelect = styled(ReferenceStorySelect)`
 `;
 
-export const CardSelect: typeof ReferenceCardSelect = styled(
-	ReferenceCardSelect,
-)`
+export const CardSelect = styled(ReferenceCardSelect)`
 `;
 
-export const DifficultySelect: typeof ScenarioDifficultySelect = styled(
-	ScenarioDifficultySelect,
-)`
+export const DifficultySelect = styled(ScenarioDifficultySelect)`
 `;
 
-export const ReferenceText: typeof GameText = styled(GameText)`
+export const ReferenceText = styled(GameText)`
   color: ${color.light10};
   font-size: ${font.size.default}px;
 `;
 
-export const ReferencePreview: typeof View = styled(View)`
+export const ReferencePreview = styled(View)`
   border: 1px solid ${color.light10};
   padding: ${size.gap.default}px;
   border-radius: ${size.borderRadius.default}px;
 `;
 
-export const Actions: typeof Row = styled(Row)`
+export const Actions = styled(Row)`
   padding: 0 ${size.gap.small}px;
   gap: ${size.gap.default}px;
 `;
 
-export const Cancel: typeof Button = styled(Button)`
+export const Cancel = styled(Button)`
   background-color: ${color.dark15};
   flex: 1;
 `;
 
-export const Ok: typeof Button = styled(Button).attrs({
+export const Ok = styled(Button).attrs({
 	textStyle: {
 		color: color.text,
 	},

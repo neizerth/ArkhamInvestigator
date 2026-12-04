@@ -4,31 +4,31 @@ import { Row, TextView } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   justify-content: center;
   position: relative;
 `;
 
-export const Text: typeof TextView = styled(TextView)`
+export const Text = styled(TextView)`
   
 `;
 
-export const Expression: typeof Row = styled(Row)`
+export const Expression = styled(Row)`
 `;
 
-export const OldValue: typeof TextView = styled(TextView)`
+export const OldValue = styled(TextView)`
   color: ${color.dark20};
 `;
 
-export const Value: typeof TextView = styled(TextView)`
+export const Value = styled(TextView)`
   color: ${color.text};
 `;
 
-export const Wrapper: typeof View = styled(View)`
+export const Wrapper = styled(View)`
   position: relative;
 `;
 
-export const Odds: typeof Text = styled(Text)`
+export const Odds = styled(Text)`
   position: absolute;
   bottom: 19px;
   right: 0px;
@@ -40,13 +40,13 @@ export const Odds: typeof Text = styled(Text)`
   text-align: right;
 `;
 
-export const Greater: typeof TextView = styled(TextView)`
+export const Greater = styled(TextView)`
   color: #198754;
 `;
 
-export const Lower: typeof TextView = styled(TextView)`
+export const Lower = styled(TextView)`
   color: #dc3545;
 `;
 
-export const Stat: typeof Icon = styled(Icon)`
+export const Stat = styled(Icon)`
 `;

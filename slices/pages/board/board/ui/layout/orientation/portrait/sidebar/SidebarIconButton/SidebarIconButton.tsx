@@ -2,18 +2,16 @@ import { color } from "@shared/config";
 import { IconButton, type IconButtonProps } from "@shared/ui";
 import styled, { css } from "styled-components/native";
 
-export const SidebarIconButton: typeof IconButton = styled(IconButton).attrs(
-	({ theme }) => ({
-		iconStyle: {
-			fontSize: 28,
-			lineHeight: theme.platform.ios ? 30 : 32,
-			color: color.white,
-			textShadowColor: "rgba(0, 0, 0, 0.3)",
-			textShadowOffset: { width: 0, height: 0 },
-			textShadowRadius: 5,
-		},
-	}),
-)`
+export const SidebarIconButton = styled(IconButton).attrs(({ theme }) => ({
+	iconStyle: {
+		fontSize: 28,
+		lineHeight: theme.platform.ios ? 30 : 32,
+		color: color.white,
+		textShadowColor: "rgba(0, 0, 0, 0.3)",
+		textShadowOffset: { width: 0, height: 0 },
+		textShadowRadius: 5,
+	},
+}))`
   width: 60px;
   height: 50px;
   justify-content: center;

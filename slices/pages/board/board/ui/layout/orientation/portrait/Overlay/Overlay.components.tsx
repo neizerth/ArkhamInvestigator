@@ -3,10 +3,10 @@ import { color } from "@shared/config";
 import Animated from "react-native-reanimated";
 import styled from "styled-components/native";
 
-export const Container: typeof Animated.View = styled(Animated.View)`
+export const Container = styled(Animated.View)`
   background-color: ${color.modal.background.dark};
 `;
 
-export const Area: typeof Pressable = styled(Pressable)`
+export const Area = styled(Pressable)`
   flex: 1;
 `;

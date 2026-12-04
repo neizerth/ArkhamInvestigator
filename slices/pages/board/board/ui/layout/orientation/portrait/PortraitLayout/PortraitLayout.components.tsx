@@ -10,7 +10,7 @@ import { Overlay as BaseOverlay } from "../Overlay";
 import * as F from "../footer";
 import * as S from "../sidebar";
 
-export const Overlay: typeof BaseOverlay = styled(BaseOverlay)`
+export const Overlay = styled(BaseOverlay)`
   position: absolute;
   z-index: 2;
   left: 0;
@@ -19,44 +19,40 @@ export const Overlay: typeof BaseOverlay = styled(BaseOverlay)`
   bottom: 0;
 `;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
   padding-top: ${({ theme }) => theme.statusBarHeight + theme.size.gap.small}px;
 `;
 
-export const Header: typeof View = styled(BoardHeader)`
+export const Header = styled(BoardHeader)`
   position: relative;
 `;
 
-export const Main: typeof Row = styled(Row)`
+export const Main = styled(Row)`
   position: relative;
   padding: 0px ${({ theme }) => theme.size.gap.default}px;
   flex: 1;
 `;
 
-export const Area: typeof AdditionalInfoArea = styled(AdditionalInfoArea)`
+export const Area = styled(AdditionalInfoArea)`
   position: relative;
   flex: 1;
 `;
 
-export const Footer: typeof F.Footer = styled(F.Footer)`
+export const Footer = styled(F.Footer)`
   position: relative;
 `;
 
-export const RightSidebar: typeof S.RightSidebar = styled(S.RightSidebar)`
+export const RightSidebar = styled(S.RightSidebar)`
 `;
 
-export const LeftSidebar: typeof S.LeftSidebar = styled(S.LeftSidebar)`
+export const LeftSidebar = styled(S.LeftSidebar)`
 `;
 
-export const SkillChecks: typeof PinnedSkilllChecks = styled(
-	PinnedSkilllChecks,
-)`
+export const SkillChecks = styled(PinnedSkilllChecks)`
 `;
 
-export const Description: typeof F.BoardDescription = styled(
-	F.BoardDescription,
-)`
+export const Description = styled(F.BoardDescription)`
   position: absolute;
   left: 0;
   right: 0;

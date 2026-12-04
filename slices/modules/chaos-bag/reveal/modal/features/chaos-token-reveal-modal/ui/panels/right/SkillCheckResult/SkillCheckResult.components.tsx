@@ -7,24 +7,22 @@ import { SkillCheckResultPicker } from "../SkillCheckResultPicker";
 
 const tokenColor = chaosToken.color.types;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
   align-items: center;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   position: relative;
   justify-content: center;
   min-height: 40px;
 `;
 
-export const Result: typeof SkillCheckResultPicker = styled(
-	SkillCheckResultPicker,
-)`
+export const Result = styled(SkillCheckResultPicker)`
   
 `;
 
-export const CompareSymbol: typeof UnscaledText = styled(UnscaledText)`
+export const CompareSymbol = styled(UnscaledText)`
   position: absolute;
   top: 0px;
   left: -16px;

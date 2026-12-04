@@ -10,11 +10,11 @@ import styled from "styled-components/native";
 import { PINNED_CHECKS_MIN_HEIGHT } from "../../../../../config";
 import { PinnedSkillCheckItem } from "../PinnedSkillCheckItem";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 	position: relative;
 `;
 
-export const Area: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Area = styled(TouchableOpacity)`
 	position: absolute;
 	padding: ${size.gap.default}px;
 	z-index: 1;
@@ -22,7 +22,7 @@ export const Area: typeof TouchableOpacity = styled(TouchableOpacity)`
 	width: 100%;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
 	padding: 7% 20px 9% 25px;
 	border-radius: ${size.borderRadius.default}px;
 	position: relative;
@@ -30,7 +30,7 @@ export const Content: typeof View = styled(View)`
 	min-height: ${PINNED_CHECKS_MIN_HEIGHT}px;
 `;
 
-export const Background: typeof Image = styled(Image).attrs({
+export const Background = styled(Image).attrs({
 	source: textureImages.paperTexture,
 	contentFit: "fill",
 })`
@@ -41,12 +41,12 @@ export const Background: typeof Image = styled(Image).attrs({
 	left: 10px;
 `;
 
-export const List: typeof Row = styled(Row)`
+export const List = styled(Row)`
 	align-items: center;
 	flex-wrap: wrap;
 `;
 
-export const Toggle: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Toggle = styled(TouchableOpacity)`
 	position: absolute;
 	z-index: 10;
 	right: 28px;
@@ -58,7 +58,7 @@ export const Toggle: typeof TouchableOpacity = styled(TouchableOpacity)`
 	align-items: center;
 `;
 
-export const ToggleContent: typeof View = styled(View)`
+export const ToggleContent = styled(View)`
 
 `;
 
@@ -71,11 +71,11 @@ export const ToggleIcon: FC<DefinedIconProps> = styled(Icon).attrs({
 	opacity: 0.8;
 `;
 
-export const Item: typeof PinnedSkillCheckItem = styled(PinnedSkillCheckItem)`
+export const Item = styled(PinnedSkillCheckItem)`
 	
 `;
 
-export const ShowContainer: typeof View = styled(View)`
+export const ShowContainer = styled(View)`
 	position: absolute;
 	z-index: 2;
 	top: -5px;
@@ -85,13 +85,13 @@ export const ShowContainer: typeof View = styled(View)`
 	left: 50%;
 `;
 
-export const ShowButton: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const ShowButton = styled(TouchableOpacity)`
 	flex: 1;
 	align-items: center;
 	justify-content: center;
 `;
 
-export const ShowIconContainer: typeof View = styled(View)`
+export const ShowIconContainer = styled(View)`
 	transform: rotate(90deg);
 `;
 

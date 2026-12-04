@@ -11,19 +11,17 @@ import { FlatList } from "react-native-gesture-handler";
 import styled, { css } from "styled-components/native";
 import { ChaosBagRevalItemSkillCheck } from "../ChaosBagRevalItemSkillCheck";
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
   padding: ${size.gap.small}px ${size.gap.default}px;
   align-items: center;
   gap: ${size.gap.small}px;
 `;
 
-export const SkillCheck: typeof ChaosBagRevalItemSkillCheck = styled(
-	ChaosBagRevalItemSkillCheck,
-)`
+export const SkillCheck = styled(ChaosBagRevalItemSkillCheck)`
   margin-right: ${size.gap.large}px;
 `;
 
-export const Image: typeof SignaturePreview = styled(SignaturePreview)`
+export const Image = styled(SignaturePreview)`
   border-radius: 24px;
   border: 1px solid;
   ${({ faction }: SignaturePreviewProps) => css`
@@ -40,18 +38,18 @@ export const TokenList: typeof FlatList = styled(FlatList).attrs({
 	padding: ${size.gap.small}px ${size.gap.default}px;
 `;
 
-export const List: typeof View = styled(View)`
+export const List = styled(View)`
   position: relative;
   flex: 1;
 `;
 
-export const Title: typeof View = styled(View)`
+export const Title = styled(View)`
   position: absolute;
   left: 0;
   bottom: 2px;
 `;
 
-export const TitleText: typeof Text = styled(Text)`
+export const TitleText = styled(Text)`
   font-size: ${font.size.small}px;
 
   padding: 0 ${size.gap.small}px;
@@ -59,27 +57,23 @@ export const TitleText: typeof Text = styled(Text)`
   border-radius: ${size.borderRadius.default}px;
 `;
 
-export const Token: typeof ChaosBagRevealedToken = styled(
-	ChaosBagRevealedToken,
-)`
+export const Token = styled(ChaosBagRevealedToken)`
   
 `;
 
-export const Separator: typeof View = styled(View)`
+export const Separator = styled(View)`
   width: 1px;
   height: 15px;
   background-color: ${color.dark10};
 `;
 
-export const Position: typeof Text = styled(Text)`
+export const Position = styled(Text)`
   font-size: ${font.size.large}px;
   text-align: center;
   width: 36px;
 `;
 
-export const Expression: typeof SkillCheckExpressionDisplay = styled(
-	SkillCheckExpressionDisplay,
-)`
+export const Expression = styled(SkillCheckExpressionDisplay)`
   color: ${color.light10};
   background-color: ${color.dark20};
   padding: 2px 5px;

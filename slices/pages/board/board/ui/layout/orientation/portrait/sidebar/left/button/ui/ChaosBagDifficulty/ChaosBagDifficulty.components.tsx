@@ -11,17 +11,17 @@ import {
 	type StatPickerProps,
 } from "../../../../../../../../shared";
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
   position: relative;
   width: 42px;
 `;
 
-export const FixedValue: typeof Value = styled(Value)`
+export const FixedValue = styled(Value)`
   color: ${color.resource};
   font-size: 21px;
 `;
 
-export const Wild: typeof Icon = styled(Icon)`
+export const Wild = styled(Icon)`
   position: absolute;
   left: -10px;
   top: -18px;
@@ -51,20 +51,20 @@ export const Picker: FC<PickerProps> = styled(StatPicker).attrs({
     `}
 `;
 
-const InfoView: typeof Row = styled(Row)`
+const InfoView = styled(Row)`
   position: absolute;
   z-index: 2;
   align-items: center;
   justify-content: center;
 `;
 
-export const DifficultyView: typeof InfoView = styled(InfoView)`
+export const DifficultyView = styled(InfoView)`
   top: -8px;
   left: 2px;
   gap: 5px;
 `;
 
-export const SkillValueView: typeof InfoView = styled(InfoView)`
+export const SkillValueView = styled(InfoView)`
   bottom: 1px;
   left: 2px;
   gap: 2px;

@@ -4,17 +4,17 @@ import styled from "styled-components/native";
 import { horrorImages } from "@assets/images/game/effects/horror";
 import { color } from "@shared/config";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 `;
 
-export const HorrorImage: typeof Image = styled(Image).attrs({
+export const HorrorImage = styled(Image).attrs({
 	resizeMode: "contain",
 })`
   position: absolute;
 `;
 
-export const Writing: typeof HorrorImage = styled(HorrorImage).attrs({
+export const Writing = styled(HorrorImage).attrs({
 	source: horrorImages.writing,
 	resizeMode: "cover",
 })`
@@ -25,7 +25,7 @@ export const Writing: typeof HorrorImage = styled(HorrorImage).attrs({
   opacity: 0.3;
 `;
 
-export const RR1: typeof HorrorImage = styled(HorrorImage).attrs({
+export const RR1 = styled(HorrorImage).attrs({
 	source: horrorImages.rorschach,
 })`
   width: 100%;
@@ -36,7 +36,7 @@ export const RR1: typeof HorrorImage = styled(HorrorImage).attrs({
   opacity: 0.1;
 `;
 
-export const Scratches: typeof HorrorImage = styled(HorrorImage).attrs({
+export const Scratches = styled(HorrorImage).attrs({
 	source: horrorImages.scratches,
 	resizeMode: "cover",
 	tintColor: color.sanity,
@@ -49,7 +49,7 @@ export const Scratches: typeof HorrorImage = styled(HorrorImage).attrs({
   opacity: 0.2;
 `;
 
-export const Fog: typeof HorrorImage = styled(HorrorImage).attrs({
+export const Fog = styled(HorrorImage).attrs({
 	source: horrorImages.fog,
 	resizeMode: "cover",
 	tintColor: color.sanity,
@@ -62,7 +62,7 @@ export const Fog: typeof HorrorImage = styled(HorrorImage).attrs({
   opacity: 0.9;
 `;
 
-export const AreaTop: typeof HorrorImage = styled(HorrorImage).attrs({
+export const AreaTop = styled(HorrorImage).attrs({
 	source: horrorImages.area,
 })`
   left: -5%;
@@ -72,7 +72,7 @@ export const AreaTop: typeof HorrorImage = styled(HorrorImage).attrs({
   opacity: 0.6;
 `;
 
-export const AreaBottom: typeof HorrorImage = styled(HorrorImage).attrs({
+export const AreaBottom = styled(HorrorImage).attrs({
 	source: horrorImages.area,
 })`
   right: -15%;
@@ -82,7 +82,7 @@ export const AreaBottom: typeof HorrorImage = styled(HorrorImage).attrs({
   opacity: 0.6;
 `;
 
-export const Eye: typeof HorrorImage = styled(HorrorImage).attrs({
+export const Eye = styled(HorrorImage).attrs({
 	source: horrorImages.eye,
 	resizeMode: "cover",
 })`
@@ -93,7 +93,7 @@ export const Eye: typeof HorrorImage = styled(HorrorImage).attrs({
   opacity: 0.2;
 `;
 
-export const AlmostInsane: typeof HorrorImage = styled(HorrorImage).attrs({
+export const AlmostInsane = styled(HorrorImage).attrs({
 	source: horrorImages.almostInsane,
 	resizeMode: "cover",
 })`

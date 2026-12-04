@@ -5,49 +5,49 @@ import { RevealMenu } from "../RevealMenu";
 import { SkillValuePicker } from "../SkillValuePicker";
 import { SkillValueSelect } from "../SkillValueSelect";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 `;
 
-export const Placeholder: typeof View = styled(View)`
+export const Placeholder = styled(View)`
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   padding: 10px 0;
   flex: 1;
   justify-content: space-between;
   align-items: flex-end;
 `;
 
-export const SkillValuePickerContainer: typeof View = styled(View)`
+export const SkillValuePickerContainer = styled(View)`
 `;
 
-export const SkillPicker: typeof SkillValuePicker = styled(SkillValuePicker)`
+export const SkillPicker = styled(SkillValuePicker)`
   z-index: 5;
 `;
 
-export const SkillTypeIcon: typeof StatIcon = styled(StatIcon)`
+export const SkillTypeIcon = styled(StatIcon)`
   font-size: 35px;
   line-height: 40px;
   color: white;
 `;
 
-export const SkillType: typeof View = styled(View)`
+export const SkillType = styled(View)`
   position: absolute;
   top: ${({ theme }) => (theme.platform.ios ? "-13px" : "-5px")};
   right: -30px;
 `;
 
-export const Menu: typeof RevealMenu = styled(RevealMenu)`
+export const Menu = styled(RevealMenu)`
   position: relative;
   left: -40px;
 `;
 
-export const ReferenceIcon: typeof Icon = styled(Icon)`
+export const ReferenceIcon = styled(Icon)`
   color: ${({ theme }) => theme.color.gray20};
   font-size: 14px;
 `;
 
-export const SetType: typeof SkillValueSelect = styled(SkillValueSelect)`
+export const SetType = styled(SkillValueSelect)`
   position: absolute;
   z-index: 1;
   top: 0px;

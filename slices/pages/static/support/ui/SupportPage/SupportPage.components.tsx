@@ -4,11 +4,11 @@ import { Image, View } from "react-native";
 import styled from "styled-components/native";
 import { cthulhuImage } from "./images";
 
-export const List: typeof View = styled(View)`
+export const List = styled(View)`
   gap: ${size.gap.default}px;
 `;
 
-export const Cthulhu: typeof Image = styled(Image).attrs({
+export const Cthulhu = styled(Image).attrs({
 	source: cthulhuImage,
 })`
     width: 200px;

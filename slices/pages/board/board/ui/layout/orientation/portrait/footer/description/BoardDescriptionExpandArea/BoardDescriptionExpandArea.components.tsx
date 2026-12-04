@@ -1,5 +1,5 @@
 import { Pressable } from "react-native";
 import styled from "styled-components/native";
 
-export const Area: typeof Pressable = styled(Pressable)`
+export const Area = styled(Pressable)`
 `;

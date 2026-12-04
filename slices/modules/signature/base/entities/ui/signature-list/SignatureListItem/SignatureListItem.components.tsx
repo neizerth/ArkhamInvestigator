@@ -11,7 +11,7 @@ import { View } from "react-native";
 import type { TextProps } from "react-native";
 import styled, { css } from "styled-components/native";
 
-export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Container = styled(TouchableOpacity)`
 	align-items: center;
 
 	padding: 0 ${({ theme }) => theme.size.gap.small}px;
@@ -22,7 +22,7 @@ export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
 	`}
 `;
 
-export const Content: typeof Row = styled(Row)`
+export const Content = styled(Row)`
   ${({ theme: { size, color } }) => css`
 	flex: 1;
 	padding: ${size.gap.small}px;
@@ -32,22 +32,20 @@ export const Content: typeof Row = styled(Row)`
 	border-bottom-color: ${color.dark20};
 `}`;
 
-export const FactionIcon: typeof ThemeFactionFontIcon = styled(
-	ThemeFactionFontIcon,
-).attrs({
+export const FactionIcon = styled(ThemeFactionFontIcon).attrs({
 	colored: true,
 })`
 	font-size: 26px;
 `;
 
-export const Main: typeof View = styled(View)`
+export const Main = styled(View)`
   ${({ theme: { size, platform } }) => css`
 	padding-top: ${size.gap.small}px;
 	gap: ${platform.ios ? size.gap.small : 0}px;
 	flex: 1;
 `}`;
 
-export const Header: typeof Row = styled(Row)`
+export const Header = styled(Row)`
 	gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
@@ -61,14 +59,14 @@ export const Title: FC<TitleProps> = styled(Text)`
 	line-height: ${({ theme }) => theme.font.size.default}px;
 `;
 
-export const Subtitle: typeof Text = styled(Text)`
+export const Subtitle = styled(Text)`
   ${({ theme: { font, fontFamily } }) => css`
 	font-family: ${fontFamily.Alegreya.italic};
 	font-size: ${font.size.small}px;
 	line-height: ${font.size.small}px;
 `}`;
 
-export const PackIcon: typeof Icon = styled(Icon)`
+export const PackIcon = styled(Icon)`
 	font-size: 14px;
 	color: ${({ theme }) => theme.color.light10};
 `;
@@ -82,16 +80,16 @@ export const Check: FC<CheckProps> = styled(Icon)`
 	`}
 `;
 
-export const Selection: typeof View = styled(View)`
+export const Selection = styled(View)`
 
 `;
 
-export const SelectedCount: typeof IconNumber = styled(IconNumber)`
+export const SelectedCount = styled(IconNumber)`
 	font-size: 18px;
 	color: ${({ theme }) => theme.color.light10};
 `;
 
-export const MultipleSelection: typeof View = styled(View)`
+export const MultipleSelection = styled(View)`
 	width: 30px;
 	height: 30px;
 	border-radius: 15px;

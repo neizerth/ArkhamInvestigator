@@ -5,24 +5,22 @@ import styled from "styled-components/native";
 import { ExpressionPanel } from "../ExpressionPanel";
 import { ModalChaosToken } from "../ModalChaosToken";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 `;
 
-export const TokenButton: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const TokenButton = styled(TouchableOpacity)`
   position: relative;
 `;
 
-export const CurrentToken: typeof ModalChaosToken = styled(
-	ModalChaosToken,
-).attrs({
+export const CurrentToken = styled(ModalChaosToken).attrs({
 	size: 150,
 	tokenPadding: 5,
 	sealOffset: 5,
 })`
 `;
 
-export const Expression: typeof ExpressionPanel = styled(ExpressionPanel)`
+export const Expression = styled(ExpressionPanel)`
   position: absolute;
   z-index: 2;
   bottom: 0;
@@ -31,7 +29,7 @@ export const Expression: typeof ExpressionPanel = styled(ExpressionPanel)`
   padding-top: ${({ theme }) => theme.size.gap.large}px;
 `;
 
-export const ControlContainer: typeof View = styled(View)`
+export const ControlContainer = styled(View)`
   position: absolute;
   z-index: 10;
   top: 0;
@@ -44,9 +42,7 @@ export const ControlContainer: typeof View = styled(View)`
   overflow: hidden;
 `;
 
-export const Control: typeof ChaosTokenValuePicker = styled(
-	ChaosTokenValuePicker,
-).attrs(({ theme }) => {
+export const Control = styled(ChaosTokenValuePicker).attrs(({ theme }) => {
 	const lineHeight = (value: number) =>
 		theme.platform.ios ? {} : { lineHeight: value };
 

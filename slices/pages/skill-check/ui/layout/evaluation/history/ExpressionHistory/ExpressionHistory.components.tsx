@@ -4,7 +4,7 @@ import { FlatList } from "react-native-gesture-handler";
 import styled from "styled-components/native";
 import { ExpressionHistoryItemMemo as HistoryItem } from "../item/ExpressionHistoryItem";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 	gap: 5px;
 `;
 
@@ -16,9 +16,9 @@ export const List: typeof FlatList = styled(FlatList).attrs({
 	flex: 1;
 `;
 
-export const Item: typeof HistoryItem = styled(HistoryItem)`
+export const Item = styled(HistoryItem)`
 `;
 
-export const Pinned: typeof View = styled(View)`
+export const Pinned = styled(View)`
 	gap: ${size.gap.small}px;
 `;

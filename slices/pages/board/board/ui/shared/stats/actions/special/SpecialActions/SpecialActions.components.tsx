@@ -8,13 +8,13 @@ import {
 import { AbilityCounter, type AbilityCounterProps } from "../AbilityCounter";
 import { AdditionalAction } from "../AdditionalAction";
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
   align-items: center;
   width: 120px;
   flex-wrap: wrap-reverse;
 `;
 
-export const Additional: typeof AdditionalAction = styled(AdditionalAction)`
+export const Additional = styled(AdditionalAction)`
   
 `;
 

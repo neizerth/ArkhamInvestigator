@@ -11,15 +11,15 @@ import { Row, Text } from "@shared/ui";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 
-const RelativeView: typeof View = styled(View)`
+const RelativeView = styled(View)`
   position: relative;
 `;
 
-export const Container: typeof RelativeView = styled(RelativeView)`
+export const Container = styled(RelativeView)`
   position: relative;
 `;
 
-export const Image: typeof SignaturePreview = styled(SignaturePreview)`
+export const Image = styled(SignaturePreview)`
   border-radius: 24px;
   border: 1px solid;
   ${({ faction }: SignaturePreviewProps) => css`
@@ -27,7 +27,7 @@ export const Image: typeof SignaturePreview = styled(SignaturePreview)`
   `}
 `;
 
-export const SkillValue: typeof Row = styled(Row)`
+export const SkillValue = styled(Row)`
   position: absolute;
   bottom: -5px;
   left: -5px;
@@ -35,21 +35,21 @@ export const SkillValue: typeof Row = styled(Row)`
   min-width: 30px;
 `;
 
-export const SkillType: typeof Row = styled(Row)`
+export const SkillType = styled(Row)`
   position: absolute;
   top: -15px;
   left: -10px;
   align-items: center;
 `;
 
-export const Difficulty: typeof Row = styled(Row)`
+export const Difficulty = styled(Row)`
   position: absolute;
   top: -9px;
   right: -5px;
   align-items: center;
 `;
 
-export const Result: typeof Row = styled(Row)`
+export const Result = styled(Row)`
   position: absolute;
   bottom: -5px;
   right: -5px;
@@ -63,37 +63,37 @@ const valueAttrs = {
 	},
 };
 
-export const ResultValue: typeof BaseResultValue = styled(BaseResultValue)`
+export const ResultValue = styled(BaseResultValue)`
   font-size: 20px;
 `;
 
-export const DifficultyType: typeof Text = styled(Text)`
+export const DifficultyType = styled(Text)`
   position: relative;
   top: -1px;
 `;
 
-export const Value: typeof IconNumber = styled(IconNumber).attrs(valueAttrs)`
+export const Value = styled(IconNumber).attrs(valueAttrs)`
   color: ${color.white};
   font-size: 20px;
 `;
 
-export const SkillTypeIcon: typeof StatIcon = styled(StatIcon)`
+export const SkillTypeIcon = styled(StatIcon)`
   font-size: 24px;
   line-height: 40px;
   color: white;
 `;
 
-export const SpecialResult: typeof View = styled(View)`
+export const SpecialResult = styled(View)`
 
 `;
 
-export const AutoFail: typeof Fail = styled(Fail)`
+export const AutoFail = styled(Fail)`
   line-height: 20px;
   font-size: 20px;
   top: 2px;
 `;
 
-export const AutoSuccess: typeof Success = styled(Success)`
+export const AutoSuccess = styled(Success)`
   line-height: 35px;
   font-size: 35px;
   top: 8px;

@@ -4,7 +4,7 @@ import { color } from "@shared/config";
 import type { FC } from "react";
 import styled, { css } from "styled-components/native";
 
-export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Container = styled(TouchableOpacity)`
   position: relative;
   flex-direction: column;
   justify-content: center;
@@ -37,7 +37,7 @@ export const SwitchIcon: FC<SwitchIconProps> = styled(Icon)`
   `}
 `;
 
-export const EffectIcon: typeof Icon = styled(Icon)`
+export const EffectIcon = styled(Icon)`
   position: absolute;
   z-index: 1;
   color: ${color.light10};

@@ -17,7 +17,7 @@ import { StatsKeyboard } from "../StatsKeyboard";
 import BackspaceImage from "./images/backspace.svg";
 import RuleBottom from "./images/rule.svg";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   padding: 0 ${size.gap.default}px;
   padding-bottom: ${size.gap.default}px;  
 `;
@@ -36,22 +36,22 @@ export const Content: FC<ContentProps> = styled(View)`
   `}
 `;
 
-export const Row: typeof BaseRow = styled(BaseRow)`
+export const Row = styled(BaseRow)`
   align-items: stretch;
   justify-content: center;
 `;
 
-export const StatsRow: typeof BaseRow = styled(Row)`
+export const StatsRow = styled(Row)`
   width: 280px
 `;
 
-export const Back: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Back = styled(TouchableOpacity)`
   flex: 1;
   justify-content: center;
   align-items: center;
 `;
 
-export const Col: typeof View = styled(View)`
+export const Col = styled(View)`
   flex: 1;
 `;
 
@@ -59,26 +59,24 @@ const buttonStyle = css`
   flex: 1;
 `;
 
-export const Button: typeof TextKeyboardButton = styled(TextKeyboardButton)`
+export const Button = styled(TextKeyboardButton)`
   ${buttonStyle}
 `;
-export const CustomButton: typeof CustomKeyboardButton = styled(
-	CustomKeyboardButton,
-)`
+export const CustomButton = styled(CustomKeyboardButton)`
   ${buttonStyle}
 `;
 
-export const Operator: typeof Button = styled(Button).attrs({
+export const Operator = styled(Button).attrs({
 	buttonType: "primary",
 })`
     ${buttonStyle}
   `;
 
-export const Stats: typeof StatsKeyboard = styled(StatsKeyboard)`
+export const Stats = styled(StatsKeyboard)`
   flex: 3;
 `;
 
-export const Backspace: typeof BackspaceImage = styled(BackspaceImage).attrs({
+export const Backspace = styled(BackspaceImage).attrs({
 	width: 32,
 	height: 32,
 	fill: color.light10,
@@ -87,11 +85,11 @@ export const Backspace: typeof BackspaceImage = styled(BackspaceImage).attrs({
     left: -2px;
   `;
 
-export const Placeholder: typeof View = styled(View)`
+export const Placeholder = styled(View)`
   flex: 1;
 `;
 
-export const EqualsText1: typeof UnscaledText = styled(UnscaledText)`
+export const EqualsText1 = styled(UnscaledText)`
   color: ${color.light10};
   font-family: ${Copasetic.regular};
   font-size: ${font.size.lead}px;
@@ -128,8 +126,6 @@ export const Rule: FC<RuleProps> = styled(RuleBottom).attrs({
   margin-bottom: -5px;
 `;
 
-export const RevealButton: typeof IconKeyboardButton = styled(
-	IconKeyboardButton,
-)`
+export const RevealButton = styled(IconKeyboardButton)`
   flex: 1;
 `;

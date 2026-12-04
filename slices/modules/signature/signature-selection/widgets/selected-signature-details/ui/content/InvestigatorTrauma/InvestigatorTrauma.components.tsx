@@ -5,26 +5,26 @@ import { NumericControl, Row, Text } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   /* padding: ; */
 `;
 
-export const Title: typeof Text = styled(Text)`
+export const Title = styled(Text)`
   font-family: ${Alegreya.medium};
 `;
 
-export const Controls: typeof Row = styled(Row)`
+export const Controls = styled(Row)`
   padding-top: ${size.gap.default}px;
 `;
 
-export const Control: typeof NumericControl = styled(NumericControl)`
+export const Control = styled(NumericControl)`
   flex: 1;
   justify-content: center;
 `;
 
-export const Health: typeof HealthValue = styled(HealthValue)`
+export const Health = styled(HealthValue)`
 `;
 
-export const Sanity: typeof SanityValue = styled(SanityValue)`
+export const Sanity = styled(SanityValue)`
   
 `;

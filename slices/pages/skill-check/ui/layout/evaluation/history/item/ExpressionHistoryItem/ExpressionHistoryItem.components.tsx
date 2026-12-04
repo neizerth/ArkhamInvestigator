@@ -13,20 +13,20 @@ import { ZhenShuai } from "@assets/fonts";
 import { LineSeedKR } from "@assets/fonts/ko/LineSeedKR";
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
   justify-content: flex-end;
   align-items: stretch;
   position: relative;
 `;
 
-export const Item: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Item = styled(TouchableOpacity)`
 `;
 
-export const Display: typeof ExpressionDisplay = styled(ExpressionDisplay)`
+export const Display = styled(ExpressionDisplay)`
   transform: translateY(3px);
 `;
 
-export const RightActions: typeof ItemRightActions = styled(ItemRightActions)`
+export const RightActions = styled(ItemRightActions)`
 `;
 
 export const Pin: FC<DefinedIconProps> = styled(Icon).attrs({
@@ -39,7 +39,7 @@ export const Pin: FC<DefinedIconProps> = styled(Icon).attrs({
   font-size: 12px;
 `;
 
-export const Title: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Title = styled(TouchableOpacity)`
   flex-direction: row;
   position: absolute;
   z-index: 1;

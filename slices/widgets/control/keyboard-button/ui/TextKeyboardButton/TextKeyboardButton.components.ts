@@ -12,9 +12,7 @@ import type {
 } from "../../model";
 import { KeyboardButtonContainer } from "../KeyboardButtonContainer";
 
-export const Container: typeof KeyboardButtonContainer = styled(
-	KeyboardButtonContainer,
-)`
+export const Container = styled(KeyboardButtonContainer)`
 `;
 
 const textStyle: Record<KeyboardButtonType, RuleSet> = {

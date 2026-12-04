@@ -5,15 +5,13 @@ import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 import { VALUE_HEIGHT } from "../../config";
 
-export const Container: typeof HealthStatBackground = styled(
-	HealthStatBackground,
-)`
+export const Container = styled(HealthStatBackground)`
 	position: relative;
   width: ${VALUE_HEIGHT * gameAssets.health.ratio}px;
   height: ${VALUE_HEIGHT}px;
 `;
 
-export const Value: typeof IconNumber = styled(IconNumber).attrs({
+export const Value = styled(IconNumber).attrs({
 	stroke: true,
 	contentContainerStyle: {
 		flex: 0,
@@ -32,13 +30,13 @@ export const Value: typeof IconNumber = styled(IconNumber).attrs({
 	color: white;
 `;
 
-export const Initial: typeof View = styled(View)`
+export const Initial = styled(View)`
 	position: absolute;
 	z-index: -1;
 	right: -8px;
 	bottom: -10px;
 `;
 
-export const InitialValue: typeof Value = styled(Value)`
+export const InitialValue = styled(Value)`
 	font-size: 18px;
 `;

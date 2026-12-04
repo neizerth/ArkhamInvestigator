@@ -6,7 +6,7 @@ import { Row } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   flex: 1;
   justify-content: center;
   align-items: center;
@@ -14,15 +14,15 @@ export const Container: typeof View = styled(View)`
   background-color: ${color.modal.background.dark};
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   gap: ${size.gap.default}px;
 `;
 
-export const Menu: typeof Row = styled(Row)`
+export const Menu = styled(Row)`
   justify-content: space-between;
 `;
 
-export const Button: typeof IconButton = styled(IconButton).attrs({
+export const Button = styled(IconButton).attrs({
 	iconStyle: {
 		fontSize: 20,
 		lineHeight: 20,
@@ -32,6 +32,6 @@ export const Button: typeof IconButton = styled(IconButton).attrs({
   
 `;
 
-export const Reference: typeof SkillTestReference = styled(SkillTestReference)`
+export const Reference = styled(SkillTestReference)`
   
 `;

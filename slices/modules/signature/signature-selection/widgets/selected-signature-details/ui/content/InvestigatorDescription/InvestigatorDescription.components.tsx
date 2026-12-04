@@ -12,16 +12,16 @@ import { InvestigatorStats } from "../InvestigatorStats";
 import { InvestigatorTrauma } from "../InvestigatorTrauma";
 import { InvestigatorXP } from "../InvestigatorXP";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   flex-grow: 1;
   gap: ${size.gap.default}px;
 `;
 
-export const Details: typeof Column = styled(Column)`
+export const Details = styled(Column)`
   gap: ${size.gap.default}px;
 `;
 
-export const Traits: typeof UnscaledText = styled(UnscaledText)`
+export const Traits = styled(UnscaledText)`
   font-size: ${font.size.default}px;
   font-family: ${Alegreya.bold};
   color: ${color.light10};
@@ -29,7 +29,7 @@ export const Traits: typeof UnscaledText = styled(UnscaledText)`
   max-width: 220px;
 `;
 
-export const Skills: typeof SignatureSkills = styled(SignatureSkills)`
+export const Skills = styled(SignatureSkills)`
 `;
 
 export { View as Section };
@@ -41,57 +41,55 @@ const imageStyle = css`
   border-radius: ${size.borderRadius.default}px;
 `;
 
-export const Image: typeof BaseImage = styled(BaseImage)`
+export const Image = styled(BaseImage)`
   ${imageStyle}
 `;
 
-export const ImageContainer: typeof Row = styled(Row)`
+export const ImageContainer = styled(Row)`
   justify-content: flex-end;
   flex: 1;
 `;
 
-export const InvestigatorText: typeof GameText = styled(GameText)`
+export const InvestigatorText = styled(GameText)`
   font-size: ${font.size.default}px;
   font-family: ${Alegreya.medium};
   color: ${color.light10};
 `;
 
-export const InvestigatorTextContainer: typeof View = styled(View)`
+export const InvestigatorTextContainer = styled(View)`
   padding: 2px 0px 2px 6px;
   border-left-width: 2px;
   border-left-color: ${color.dark10};
 `;
 
-export const MainInfo: typeof Row = styled(Row)`
+export const MainInfo = styled(Row)`
   justify-content: space-between;
   gap: ${size.gap.default}px;
 `;
 
-export const Stats: typeof InvestigatorStats = styled(InvestigatorStats)`
+export const Stats = styled(InvestigatorStats)`
   
 `;
 
-export const Trauma: typeof InvestigatorTrauma = styled(InvestigatorTrauma)`
+export const Trauma = styled(InvestigatorTrauma)`
   flex: 2;
 `;
 
-export const Settings: typeof View = styled(View)`
+export const Settings = styled(View)`
   justify-content: space-between;
   gap: ${size.gap.default}px;
 `;
 
-export const StatSettings: typeof Row = styled(Row)`
+export const StatSettings = styled(Row)`
   justify-content: space-between;
 `;
 
 export { Row };
 
-export const XP: typeof InvestigatorXP = styled(InvestigatorXP)`
+export const XP = styled(InvestigatorXP)`
   flex: 1;
 `;
 
-export const Counters: typeof InvestigatorCounters = styled(
-	InvestigatorCounters,
-)`
+export const Counters = styled(InvestigatorCounters)`
   flex: 1;
 `;

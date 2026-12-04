@@ -9,31 +9,29 @@ import {
 	SetNameActionMemo as SetNameAction,
 } from "../actions";
 
-export const Container: typeof Animated.View = styled(Animated.View)`
+export const Container = styled(Animated.View)`
   flex-direction: row;
   align-items: center;
   justify-content: center;
   padding-left: ${size.gap.default}px;
 `;
 
-export const Separator: typeof View = styled(View)`
+export const Separator = styled(View)`
   width: 1px;
   height: 30px;
   background-color: ${color.dark30};
 `;
-export const Action: typeof ExpressionHistoryItemAction = styled(
-	ExpressionHistoryItemAction,
-)`
+export const Action = styled(ExpressionHistoryItemAction)`
 `;
 
-export const SetName: typeof SetNameAction = styled(SetNameAction)`
+export const SetName = styled(SetNameAction)`
   
 `;
 
-export const Pin: typeof PinAction = styled(PinAction)`
+export const Pin = styled(PinAction)`
   
 `;
 
-export const Remove: typeof RemoveAction = styled(RemoveAction)`
+export const Remove = styled(RemoveAction)`
   
 `;

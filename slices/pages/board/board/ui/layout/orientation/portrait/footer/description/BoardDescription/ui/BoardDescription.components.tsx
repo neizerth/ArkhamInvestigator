@@ -15,21 +15,19 @@ import { BoardDescriptionExpandArea } from "../../BoardDescriptionExpandArea";
 import { BoardDescriptionMenu } from "../../BoardDescriptionMenu";
 import { BoardDescriptionTopContent } from "../../top";
 
-export const Container: typeof Animated.View = styled(Animated.View)`
+export const Container = styled(Animated.View)`
   position: relative;
  
 `;
 
-export const Background: typeof FactionDescription = styled(FactionDescription)`
+export const Background = styled(FactionDescription)`
 
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
 `;
 
-export const ExpandArea: typeof BoardDescriptionExpandArea = styled(
-	BoardDescriptionExpandArea,
-)`
+export const ExpandArea = styled(BoardDescriptionExpandArea)`
 	position: absolute;
 	top: ${TOP_CONTENT_OFFSET}px;
 	bottom: 0;
@@ -38,26 +36,24 @@ export const ExpandArea: typeof BoardDescriptionExpandArea = styled(
   z-index: 10;
 `;
 
-export const TopContent: typeof BoardDescriptionTopContent = styled(
-	BoardDescriptionTopContent,
-)`
+export const TopContent = styled(BoardDescriptionTopContent)`
 
 `;
 
-export const TextContent: typeof View = styled(View)`
+export const TextContent = styled(View)`
   flex: 1;
 `;
 
-export const DescriptionContent: typeof View = styled(View)`
+export const DescriptionContent = styled(View)`
   flex: 1;
   justify-content: space-between;
 `;
 
-export const Description: typeof Animated.View = styled(Animated.View)`
+export const Description = styled(Animated.View)`
 	
 `;
 
-export const Menu: typeof BoardDescriptionMenu = styled(BoardDescriptionMenu)`
+export const Menu = styled(BoardDescriptionMenu)`
 
 `;
 
@@ -74,15 +70,13 @@ export const Traits: FC<TraitsProps> = styled(InvestigatorTraits)`
   margin-bottom: ${size.gap.small}px;
 `;
 
-export const Flavor: typeof InvestigatorFlavor = styled(
-	InvestigatorFlavor,
-).attrs({
+export const Flavor = styled(InvestigatorFlavor).attrs({
 	contentContainerStyle: {
 		marginTop: 25,
 	},
 })`
 `;
 
-export const Text: typeof InvestigatorText = styled(InvestigatorText)`
+export const Text = styled(InvestigatorText)`
   position: relative;
 `;

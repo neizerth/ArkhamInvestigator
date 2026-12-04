@@ -3,7 +3,7 @@ import { color, size } from "@shared/config";
 import { ReferenceSelect } from "@widgets/control/reference-select";
 import styled from "styled-components/native";
 
-export const Container: typeof ContextModal = styled(ContextModal).attrs({
+export const Container = styled(ContextModal).attrs({
 	contentStyle: {
 		backgroundColor: color.dark30,
 		paddingRight: size.gap.small,
@@ -18,6 +18,6 @@ export const Container: typeof ContextModal = styled(ContextModal).attrs({
 	right: 0;
 `;
 
-export const Select: typeof ReferenceSelect = styled(ReferenceSelect)`
+export const Select = styled(ReferenceSelect)`
   
 `;

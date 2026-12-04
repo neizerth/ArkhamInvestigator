@@ -5,16 +5,16 @@ import { View } from "react-native";
 import styled from "styled-components/native";
 import { ChaosTokenCount } from "../ChaosTokenCount";
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
   align-items: center;
   justify-content: center;
 `;
 
-export const Token: typeof ChaosTokenCount = styled(ChaosTokenCount)`
+export const Token = styled(ChaosTokenCount)`
   
 `;
 
-export const Separator: typeof View = styled(View)`
+export const Separator = styled(View)`
   width: 1px;
   height: 30px;
   background-color: ${color.dark10};
@@ -22,5 +22,5 @@ export const Separator: typeof View = styled(View)`
   margin-right: ${size.gap.default}px;
 `;
 
-export const Touchable: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Touchable = styled(TouchableOpacity)`
 `;

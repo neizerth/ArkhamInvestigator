@@ -1,19 +1,19 @@
-import { ImageBackground, type ImageBackgroundProps, Row } from "@shared/ui";
+import { ImageBackground, Row } from "@shared/ui";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 `;
 
-export const Background: typeof ImageBackground = styled(ImageBackground)`
-  ${({ width, height }: ImageBackgroundProps) => css<ImageBackgroundProps>`
+export const Background = styled(ImageBackground)`
+  ${({ width, height }) => css`
     width: ${width}px;
     height: ${height}px;
   `}
 `;
 
-export const Content: typeof Row = styled(Row)`
+export const Content = styled(Row)`
   position: absolute;
   top: 0;
   left: 0;

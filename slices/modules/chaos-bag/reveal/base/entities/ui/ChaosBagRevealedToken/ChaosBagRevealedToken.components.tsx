@@ -9,11 +9,11 @@ type PropsWithSelection = {
 	selected?: boolean;
 };
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   
 `;
 
-export const Token: typeof ChaosTokenPreview = styled(ChaosTokenPreview)`
+export const Token = styled(ChaosTokenPreview)`
   
 `;
 

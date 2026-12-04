@@ -8,11 +8,11 @@ import type { FC } from "react";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof ScrollView = styled(ScrollView)`
+export const Container = styled(ScrollView)`
 
 `;
 
-export const Content: typeof Row = styled(Row)`
+export const Content = styled(Row)`
   justify-content: center;
   align-items: center;
 `;
@@ -26,7 +26,7 @@ export const Button: FC<ButtonProps> = styled(IconKeyboardButton).attrs({
     width: 37px;
   `;
 
-export const Rule: typeof View = styled(View)`
+export const Rule = styled(View)`
   flex: 1;
   width: 1px;
   height: 20px;

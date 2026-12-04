@@ -3,7 +3,7 @@ import { Text } from "@shared/ui";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   ${({ theme: { color, size, statusBarHeight } }) => css`
   flex: 1;
   background-color: ${color.black};
@@ -11,18 +11,18 @@ export const Container: typeof View = styled(View)`
   padding-top: ${statusBarHeight}px;
 `}`;
 
-export const Name: typeof Text = styled(Text)`
+export const Name = styled(Text)`
   
 `;
 
-export const Body: typeof View = styled(View)`
+export const Body = styled(View)`
   flex: 1;
 `;
 
-export const Content: typeof Text = styled(Text)`
+export const Content = styled(Text)`
 
 `;
 
-export const Retry: typeof Button = styled(Button)`
+export const Retry = styled(Button)`
   
 `;

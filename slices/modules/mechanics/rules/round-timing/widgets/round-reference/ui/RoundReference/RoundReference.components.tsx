@@ -9,28 +9,24 @@ import { FlatList } from "react-native-gesture-handler";
 import styled from "styled-components/native";
 import { RoundReferencePhase } from "../phase";
 
-export const Container: typeof ReferenceBackground = styled(
-	ReferenceBackground,
-)`
+export const Container = styled(ReferenceBackground)`
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   flex: 1;
   gap: ${size.gap.default}px;
 `;
 
-export const Title: typeof View = styled(View)`
+export const Title = styled(View)`
   align-items: center;
 `;
 
-export const Body: typeof View = styled(View)`
+export const Body = styled(View)`
   position: relative;
   flex: 1;
 `;
 
-export const ActivePhase: typeof ReferenceSectionHeader = styled(
-	ReferenceSectionHeader,
-).attrs({
+export const ActivePhase = styled(ReferenceSectionHeader).attrs({
 	style: {
 		position: "absolute",
 		zIndex: 1,
@@ -41,7 +37,7 @@ export const ActivePhase: typeof ReferenceSectionHeader = styled(
 })`
 `;
 
-export const TitleContent: typeof ReferenceTitle = styled(ReferenceTitle)`
+export const TitleContent = styled(ReferenceTitle)`
 	font-size: ${font.size.large}px;
   color: ${color.title};
 `;
@@ -50,6 +46,6 @@ export const Phases: typeof FlatList = styled(FlatList)`
   flex: 1;
 `;
 
-export const Phase: typeof RoundReferencePhase = styled(RoundReferencePhase)`
+export const Phase = styled(RoundReferencePhase)`
 
 `;

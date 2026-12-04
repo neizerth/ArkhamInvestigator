@@ -8,49 +8,49 @@ import { Row, TextView } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Modal: typeof CustomModal = styled(CustomModal)`
+export const Modal = styled(CustomModal)`
 `;
 
-export const Confirm: typeof FactionModal = styled(FactionModal)`
+export const Confirm = styled(FactionModal)`
   
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   gap: ${size.gap.medium}px;
   padding-bottom: ${size.gap.default}px;
 `;
 
-export const Text: typeof GameText = styled(GameText)`
+export const Text = styled(GameText)`
   color: ${color.light10};
   font-size: ${font.size.default}px;
 `;
 
-export const Hint: typeof GameText = styled(GameText)`
+export const Hint = styled(GameText)`
   color: ${color.light10};
 `;
 
-export const SelectedContent: typeof View = styled(View)`
+export const SelectedContent = styled(View)`
   gap: ${size.gap.default}px;
 `;
-export const Rule: typeof View = styled(View)`
+export const Rule = styled(View)`
   width: 50%;
   margin: 0 auto;
   height: 1px;
   background-color: ${color.dark10};
 `;
 
-export const SelectedTitle: typeof TextView = styled(TextView)`
+export const SelectedTitle = styled(TextView)`
   text-align: center;
 `;
 
-export const List: typeof Row = styled(Row)`
+export const List = styled(Row)`
   gap: ${size.gap.default}px;
   justify-content: center;
   align-items: center;
 `;
 
-export const Token: typeof ChaosToken = styled(ChaosToken)`
+export const Token = styled(ChaosToken)`
 `;
 
-export const Button: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Button = styled(TouchableOpacity)`
 `;

@@ -8,15 +8,13 @@ import {
 } from "../layout";
 import { InvestigatorBackground } from "../layout/investigator-background/InvestigatorBackground";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   flex: 1;
   position: relative;
   background-color: ${({ theme }) => theme.color.dark30};
 `;
 
-export const Background: typeof InvestigatorBackground = styled(
-	InvestigatorBackground,
-)`
+export const Background = styled(InvestigatorBackground)`
   position: absolute;
   flex: 1;
   z-index: 1;

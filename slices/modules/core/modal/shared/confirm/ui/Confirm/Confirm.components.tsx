@@ -7,7 +7,7 @@ export const Container = styled(FactionModal)`
   
 `;
 
-export const Text: typeof GameText = styled(GameText)`
+export const Text = styled(GameText)`
   color: ${color.light10};
   font-size: ${font.size.default}px;
 `;

@@ -5,7 +5,7 @@ import styled from "styled-components";
 import { css } from "styled-components/native";
 import { getChaosTokenModificationColor } from "./ChaosTokenModification.styles";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
   justify-content: center;
   align-items: center;
@@ -55,7 +55,7 @@ type TokenValueProps = ValueProps & {
 	size: number;
 };
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   position: absolute;
   left: 0;
   right: 0;

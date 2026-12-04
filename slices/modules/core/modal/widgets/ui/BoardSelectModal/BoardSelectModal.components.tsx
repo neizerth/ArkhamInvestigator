@@ -4,15 +4,15 @@ import { GameText } from "@modules/core/theme/shared/ui";
 import { color, font } from "@shared/config";
 import styled from "styled-components/native";
 
-export const Container: typeof FactionModal = styled(FactionModal)`
+export const Container = styled(FactionModal)`
   
 `;
 
-export const Text: typeof GameText = styled(GameText)`
+export const Text = styled(GameText)`
   color: ${color.light10};
   font-size: ${font.size.default}px;
 `;
 
-export const Select: typeof BoardDetailSelect = styled(BoardDetailSelect)`
+export const Select = styled(BoardDetailSelect)`
   
 `;

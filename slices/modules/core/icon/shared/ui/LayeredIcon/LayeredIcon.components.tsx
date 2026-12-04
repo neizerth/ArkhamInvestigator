@@ -2,14 +2,14 @@ import { View } from "react-native";
 import styled from "styled-components/native";
 import { Icon } from "../Icon";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
 `;
 
-export const Layer: typeof View = styled(View)`
+export const Layer = styled(View)`
   display: flex;
   justify-content: center;
   align-items: center;
@@ -22,6 +22,6 @@ export const Layer: typeof View = styled(View)`
   position: absolute;
 `;
 
-export const LayerIcon: typeof Icon = styled(Icon)`
+export const LayerIcon = styled(Icon)`
 
 `;

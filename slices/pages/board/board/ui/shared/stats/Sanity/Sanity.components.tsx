@@ -13,26 +13,26 @@ export const BaseContainer = withStat(SanityStatBackground, {
 	ratio: gameAssets.sanity.ratio,
 });
 
-export const Background: typeof BaseContainer = styled(BaseContainer)`
+export const Background = styled(BaseContainer)`
 
 `;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 	padding-top: ${size.gap.xl}px;
 	position: relative;
 `;
 
-export const Value: typeof UI.Value = styled(UI.Value)`
+export const Value = styled(UI.Value)`
   color: ${color.sanity};
 `;
 
-export const Initial: typeof View = styled(View)`
+export const Initial = styled(View)`
   position: absolute;
 	right: 8px;
 	bottom: -12px;
 `;
 
-export const InitialSeparator: typeof View = styled(View)`
+export const InitialSeparator = styled(View)`
   position: absolute;
 	left: -12px;
 	top: 0px;
@@ -44,11 +44,11 @@ export const InitialSeparator: typeof View = styled(View)`
 	border-radius: 3px;
 `;
 
-export const InitialValue: typeof Value = styled(Value)`
+export const InitialValue = styled(Value)`
   font-size: 24px;
 `;
 
-export const Additional: typeof Value = styled(Value)`
+export const Additional = styled(Value)`
   
 `;
 
@@ -71,7 +71,7 @@ export const BaseSanity: FC<DefinedBaseStatPickerProps> = styled(
 })`
 `;
 
-export const Picker: typeof StatPicker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs({
 	valueStyle: {
 		color: color.sanity,
 	},

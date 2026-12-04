@@ -3,7 +3,7 @@ import styled from "styled-components/native";
 import { size } from "../../../config";
 import { Text } from "./Text";
 
-const Container: typeof View = styled(View)`
+const Container = styled(View)`
   padding: ${size.gap.default}px 0px;
 `;
 

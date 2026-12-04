@@ -3,6 +3,6 @@ import styled from "styled-components/native";
 
 export type LayoutContainerProps = ViewProps;
 
-export const LayoutContainer: typeof View = styled(View)`
+export const LayoutContainer = styled(View)`
   width: 290px;
 `;

@@ -33,6 +33,6 @@ export const Content: FC<ViewProps> = styled(View)`
   flex: 1;
 `;
 
-export const Button: typeof FactionSelectButton = styled(FactionSelectButton)`
+export const Button = styled(FactionSelectButton)`
   flex: 1;
 `;

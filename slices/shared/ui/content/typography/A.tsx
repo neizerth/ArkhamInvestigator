@@ -5,7 +5,7 @@ import { color } from "../../../config";
 import { useBoolean } from "../../../lib";
 import { Text } from "./Text";
 
-const LinkText: typeof Text = styled(Text)`
+const LinkText = styled(Text)`
   text-decoration-line: underline;
 	text-decoration-style: solid;
 	text-decoration-color: ${color.light10};

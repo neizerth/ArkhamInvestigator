@@ -3,12 +3,12 @@ import { View } from "react-native";
 import Animated from "react-native-reanimated";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
     justify-content: center;
     align-items: center;
   `;
 
-export const Image: typeof Animated.Image = styled(Animated.Image).attrs({
+export const Image = styled(Animated.Image).attrs({
 	source: loaderImage,
 })`
     

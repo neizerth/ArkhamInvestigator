@@ -13,25 +13,25 @@ export const BaseContainer = withStat(HealthStatBackground, {
 	ratio: gameAssets.health.ratio,
 });
 
-export const Content: typeof BaseContainer = styled(BaseContainer)`
+export const Content = styled(BaseContainer)`
 `;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 	padding-top: ${size.gap.xl}px;
 `;
 
-export const Value: typeof BaseValue = styled(BaseValue)`
+export const Value = styled(BaseValue)`
   color: ${color.health};
 `;
 
-export const Initial: typeof View = styled(View)`
+export const Initial = styled(View)`
   position: absolute;
 	right: -10px;
 	bottom: -12px;
 `;
 
-export const InitialSeparator: typeof View = styled(View)`
+export const InitialSeparator = styled(View)`
   position: absolute;
 	left: -12px;
 	top: 0px;
@@ -43,7 +43,7 @@ export const InitialSeparator: typeof View = styled(View)`
 	border-radius: 3px;
 `;
 
-export const InitialValue: typeof Value = styled(Value)`
+export const InitialValue = styled(Value)`
   font-size: 24px;
 `;
 
@@ -66,11 +66,11 @@ export const BaseHealth: FC<DefinedBaseStatPickerProps> = styled(
 })`
 `;
 
-export const Additional: typeof Value = styled(Value)`
+export const Additional = styled(Value)`
 
 `;
 
-export const Picker: typeof StatPicker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs({
 	valueStyle: {
 		color: color.health,
 	},

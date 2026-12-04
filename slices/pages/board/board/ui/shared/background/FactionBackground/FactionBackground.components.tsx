@@ -4,9 +4,7 @@ import styled from "styled-components/native";
 
 const screen = Dimensions.get("screen");
 
-export const Background: typeof ThemeFactionBackground = styled(
-	ThemeFactionBackground,
-)`
+export const Background = styled(ThemeFactionBackground)`
   width: ${screen.width}px;
   height: ${screen.height}px;
 `;

@@ -5,21 +5,21 @@ import { Button } from "../Button";
 import { HomeMenu } from "../HomeMenu";
 import { background } from "./images";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   flex: 1;
   align-items: center;
   justify-content: center;
   position: relative;
 `;
 
-export const ResumeButton: typeof Button = styled(Button).attrs({
+export const ResumeButton = styled(Button).attrs({
 	size: "small",
 	styleType: "transparent",
 })`
     
   `;
 
-export const Menu: typeof HomeMenu = styled(HomeMenu)`
+export const Menu = styled(HomeMenu)`
   position: absolute;
   z-index: 1;
   flex: 1;
@@ -30,7 +30,7 @@ export const Menu: typeof HomeMenu = styled(HomeMenu)`
   `}
 `;
 
-export const Disclaimer: typeof View = styled(View)`
+export const Disclaimer = styled(View)`
   ${({ theme: { size, safeAreaInsets } }) => css`
     position: absolute;
     left: ${safeAreaInsets.left + size.gap.large}px;
@@ -39,19 +39,17 @@ export const Disclaimer: typeof View = styled(View)`
   `}
 `;
 
-export const DisclaimerText: typeof UnscaledText = styled(UnscaledText)`
+export const DisclaimerText = styled(UnscaledText)`
   ${({ theme: { color, font, fontFamily } }) => css`
   color: ${color.dark10};
   font-family: ${fontFamily.Alegreya.regular};
   font-size: ${font.size.small}px;
 `}`;
 
-export const Background: typeof ImageBackground = styled(ImageBackground).attrs(
-	{
-		source: background,
-		contentFit: "cover",
-	},
-)`
+export const Background = styled(ImageBackground).attrs({
+	source: background,
+	contentFit: "cover",
+})`
   position: absolute;
   opacity: 0.4;
   background-color: ${({ theme }) => theme.color.black};

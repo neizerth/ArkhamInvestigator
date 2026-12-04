@@ -9,7 +9,7 @@ import { color, font, size } from "../../../config";
 import { Text } from "../../content";
 import { Row } from "../../grid";
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
 	border-radius: ${size.borderRadius.default}px ${size.borderRadius.default}px 0 0;
 	overflow: hidden;
 `;

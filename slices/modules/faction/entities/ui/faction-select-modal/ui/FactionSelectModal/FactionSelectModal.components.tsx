@@ -4,7 +4,7 @@ import { Row } from "@shared/ui";
 import styled from "styled-components/native";
 import { FactionSelectButton } from "../FactionSelectButton";
 
-export const Content: typeof Row = styled(Row)`
+export const Content = styled(Row)`
   flex: 1;
   justify-content: center;
   padding: 0px ${size.gap.medium}px;
@@ -15,10 +15,10 @@ export const Content: typeof Row = styled(Row)`
   max-height: 85px;
 `;
 
-export const Modal: typeof CustomModal = styled(CustomModal)`
+export const Modal = styled(CustomModal)`
   padding: ${size.gap.large}px;
 `;
 
-export const Button: typeof FactionSelectButton = styled(FactionSelectButton)`
+export const Button = styled(FactionSelectButton)`
   flex: 1;
 `;

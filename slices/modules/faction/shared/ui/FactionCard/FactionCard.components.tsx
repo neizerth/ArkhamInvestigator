@@ -23,7 +23,7 @@ const getBackgroundColor = (faction: Faction) =>
 const textColor = color.light15;
 const borderRadius = size.borderRadius.default;
 
-export const Background: typeof FactionSVGPattern = styled(FactionSVGPattern)`
+export const Background = styled(FactionSVGPattern)`
   position: absolute;
   z-index: 1;
   width: 100%;
@@ -34,7 +34,7 @@ export const Background: typeof FactionSVGPattern = styled(FactionSVGPattern)`
   bottom: 0;
 `;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   border-radius: ${borderRadius}px;
 `;
 
@@ -61,7 +61,7 @@ export const Body: ViewWithFaction = styled(View)`
   padding: 0 2px 2px 2px;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   flex: 1;
   
   border-radius: ${borderRadius}px;
@@ -70,17 +70,17 @@ export const Content: typeof View = styled(View)`
   gap: ${size.gap.default}px;
 `;
 
-export const ScrollContainer: typeof ScrollView = styled(ScrollView)`
+export const ScrollContainer = styled(ScrollView)`
   flex: 1;
   padding: 0 ${size.gap.default}px;
 `;
 
-export const Actions: typeof Row = styled(Row)`
+export const Actions = styled(Row)`
   padding: 0 ${size.gap.default}px;
   gap: ${size.gap.default}px;
 `;
 
-export const Action: typeof Button = styled(Button)`
+export const Action = styled(Button)`
   background-color: ${color.dark15};
   flex: 1;
 `;
@@ -96,13 +96,13 @@ export const PrimaryAction: FC<PrimaryActionProps> = styled(Button)`
   `}
 `;
 
-export const OKBackground: typeof Background = styled(Background).attrs({
+export const OKBackground = styled(Background).attrs({
 	height: 55,
 })`
   position: absolute;
 `;
 
-export const Icon: typeof ThemeFactionFontIcon = styled(ThemeFactionFontIcon)`
+export const Icon = styled(ThemeFactionFontIcon)`
   font-size: 32px;
   line-height: 32px;
   width: 32px;
@@ -119,14 +119,14 @@ export const CloseIcon: FC<CloseIconProps> = styled(BaseIcon).attrs({
   color: ${textColor};
 `;
 
-export const Close: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Close = styled(TouchableOpacity)`
   width: 48px;
   height: 48px;
   justify-content: center;
   align-items: center;
 `;
 
-export const HeaderContent: typeof View = styled(View)`
+export const HeaderContent = styled(View)`
   flex: 1;
   align-items: center;
   flex-direction: row;
@@ -139,18 +139,18 @@ export const HeaderContent: typeof View = styled(View)`
 
 export { View as ScrollContent };
 
-export const HeaderTextContent: typeof View = styled(View)`
+export const HeaderTextContent = styled(View)`
   flex: 1;
   width: 100%;
   padding: ${size.gap.small}px 0;
 `;
 
-const HeaderText: typeof GameText = styled(GameText)`
+const HeaderText = styled(GameText)`
   font-size: ${font.size.default}px;
   color: ${textColor};
 `;
 
-export const Title: typeof HeaderText = styled(HeaderText).attrs({
+export const Title = styled(HeaderText).attrs({
 	componentStyles: {
 		text: {
 			fontFamily: Alegreya.bold,
@@ -160,7 +160,7 @@ export const Title: typeof HeaderText = styled(HeaderText).attrs({
   font-family: ${Alegreya.bold};
 `;
 
-export const Subtitle: typeof HeaderText = styled(HeaderText).attrs({
+export const Subtitle = styled(HeaderText).attrs({
 	componentStyles: {
 		text: {
 			fontFamily: Alegreya.italic,

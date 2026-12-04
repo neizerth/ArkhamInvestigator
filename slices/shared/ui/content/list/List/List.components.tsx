@@ -13,18 +13,18 @@ export const Container: ContainerElement = styled(View)`
   
 `;
 
-export const ListItem: typeof View = styled(Row)`
+export const ListItem = styled(Row)`
 
 `;
 
-export const ListItemContent: typeof Text = styled(Text)`
+export const ListItemContent = styled(Text)`
 
 `;
 
-export const Item: typeof Text = styled(Text)`
+export const Item = styled(Text)`
 `;
 
-export const Marker: typeof View = styled(View)`
+export const Marker = styled(View)`
   align-items: center;
 `;
 

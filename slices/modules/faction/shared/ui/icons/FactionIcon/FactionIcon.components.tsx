@@ -3,7 +3,7 @@ import styled from "styled-components/native";
 import { FactionIconImage } from "../FactionIconImage";
 
 export { View as Container } from "react-native";
-export const FactionImage: typeof FactionIconImage = styled(FactionIconImage)`
+export const FactionImage = styled(FactionIconImage)`
   width: 30px;
   height: 30px;
 `;

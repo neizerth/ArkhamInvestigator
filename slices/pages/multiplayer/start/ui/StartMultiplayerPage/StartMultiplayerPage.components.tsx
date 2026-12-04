@@ -8,53 +8,49 @@ import styled from "styled-components/native";
 import { NewGameClientView } from "../NewGameClientView";
 import { NewGameHostView } from "../NewGameHostView";
 
-export const Page: typeof ContentPage = styled(ContentPage)`
+export const Page = styled(ContentPage)`
   background-color: ${color.dark30};
 `;
 
-export const Hint: typeof Text = styled(Text)`
+export const Hint = styled(Text)`
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
 	gap: ${size.gap.default}px;
 	padding: ${size.gap.default}px 0;
 `;
 
-export const Loader: typeof ActivityIndicator = styled(ActivityIndicator).attrs(
-	{
-		color: color.dark10,
-	},
-)`
+export const Loader = styled(ActivityIndicator).attrs({
+	color: color.dark10,
+})`
   flex: 1;
 `;
 
-export const Player: typeof Row = styled(Row)`
+export const Player = styled(Row)`
 	gap: ${size.gap.default}px;
 `;
 
-export const Nickname: typeof View = styled(View)`
+export const Nickname = styled(View)`
   flex: 1;
 	position: relative;
 `;
 
-export const NicknameInput: typeof Input = styled(Input).attrs({
+export const NicknameInput = styled(Input).attrs({
 	autoCapitalize: "none",
 })`
 	flex: 1;
 `;
 
-export const NetworkInfo: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const NetworkInfo = styled(TouchableOpacity)`
 	flex-direction: row;
 	align-items: center;
 `;
 
-export const GenerateIcon: typeof Icon = styled(Icon)`
+export const GenerateIcon = styled(Icon)`
 	color: ${color.light10};
 `;
 
-export const GenerateRandomNickname: typeof TouchableOpacity = styled(
-	TouchableOpacity,
-).attrs({
+export const GenerateRandomNickname = styled(TouchableOpacity).attrs({
 	hitSlop: { top: 10, bottom: 10, left: 10, right: 10 },
 	pointerEvents: "box-only",
 })`
@@ -73,7 +69,7 @@ export const GenerateRandomNickname: typeof TouchableOpacity = styled(
 	justify-content: center;
 `;
 
-export const NetworkIcon: typeof Icon = styled(Icon)`
+export const NetworkIcon = styled(Icon)`
   margin-right: ${size.gap.default}px;
 	color: ${color.light20};
 `;
@@ -81,16 +77,16 @@ export const NetworkIcon: typeof Icon = styled(Icon)`
 export const RoleSelect: typeof Tabs = styled(Tabs)`
 `;
 
-export const Host: typeof NewGameHostView = styled(NewGameHostView)`
+export const Host = styled(NewGameHostView)`
 `;
 
-export const Client: typeof NewGameClientView = styled(NewGameClientView)`
+export const Client = styled(NewGameClientView)`
 `;
 
-export const RoleTabs: typeof View = styled(View)`
+export const RoleTabs = styled(View)`
 `;
 
-export const RoleTabsContent: typeof View = styled(View)`
+export const RoleTabsContent = styled(View)`
   border-left-width: 1px;
 	border-right-width: 1px;
 	border-bottom-width: 1px;

@@ -1,4 +1,3 @@
-import type { View } from "react-native";
 import styled from "styled-components/native";
 import { ChaosTokenOneMoreRevealLoader } from "../ChaosTokenOneMoreRevealLoader";
 import { ChaosTokenRevealModalClose } from "../ChaosTokenRevealModalClose";
@@ -12,15 +11,11 @@ import {
 	TopPanel,
 } from "../panels";
 
-export const Container: typeof ChaosTokenRevealModalContainer = styled(
-	ChaosTokenRevealModalContainer,
-)`
+export const Container = styled(ChaosTokenRevealModalContainer)`
 
 `;
 
-export const OneMoreLoader: typeof ChaosTokenOneMoreRevealLoader = styled(
-	ChaosTokenOneMoreRevealLoader,
-)`
+export const OneMoreLoader = styled(ChaosTokenOneMoreRevealLoader)`
   position: absolute;
   z-index: 5;
   top: 0;
@@ -29,46 +24,42 @@ export const OneMoreLoader: typeof ChaosTokenOneMoreRevealLoader = styled(
   right: 0;
 `;
 
-export const Content: typeof ChaosTokenRevealModalContent = styled(
-	ChaosTokenRevealModalContent,
-)`
+export const Content = styled(ChaosTokenRevealModalContent)`
 `;
 
-export const TopView: typeof View = styled(TopPanel)`
+export const TopView = styled(TopPanel)`
   position: absolute;
   bottom: 165px; 
   left: -90px;
   right: -90px;
 `;
 
-export const BottomView: typeof BottomPanel = styled(BottomPanel)`
+export const BottomView = styled(BottomPanel)`
   top: 170px; 
   position: absolute;
   left: -20px;
   right: -20px;
 `;
 
-export const LeftView: typeof LeftPanel = styled(LeftPanel)`
+export const LeftView = styled(LeftPanel)`
   right: 160px;
   position: absolute;
   top: 0;
   bottom: 0;
 `;
 
-export const RightView: typeof LeftPanel = styled(RightPanel)`
+export const RightView = styled(RightPanel)`
   left: 160px;
   position: absolute;
   top: 0;
   bottom: 0;
 `;
 
-export const CenterView: typeof CenterPanel = styled(CenterPanel)`
+export const CenterView = styled(CenterPanel)`
 
 `;
 
-export const Close: typeof ChaosTokenRevealModalClose = styled(
-	ChaosTokenRevealModalClose,
-)`
+export const Close = styled(ChaosTokenRevealModalClose)`
   position: absolute;
   top: ${({ theme }) => theme.statusBarHeight}px;
   right: 0;

@@ -16,5 +16,5 @@ export const Container: FC<ContainerProps> = styled(View)`
   bottom: 0;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
 `;

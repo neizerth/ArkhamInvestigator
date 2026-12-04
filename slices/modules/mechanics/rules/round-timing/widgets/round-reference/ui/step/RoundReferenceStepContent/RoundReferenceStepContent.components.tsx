@@ -9,7 +9,7 @@ import { StepActions } from "../StepActions";
 import { StepDoom } from "../StepDoom";
 import { StepResources } from "../StepResources";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 	flex-direction: row;
   justify-content: space-between;
   gap: ${size.gap.default}px;
@@ -36,14 +36,14 @@ const controlStyle = css`
 	z-index: 2;
 `;
 
-export const Doom: typeof StepDoom = styled(StepDoom)`
+export const Doom = styled(StepDoom)`
   ${controlStyle};
 `;
 
-export const Resources: typeof StepResources = styled(StepResources)`
+export const Resources = styled(StepResources)`
   ${controlStyle};
 `;
 
-export const Actions: typeof StepActions = styled(StepActions)`
+export const Actions = styled(StepActions)`
   ${controlStyle};
 `;

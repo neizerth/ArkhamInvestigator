@@ -15,23 +15,23 @@ const BaseBackground = withStat(ActionStatBackground, {
 	ratio: gameAssets.action.ratio,
 });
 
-export const Background: typeof BaseBackground = styled(BaseBackground)`
+export const Background = styled(BaseBackground)`
   align-items: stretch;
   position: relative;
 `;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   padding-top: ${size.gap.xl}px;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   position: relative;
   align-items: center;
   justify-content: center;
   flex: 1;
 `;
 
-export const Special: typeof SpecialActions = styled(SpecialActions)`
+export const Special = styled(SpecialActions)`
   position: absolute;
   bottom: 10px;
   left: 90px;
@@ -56,12 +56,12 @@ export const BaseActions: FC<DefinedBaseStatPickerProps> = styled(
 })`
 `;
 
-export const DiffValue: typeof Value = styled(Value)`
+export const DiffValue = styled(Value)`
   font-size: 30px;
   color: ${color.action};
 `;
 
-export const Picker: typeof StatPicker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs({
 	valueStyle: {
 		color: color.action,
 	},

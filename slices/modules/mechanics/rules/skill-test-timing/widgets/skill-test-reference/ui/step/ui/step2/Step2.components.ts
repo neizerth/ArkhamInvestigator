@@ -10,10 +10,10 @@ import type { FC } from "react";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 `;
 
-export const Control: typeof NumericControl = styled(NumericControl).attrs({
+export const Control = styled(NumericControl).attrs({
 	buttonStyle: {
 		backgroundColor: "transparent",
 	},
@@ -27,7 +27,7 @@ export const Control: typeof NumericControl = styled(NumericControl).attrs({
   
 `;
 
-export const Content: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Content = styled(TouchableOpacity)`
   position: relative;
   width: 24px;
   align-items: center;

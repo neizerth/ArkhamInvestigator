@@ -15,7 +15,7 @@ export const Static: typeof StaticPicker = styled(StaticPicker)`
 
 `;
 
-export const ItemContainer: typeof View = styled(View)`
+export const ItemContainer = styled(View)`
   justify-content: center;
   align-items: center;
 `;

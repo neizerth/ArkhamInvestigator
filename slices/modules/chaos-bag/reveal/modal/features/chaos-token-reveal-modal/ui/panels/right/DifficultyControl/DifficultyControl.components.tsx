@@ -5,11 +5,11 @@ import { UnscaledText, Value } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   border-radius: 15px;
   overflow: hidden;
 `;
@@ -20,7 +20,7 @@ export const Control: typeof Picker = styled(Picker).attrs({
   
 `;
 
-export const Difficulty: typeof Value = styled(Value).attrs({
+export const Difficulty = styled(Value).attrs({
 	strokeStyle: {
 		color: color.dark30,
 	},
@@ -29,7 +29,7 @@ export const Difficulty: typeof Value = styled(Value).attrs({
   width: 60px;
 `;
 
-export const Compare: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Compare = styled(TouchableOpacity)`
   position: absolute;
   z-index: 1;
   top: -25px;
@@ -37,7 +37,7 @@ export const Compare: typeof TouchableOpacity = styled(TouchableOpacity)`
   padding: ${size.gap.default}px;
 `;
 
-export const CompareSymbol: typeof UnscaledText = styled(UnscaledText)`
+export const CompareSymbol = styled(UnscaledText)`
   color: ${color.white};
   font-size: 30px;
 `;

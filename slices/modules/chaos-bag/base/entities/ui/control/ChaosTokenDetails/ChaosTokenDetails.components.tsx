@@ -6,16 +6,16 @@ import { View } from "react-native";
 import styled from "styled-components/native";
 import { ChaosTokenInput } from "../ChaosTokenInput";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   padding: ${size.gap.small}px 0px;
 `;
 
-export const Content: typeof Row = styled(Row)`
+export const Content = styled(Row)`
   padding: 0px ${size.gap.small}px;
   align-items: center;
 `;
 
-export const Preview: typeof Row = styled(Row)`
+export const Preview = styled(Row)`
   padding: 0px ${size.gap.small}px;
   gap: ${size.gap.small}px;
   flex: 1;
@@ -23,15 +23,15 @@ export const Preview: typeof Row = styled(Row)`
   align-items: center;
 `;
 
-export const Input: typeof ChaosTokenInput = styled(ChaosTokenInput)`
+export const Input = styled(ChaosTokenInput)`
   
 `;
 
-export const TokenIcon: typeof ChaosToken = styled(ChaosToken)`
+export const TokenIcon = styled(ChaosToken)`
   
 `;
 
-export const Count: typeof TextView = styled(TextView).attrs({
+export const Count = styled(TextView).attrs({
 	contentContainerStyle: {
 		width: 30,
 		justifyContent: "center",
@@ -42,6 +42,6 @@ export const Count: typeof TextView = styled(TextView).attrs({
   font-size: ${font.size.medium}px;
 `;
 
-export const Token: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Token = styled(TouchableOpacity)`
   
 `;

@@ -6,54 +6,50 @@ import { ActivityIndicator } from "react-native";
 import styled, { css } from "styled-components/native";
 import { OverviewInvestigator } from "../OverviewInvestigator";
 
-export const Container: typeof ContextModal = styled(ContextModal).attrs(
-	({ theme }) => ({
-		contentStyle: {
-			backgroundColor: theme.color.dark30,
-		},
-	}),
-)`
+export const Container = styled(ContextModal).attrs(({ theme }) => ({
+	contentStyle: {
+		backgroundColor: theme.color.dark30,
+	},
+}))`
   flex: 1;
   ${({ theme }) => theme.platform.ios && "justify-content: flex-start;"}
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
-export const Board: typeof OverviewInvestigator = styled(OverviewInvestigator)`
+export const Board = styled(OverviewInvestigator)`
   
 `;
 
-export const List: typeof View = styled(View)`
+export const List = styled(View)`
   
 `;
 
-export const Separator: typeof View = styled(View)`
+export const Separator = styled(View)`
   ${({ theme: { color, size } }) => css`
   border-top-width: 1px;
   border-top-color: ${color.dark10};
   margin: 0 ${size.gap.small}px;
 `}`;
 
-export const Item: typeof View = styled(View)`
+export const Item = styled(View)`
   gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
-export const Loader: typeof ActivityIndicator = styled(ActivityIndicator).attrs(
-	({ theme }) => ({
-		color: theme.color.dark10,
-	}),
-)`
+export const Loader = styled(ActivityIndicator).attrs(({ theme }) => ({
+	color: theme.color.dark10,
+}))`
   height: 432px;
 	padding: ${({ theme }) => theme.size.gap.default}px 0;
   justify-content: center;
 `;
 
-export const Button: typeof ArrowButton = styled(ArrowButton)`
+export const Button = styled(ArrowButton)`
   flex: 1;
 `;
 
-export const Actions: typeof Row = styled(Row)`
+export const Actions = styled(Row)`
   gap: ${({ theme }) => theme.size.gap.default}px;
 `;

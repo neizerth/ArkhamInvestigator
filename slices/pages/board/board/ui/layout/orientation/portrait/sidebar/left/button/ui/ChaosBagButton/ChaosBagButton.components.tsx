@@ -8,36 +8,32 @@ import { ChaosBagButtonLastRevealIcon } from "../ChaosBagButtonLastRevealIcon";
 import { ChaosBagDifficulty } from "../ChaosBagDifficulty";
 import { ChaosBagOddsValue } from "../ChaosBagOddsValue";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 `;
 
-export const Content: typeof Row = styled(Row)`
+export const Content = styled(Row)`
   gap: 10px;
 `;
 
-export const Difficulty: typeof ChaosBagDifficulty = styled(ChaosBagDifficulty)`
+export const Difficulty = styled(ChaosBagDifficulty)`
 
 `;
 
-export const OddsValue: typeof ChaosBagOddsValue = styled(
-	ChaosBagOddsValue,
-).attrs({
+export const OddsValue = styled(ChaosBagOddsValue).attrs({
 	contentContainerStyle: {
 		bottom: 12,
 	},
 })`
 `;
 
-export const LastReveal: typeof ChaosBagButtonLastRevealIcon = styled(
-	ChaosBagButtonLastRevealIcon,
-)`
+export const LastReveal = styled(ChaosBagButtonLastRevealIcon)`
   position: absolute;
   right: -10px;
   top: -5px;
 `;
 
-export const Button: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Button = styled(TouchableOpacity)`
   position: relative;
   justify-content: center;
   align-items: center;
@@ -45,19 +41,17 @@ export const Button: typeof TouchableOpacity = styled(TouchableOpacity)`
   padding-left: 7px;
 `;
 
-export const Background: typeof ImageBackground = styled(ImageBackground).attrs(
-	{
-		contentFit: "contain",
-		source: chaosBagImage,
-	},
-)`
+export const Background = styled(ImageBackground).attrs({
+	contentFit: "contain",
+	source: chaosBagImage,
+})`
   width: 50px;
   height: 60px;
   justify-content: flex-end;
   align-items: center;
 `;
 
-export const SealedTokenGroups: typeof Row = styled(Row)`
+export const SealedTokenGroups = styled(Row)`
   position: absolute;
   right: 0;
   left: 0;
@@ -65,7 +59,7 @@ export const SealedTokenGroups: typeof Row = styled(Row)`
   justify-content: space-between;
 `;
 
-export const Token: typeof ChaosTokenPreview = styled(ChaosTokenPreview).attrs({
+export const Token = styled(ChaosTokenPreview).attrs({
 	tokenPadding: 1,
 	sealOffset: 2,
 })`

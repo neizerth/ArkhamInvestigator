@@ -1,7 +1,7 @@
 import { Button, Row } from "@shared/ui";
 import styled, { css } from "styled-components/native";
 
-const TopButton: typeof Button = styled(Button).attrs(({ theme }) => ({
+const TopButton = styled(Button).attrs(({ theme }) => ({
 	textStyle: {
 		fontSize: theme.font.size.small,
 		textAlign: "left",
@@ -11,14 +11,14 @@ const TopButton: typeof Button = styled(Button).attrs(({ theme }) => ({
 	},
 }))``;
 
-export const SetupButton: typeof TopButton = styled(TopButton)`
+export const SetupButton = styled(TopButton)`
 	${({ theme: { color, size } }) => css`
 		background-color: ${color.dark20};
 		padding: ${size.gap.small}px ${size.gap.default}px;
 	`}
 `;
 
-export const ClearButton: typeof TopButton = styled(TopButton).attrs({
+export const ClearButton = styled(TopButton).attrs({
 	iconStyle: {
 		textAlign: "center",
 	},
@@ -30,7 +30,7 @@ export const ClearButton: typeof TopButton = styled(TopButton).attrs({
 	`}
 `;
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
 	gap: ${({ theme }) => theme.size.gap.default}px;
 	align-items: stretch;
 `;

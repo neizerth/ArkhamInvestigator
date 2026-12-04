@@ -3,12 +3,12 @@ import styled from "styled-components/native";
 import { size } from "../../../config";
 import { Text } from "../../content";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   flex: 1;
   justify-content: center;
   align-items: center;
   gap: ${size.gap.default}px;
 `;
 
-export const NumericProgress: typeof Text = styled(Text)`
+export const NumericProgress = styled(Text)`
 `;

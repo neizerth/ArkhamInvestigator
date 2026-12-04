@@ -5,7 +5,7 @@ import { color, font } from "../../../config";
 import { UnscaledText } from "../../behavior/UnscaledText";
 import { FLAG_HEIGHT, FLAG_SIZE } from "./Flag.styles";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   justify-content: center;
   align-items: center;
   height: ${FLAG_SIZE}px;
@@ -13,7 +13,7 @@ export const Container: typeof View = styled(View)`
   position: relative;
 `;
 
-export const Overlay: typeof View = styled(View)`
+export const Overlay = styled(View)`
   position: absolute;
   top: 0;
   left: 0;
@@ -24,13 +24,13 @@ export const Overlay: typeof View = styled(View)`
   background-color: rgba(0, 0, 0, 0.3);
 `;
 
-export const Title: typeof UnscaledText = styled(UnscaledText)`
+export const Title = styled(UnscaledText)`
   font-family: ${Alegreya.regular};
   font-size: ${font.size.medium}px;
   color: ${color.light10};
 `;
 
-export const Image: typeof BaseImage = styled(BaseImage).attrs({
+export const Image = styled(BaseImage).attrs({
 	width: FLAG_SIZE,
 	height: FLAG_HEIGHT,
 })`

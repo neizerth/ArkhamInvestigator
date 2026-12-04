@@ -34,14 +34,14 @@ export const Header: FC<HeaderProps> = styled(Row)`
   `}
 `;
 
-export const Body: typeof View = styled(View)`
+export const Body = styled(View)`
   padding: ${size.gap.default}px;
 `;
 
-export const Title: typeof Text = styled(Text)`
+export const Title = styled(Text)`
   
 `;
 
-export const SectionIcon: typeof Icon = styled(Icon)`
+export const SectionIcon = styled(Icon)`
   
 `;

@@ -3,11 +3,11 @@ import styled from "styled-components/native";
 import { InvestigatorSkills } from "../../../investigator-skills";
 import { InvestigatorTitle } from "../../../investigator-title";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 `;
 
-export const Title: typeof InvestigatorTitle = styled(InvestigatorTitle).attrs({
+export const Title = styled(InvestigatorTitle).attrs({
 	contentContainerStyle: {
 		position: "relative",
 		flex: 0,
@@ -16,7 +16,7 @@ export const Title: typeof InvestigatorTitle = styled(InvestigatorTitle).attrs({
 })`  
 `;
 
-export const Skills: typeof InvestigatorSkills = styled(InvestigatorSkills)`
+export const Skills = styled(InvestigatorSkills)`
   position: relative;
   z-index: 2;
 `;

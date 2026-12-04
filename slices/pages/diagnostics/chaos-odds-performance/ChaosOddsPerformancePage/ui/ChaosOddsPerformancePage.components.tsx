@@ -5,36 +5,36 @@ import { ContentPage } from "@widgets/content";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Page: typeof ContentPage = styled(ContentPage)`
+export const Page = styled(ContentPage)`
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   gap: ${size.gap.default}px;
 `;
 
-export const List: typeof Table = styled(Table)`
+export const List = styled(Table)`
 `;
 
-export const Actions: typeof Row = styled(Row)`
+export const Actions = styled(Row)`
   gap: ${size.gap.small}px;
   justify-content: space-between;
 `;
 
-export const TitleCell: typeof View = styled(View)`
+export const TitleCell = styled(View)`
 `;
 
-export const AutoRun: typeof Checkbox = styled(Checkbox)`
+export const AutoRun = styled(Checkbox)`
 `;
 
-export const Action: typeof Button = styled(Button)`
+export const Action = styled(Button)`
   flex: 1;
 `;
 
-export const Run: typeof Button = styled(Button)`
+export const Run = styled(Button)`
   justify-content: center;
 `;
 
-export const Result: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Result = styled(TouchableOpacity)`
   align-items: center;
   justify-content: center;
   min-height: 35px;

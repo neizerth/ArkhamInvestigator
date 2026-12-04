@@ -24,13 +24,13 @@ export const Container: FC<ContainerProps> = styled(View)`
   `}
 `;
 
-export const Content: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Content = styled(TouchableOpacity)`
 	flex-direction: row;
   align-items: center;
 	padding: 0 ${size.gap.default}px;
 `;
 
-export const Effect: typeof GameText = styled(GameText).attrs({
+export const Effect = styled(GameText).attrs({
 	componentStyles: {
 		paragraph: {
 			justifyContent: "center",
@@ -61,19 +61,19 @@ export const Expand: FC<ExpandProps> = styled(View)<ExpandProps>`
   `}
 `;
 
-export const ExpandIcon: typeof Icon = styled(Icon)`
+export const ExpandIcon = styled(Icon)`
   font-size: 11px;
 	color: ${color.light10};
 `;
 
-export const Options: typeof View = styled(View)`
+export const Options = styled(View)`
 	gap: ${size.gap.small}px;
 	width: 100%;
 	justify-content: flex-end;
 	right: -4px;
 `;
 
-export const Option: typeof ChaosTokenOption = styled(ChaosTokenOption).attrs({
+export const Option = styled(ChaosTokenOption).attrs({
 	labelStyle: {
 		color: color.light10,
 	},

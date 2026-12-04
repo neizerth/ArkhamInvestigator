@@ -10,5 +10,5 @@ export const Container: FC<FactionSVGPatternProps> = styled(View)`
   `}
 `;
 
-export const Background: typeof SvgPatternImage = styled(SvgPatternImage)`
+export const Background = styled(SvgPatternImage)`
 `;

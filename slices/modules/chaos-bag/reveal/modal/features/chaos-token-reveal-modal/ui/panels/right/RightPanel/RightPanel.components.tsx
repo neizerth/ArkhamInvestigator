@@ -7,18 +7,18 @@ import styled, { css } from "styled-components/native";
 import { DifficultyControl } from "../DifficultyControl";
 import { SkillCheckResult } from "../SkillCheckResult";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   padding: ${size.gap.small}px 0;
   flex: 1;
   justify-content: space-between;
   align-items: flex-start;
 `;
 
-const ValueSymbol: typeof Text = styled(Text)`
+const ValueSymbol = styled(Text)`
   position: absolute;
   top: -7px;
   left: -10px;
@@ -26,16 +26,16 @@ const ValueSymbol: typeof Text = styled(Text)`
   font-size: 25px;
 `;
 
-export const CompareSymbol: typeof ValueSymbol = styled(ValueSymbol)`
+export const CompareSymbol = styled(ValueSymbol)`
 
 `;
 
-export const ResultSymbol: typeof ValueSymbol = styled(ValueSymbol)`
+export const ResultSymbol = styled(ValueSymbol)`
   left: -12px;
   top: 20px;
 `;
 
-export const Item: typeof View = styled(View)`
+export const Item = styled(View)`
   padding-top: ${size.gap.medium}px;
   justify-content: center;
   align-items: center;
@@ -49,11 +49,11 @@ const valueFontSize: Record<number, number> = {
 	4: 28,
 };
 
-export const Button: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Button = styled(TouchableOpacity)`
   
 `;
 
-export const Value: typeof IconNumber = styled(IconNumber).attrs({
+export const Value = styled(IconNumber).attrs({
 	stroke: true,
 	strokeStyle: {
 		color: color.text,
@@ -66,13 +66,11 @@ export const Value: typeof IconNumber = styled(IconNumber).attrs({
   `}
 `;
 
-export const DifficultyPicker: typeof DifficultyControl = styled(
-	DifficultyControl,
-)`
+export const DifficultyPicker = styled(DifficultyControl)`
   margin-top: -12px;
   margin-left: 2px;
 `;
 
-export const Result: typeof SkillCheckResult = styled(SkillCheckResult)`
+export const Result = styled(SkillCheckResult)`
   width: 100%;
 `;

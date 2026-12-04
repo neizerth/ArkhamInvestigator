@@ -7,11 +7,11 @@ import type { FC } from "react";
 import { View, type ViewProps } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   padding-top: ${size.gap.default}px
 `;
 
-export const Table: typeof View = styled(View)`
+export const Table = styled(View)`
   flex: 1;
 `;
 
@@ -28,17 +28,17 @@ export const Tr: FC<TrProps> = styled(Row)`
   `}
 `;
 
-export const Option: typeof Row = styled(Row)`
+export const Option = styled(Row)`
   align-items: center;
   gap: ${size.gap.small}px;
   padding: 5px 0px;
 `;
 
-export const CheckIcon: typeof Icon = styled(Icon)`
+export const CheckIcon = styled(Icon)`
   color: ${color.text};
 `;
 
-export const Vr: typeof View = styled(View)`
+export const Vr = styled(View)`
   width: 1px;
 `;
 
@@ -53,12 +53,10 @@ export const Td: FC<TdProps> = styled(View)`
   ${({ width }: TdProps) => width && `width: ${width}px;`}
 `;
 
-export const Token: typeof ChaosBagRevealedToken = styled(
-	ChaosBagRevealedToken,
-)`
+export const Token = styled(ChaosBagRevealedToken)`
 `;
 
-export const Text: typeof GameText = styled(GameText).attrs({
+export const Text = styled(GameText).attrs({
 	componentStyles: {
 		icon: {
 			top: -1,
@@ -68,7 +66,7 @@ export const Text: typeof GameText = styled(GameText).attrs({
 })`
 `;
 
-export const Effect: typeof Td = styled(Td)`
+export const Effect = styled(Td)`
   padding-left: ${size.gap.default}px;
   padding-right: 0px;
   gap: ${size.gap.small}px;

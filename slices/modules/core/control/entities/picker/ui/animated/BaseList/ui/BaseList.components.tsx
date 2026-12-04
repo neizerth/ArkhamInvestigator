@@ -7,15 +7,15 @@ export const List: typeof Animated.FlatList = styled(Animated.FlatList)`
   
 `;
 
-export const Container: typeof Pressable = styled(Pressable)`
+export const Container = styled(Pressable)`
   
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   position: relative;
 `;
 
-export const ItemContainer: typeof View = styled(View)`
+export const ItemContainer = styled(View)`
   justify-content: center;
   align-items: center;
 `;

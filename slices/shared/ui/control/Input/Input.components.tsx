@@ -7,12 +7,12 @@ import styled from "styled-components/native";
 import { color, font, size } from "../../../config";
 import { Text } from "../../content";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
   min-height: 50px;
 `;
 
-export const Input: typeof TextInput = styled(TextInput).attrs({
+export const Input = styled(TextInput).attrs({
 	placeholderTextColor: color.dark10,
 })`
   border: 1px solid ${color.dark10};
@@ -24,7 +24,7 @@ export const Input: typeof TextInput = styled(TextInput).attrs({
   flex: 1;
 `;
 
-export const FixedPlaceholder: typeof Text = styled(Text)`
+export const FixedPlaceholder = styled(Text)`
   position: absolute;
   z-index: 1;
   left: ${size.gap.small}px;

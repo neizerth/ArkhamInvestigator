@@ -2,14 +2,12 @@ import { ChaosTokenRevealLoader } from "@modules/chaos-bag/reveal/base/entities/
 import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import styled from "styled-components/native";
 
-export const Loader: typeof ChaosTokenRevealLoader = styled(
-	ChaosTokenRevealLoader,
-).attrs({
+export const Loader = styled(ChaosTokenRevealLoader).attrs({
 	size: 150,
 })`
   flex: 1;
 `;
 
-export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Container = styled(TouchableOpacity)`
 
 `;

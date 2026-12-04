@@ -8,7 +8,7 @@ import styled, { css } from "styled-components/native";
 import { skillCheckColor } from "../../../../config";
 import TopRule from "./images/rule-top.svg";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   padding: ${({ theme }) =>
 		`${theme.statusBarHeight + (theme.platform.iosGestureControl ? theme.size.gap.default : 0)}px ${theme.size.gap.default}px 0`};
 `;
@@ -27,7 +27,7 @@ export const Content: FC<ContentProps> = styled(View)`
   `}
 `;
 
-export const Controls: typeof View = styled(View)`
+export const Controls = styled(View)`
   position: relative;
   width: 100%;
   align-items: center;
@@ -35,7 +35,7 @@ export const Controls: typeof View = styled(View)`
   z-index: 2;
 `;
 
-export const StatType: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const StatType = styled(TouchableOpacity)`
   position: absolute;
   z-index: 10;
   left: 50%;
@@ -46,7 +46,7 @@ export const StatType: typeof TouchableOpacity = styled(TouchableOpacity)`
   align-items: center;
 `;
 
-export const Rule: typeof TopRule = styled(TopRule).attrs({
+export const Rule = styled(TopRule).attrs({
 	height: 40,
 	width: 290,
 })`
@@ -54,12 +54,12 @@ export const Rule: typeof TopRule = styled(TopRule).attrs({
     height: 40px;
   `;
 
-export const Stat: typeof Icon = styled(Icon)`
+export const Stat = styled(Icon)`
   font-size: 30px;
   color: ${skillCheckColor.checkIcon};
 `;
 
-export const Difficulty: typeof UnscaledText = styled(UnscaledText)`
+export const Difficulty = styled(UnscaledText)`
   position: absolute;
   left: 43px;
   top: ${({ theme }) => (theme.platform.ios ? "0px" : "15px")};
@@ -69,23 +69,21 @@ export const Difficulty: typeof UnscaledText = styled(UnscaledText)`
   font-family: ${({ theme }) => theme.fontFamily.Copasetic.regular};
 `;
 
-export const Row: typeof BaseRow = styled(BaseRow)`
+export const Row = styled(BaseRow)`
   width: 100%;
   justify-content: space-between;
   align-items: center;
 `;
 
-export const HistoryActions: typeof BaseRow = styled(BaseRow)`
+export const HistoryActions = styled(BaseRow)`
   align-items: center;
 `;
 
-export const Button: typeof IconButton = styled(IconButton).attrs(
-	({ theme }) => ({
-		iconStyle: {
-			color: theme.color.light15,
-			fontSize: 20,
-		},
-	}),
-)`
+export const Button = styled(IconButton).attrs(({ theme }) => ({
+	iconStyle: {
+		color: theme.color.light15,
+		fontSize: 20,
+	},
+}))`
     
   `;

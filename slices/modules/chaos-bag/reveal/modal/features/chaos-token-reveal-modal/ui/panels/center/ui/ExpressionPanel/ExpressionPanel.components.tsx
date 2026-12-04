@@ -6,7 +6,7 @@ import { View } from "react-native";
 import styled from "styled-components/native";
 import { SkillCheckExpressionDisplay } from "../../../../../../../../../../../widgets/game/skill-check";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   
 `;
 
@@ -15,7 +15,7 @@ const zhTextConfig = {
 	letterSpacing: 0.5,
 };
 
-export const Content: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Content = styled(TouchableOpacity)`
   position: absolute;
   bottom: 0;
   left: -50%;
@@ -23,9 +23,7 @@ export const Content: typeof TouchableOpacity = styled(TouchableOpacity)`
   align-items: center;
 `;
 
-export const Expression: typeof SkillCheckExpressionDisplay = styled(
-	SkillCheckExpressionDisplay,
-)`
+export const Expression = styled(SkillCheckExpressionDisplay)`
   color: ${color.light10};
   background-color: ${color.dark30};
   padding: 2px 5px;

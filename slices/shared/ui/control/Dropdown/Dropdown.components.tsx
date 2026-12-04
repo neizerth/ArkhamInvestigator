@@ -4,16 +4,16 @@ import { size } from "../../../config";
 import { UnscaledText } from "../../behavior/UnscaledText";
 import { Row } from "../../grid/Row";
 
-export const Item: typeof Row = styled(Row)`
+export const Item = styled(Row)`
   padding: ${size.gap.default}px;
   justify-content: space-between;
   align-items: center;
 `;
 
-export const ItemText: typeof UnscaledText = styled(UnscaledText)`
+export const ItemText = styled(UnscaledText)`
   
 `;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   
 `;

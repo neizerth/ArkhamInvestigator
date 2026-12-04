@@ -4,7 +4,7 @@ import styled from "styled-components/native";
 
 export type TopBarTitleProps = TitleProps;
 
-export const TopBarTitle: typeof Title = styled(Title)`
+export const TopBarTitle = styled(Title)`
   flex: 1;
   font-size: ${font.size.medium}px;
 `;

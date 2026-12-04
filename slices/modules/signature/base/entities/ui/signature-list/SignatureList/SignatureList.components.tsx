@@ -6,24 +6,24 @@ import { SignatureListItem } from "../SignatureListItem";
 export const Container: typeof SectionList = styled(SectionList)`
 `;
 
-export const ItemRow: typeof Row = styled(Row)`
+export const ItemRow = styled(Row)`
   justify-content: center;
   flex-wrap: wrap;
   gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
-export const Title: typeof Text = styled(Text)`
+export const Title = styled(Text)`
   ${({ theme: { font, size } }) => css`
   text-align: center;
   font-size: ${font.size.medium}px;
   margin-bottom: ${size.gap.default}px;
 `}`;
 
-export const Item: typeof SignatureListItem = styled(SignatureListItem)`
+export const Item = styled(SignatureListItem)`
   flex: 1;
 `;
 
-export const SectionHeader: typeof Text = styled(Text)`
+export const SectionHeader = styled(Text)`
   ${({ theme: { color, size, font } }) => css`
     text-align: center;
     background-color: ${color.dark20};

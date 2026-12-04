@@ -31,5 +31,5 @@ export const Container = styled(View)<ContainerProps>`
   `}
 `;
 
-export const Icon: typeof ThemeFactionFontIcon = styled(ThemeFactionFontIcon)`
+export const Icon = styled(ThemeFactionFontIcon)`
 `;

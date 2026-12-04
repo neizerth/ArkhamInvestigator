@@ -3,7 +3,7 @@ import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { color } from "@shared/config";
 import styled from "styled-components/native";
 
-export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Container = styled(TouchableOpacity)`
   width: 50px;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -12,7 +12,7 @@ export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
   align-items: center;
 `;
 
-export const Icon: typeof BaseIcon = styled(BaseIcon)`
+export const Icon = styled(BaseIcon)`
   font-size: 20px;
   color: ${color.dark10};
 `;

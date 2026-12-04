@@ -13,15 +13,15 @@ export const BaseContainer = withStat(ClueStatBackground, {
 	ratio: gameAssets.clue.ratio,
 });
 
-export const Container: typeof BaseContainer = styled(BaseContainer)`
+export const Container = styled(BaseContainer)`
   
 `;
 
-export const Value: typeof BaseValue = styled(BaseValue)`
+export const Value = styled(BaseValue)`
   color: ${color.clue};
 `;
 
-export const Picker: typeof StatPicker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs({
 	valueStyle: {
 		color: color.clue,
 	},
@@ -53,7 +53,7 @@ export const Picker: typeof StatPicker = styled(StatPicker).attrs({
 // 	`}
 // `;
 
-export const Lock: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Lock = styled(TouchableOpacity)`
   position: absolute;
   z-index: 2;
   right: -28px;

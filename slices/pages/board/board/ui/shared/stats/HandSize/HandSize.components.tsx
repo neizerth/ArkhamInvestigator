@@ -14,10 +14,10 @@ export const BaseContainer = withStat(HandSizeStatBackground, {
 	ratio: gameAssets.handSize.ratio,
 });
 
-export const Content: typeof BaseContainer = styled(BaseContainer)`
+export const Content = styled(BaseContainer)`
 `;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 	padding-top: ${size.gap.xxl}px;
 	padding-bottom: ${size.gap.default}px;
@@ -25,7 +25,7 @@ export const Container: typeof View = styled(View)`
 	align-items: center;
 `;
 
-export const Value: typeof UI.Value = styled(UI.Value)`
+export const Value = styled(UI.Value)`
   color: ${color.handSize};
 `;
 
@@ -48,7 +48,7 @@ export const BaseHandSize: FC<DefinedBaseStatPickerProps> = styled(
 })`
 `;
 
-export const Picker: typeof StatPicker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs({
 	valueStyle: {
 		color: color.handSize,
 	},

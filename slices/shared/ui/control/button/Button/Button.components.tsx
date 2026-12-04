@@ -3,7 +3,7 @@ import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import styled, { css } from "styled-components/native";
 import { ArkhamDBText } from "../../../content";
 
-export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Container = styled(TouchableOpacity)`
   flex-direction: row;
   align-items: center;
   gap: 7px;
@@ -14,19 +14,17 @@ export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
   `}
 `;
 
-export const Text: typeof ArkhamDBText = styled(ArkhamDBText).attrs(
-	({ theme }) => ({
-		componentStyles: {
-			paragraph: {
-				flexWrap: "nowrap",
-			},
-			icon: {
-				top: theme.platform.ios ? -6 : 0,
-				fontSize: theme.font.size.small,
-			},
+export const Text = styled(ArkhamDBText).attrs(({ theme }) => ({
+	componentStyles: {
+		paragraph: {
+			flexWrap: "nowrap",
 		},
-	}),
-)`
+		icon: {
+			top: theme.platform.ios ? -6 : 0,
+			fontSize: theme.font.size.small,
+		},
+	},
+}))`
   text-align: center;
   position: relative;
   top: -2px;
@@ -36,7 +34,7 @@ export const Text: typeof ArkhamDBText = styled(ArkhamDBText).attrs(
   `}
 `;
 
-export const Icon: typeof BaseIcon = styled(BaseIcon)`
+export const Icon = styled(BaseIcon)`
   min-width: 15px;
   ${({ theme: { font, color } }) => css`
     font-size: ${font.size.small}px;

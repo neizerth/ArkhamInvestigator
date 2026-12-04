@@ -7,7 +7,7 @@ import { SignatureList } from "@modules/signature/base/entities/ui";
 import { SignaturePreviewList } from "@modules/signature/base/features/base/ui";
 import { getFooterStyle, getListPaddingBottom } from "./SignatureSelect.styles";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   flex: 1;
 	${({ theme: { safeAreaInsets, orientation, size } }) => css`
 		padding: 0px ${safeAreaInsets.left}px;
@@ -16,31 +16,25 @@ export const Container: typeof View = styled(View)`
 	`}
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   flex: 1;
 `;
 
-export const PreviewList: typeof SignaturePreviewList = styled(
-	SignaturePreviewList,
-).attrs(({ theme }) => ({
+export const PreviewList = styled(SignaturePreviewList).attrs(({ theme }) => ({
 	contentContainerStyle: {
 		paddingBottom: getListPaddingBottom(theme),
 	},
 }))`
 `;
 
-export const List: typeof SignatureList = styled(SignatureList).attrs(
-	({ theme }) => ({
-		contentContainerStyle: {
-			paddingBottom: getListPaddingBottom(theme),
-		},
-	}),
-)`
+export const List = styled(SignatureList).attrs(({ theme }) => ({
+	contentContainerStyle: {
+		paddingBottom: getListPaddingBottom(theme),
+	},
+}))`
 `;
 
-export const FactionSelect: typeof BaseFactionSelect = styled(
-	BaseFactionSelect,
-)`
+export const FactionSelect = styled(BaseFactionSelect)`
 	margin: 0px auto 0px auto;
 	${({ theme: { orientation } }) =>
 		orientation.landscape &&
@@ -50,9 +44,7 @@ export const FactionSelect: typeof BaseFactionSelect = styled(
 	`}
 `;
 
-export const Footer: typeof SignatureSelectFooter = styled(
-	SignatureSelectFooter,
-)`
+export const Footer = styled(SignatureSelectFooter)`
   position: absolute;
   z-index: 1;
   ${({ theme }) => getFooterStyle(theme)}

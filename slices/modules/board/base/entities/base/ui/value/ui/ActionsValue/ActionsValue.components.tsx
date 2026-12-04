@@ -5,14 +5,12 @@ import { color, gameAssets } from "@shared/config";
 import styled from "styled-components/native";
 import { VALUE_HEIGHT } from "../../config";
 
-export const Container: typeof ActionStatBackground = styled(
-	ActionStatBackground,
-)`
+export const Container = styled(ActionStatBackground)`
   width: ${VALUE_HEIGHT * gameAssets.action.ratio}px;
   height: ${VALUE_HEIGHT}px;
 `;
 
-export const Value: typeof IconNumber = styled(IconNumber).attrs({
+export const Value = styled(IconNumber).attrs({
 	stroke: true,
 	contentContainerStyle: {
 		flex: 0,
@@ -25,7 +23,7 @@ export const Value: typeof IconNumber = styled(IconNumber).attrs({
     color: white;
   `;
 
-export const Picker: typeof BasePicker = styled(BasePicker).attrs({
+export const Picker = styled(BasePicker).attrs({
 	itemHeight: 30 + 5,
 })`
 		position: absolute;

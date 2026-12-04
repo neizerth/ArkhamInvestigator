@@ -6,7 +6,7 @@ import type { FC } from "react";
 import Animated from "react-native-reanimated";
 import styled from "styled-components/native";
 
-export const Container: typeof Animated.View = styled(Animated.View)`
+export const Container = styled(Animated.View)`
   justify-content: center;
   align-items: center;
 `;

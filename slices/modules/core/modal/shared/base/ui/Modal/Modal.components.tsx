@@ -20,7 +20,7 @@ export const Container: FC<ContainerProps> = styled(View)`
   `}
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   justify-content: center;
 
 `;

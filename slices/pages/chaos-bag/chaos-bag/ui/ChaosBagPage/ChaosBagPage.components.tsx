@@ -8,14 +8,14 @@ import styled, { css } from "styled-components/native";
 const withBackground = css`
 	background-color: ${({ theme }) => theme.color.dark30};
 `;
-export const Container: typeof ContentPage = styled(ContentPage)`
+export const Container = styled(ContentPage)`
   ${withBackground}
 `;
-export const LandscapeContainer: typeof Page = styled(Page)`
+export const LandscapeContainer = styled(Page)`
 	${withBackground}
 `;
 
-export const LandscapeBar: typeof TopBar = styled(TopBar).attrs({
+export const LandscapeBar = styled(TopBar).attrs({
 	titleStyle: {
 		textAlign: "left",
 		flex: 0,
@@ -24,22 +24,22 @@ export const LandscapeBar: typeof TopBar = styled(TopBar).attrs({
 	justify-content: space-between;
 `;
 
-export const Bag: typeof ChaosTokenList = styled(ChaosTokenList)`
+export const Bag = styled(ChaosTokenList)`
 	flex: 1;
 `;
 
-export const Reference: typeof Row = styled(Row)`
+export const Reference = styled(Row)`
   ${({ theme: { size } }) => css`
   padding: ${size.gap.default}px;
 	align-items: center;
 	gap: ${size.gap.large}px;
 `}`;
 
-export const ReferenceText: typeof Text = styled(Text)`
+export const ReferenceText = styled(Text)`
   
 `;
 
-const TopButton: typeof Button = styled(Button).attrs(({ theme }) => ({
+const TopButton = styled(Button).attrs(({ theme }) => ({
 	textStyle: {
 		fontSize: theme.font.size.small,
 		textAlign: "left",
@@ -50,7 +50,7 @@ const TopButton: typeof Button = styled(Button).attrs(({ theme }) => ({
 }))`
 `;
 
-export const ReferenceButton: typeof TopButton = styled(TopButton)`
+export const ReferenceButton = styled(TopButton)`
 	flex: 1;
 	padding: 0;
 `;

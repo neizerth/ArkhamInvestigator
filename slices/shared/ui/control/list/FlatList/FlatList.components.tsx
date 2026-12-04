@@ -7,24 +7,24 @@ import { Row } from "../../../grid";
 
 const scrollBarSize = 3;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 
 `;
 
-export const Content: typeof Row = styled(Row)`
+export const Content = styled(Row)`
   flex: 1;
 `;
 
-export const List: typeof FlatList = styled(FlatList)`
+export const List = styled(FlatList)`
   flex: 1;
 `;
 
-export const ScrollBar: typeof View = styled(View)`
+export const ScrollBar = styled(View)`
   width: ${scrollBarSize}px;
   height: 100%;
 `;
 
-export const ScrollBarIndicator: typeof Animated.View = styled(Animated.View)`
+export const ScrollBarIndicator = styled(Animated.View)`
   width: ${scrollBarSize}px;
   height: 30px;
   background-color: rgba(0, 0, 0, 0.3);

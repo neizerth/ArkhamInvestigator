@@ -8,17 +8,17 @@ import { DescriptionPanel } from "../DescriptionPanel";
 import { RevealMoreChaosOdds } from "../RevealMoreChaosOdds";
 import { TokenEffectSwitch } from "../TokenEffectSwitch";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   margin: 0px -20px;
   gap: 10px;
 `;
 
-export const Actions: typeof Row = styled(Row)`
+export const Actions = styled(Row)`
   padding: 0 ${size.gap.default}px;
   justify-content: space-between;
 `;
 
-export const ReturnIcon: typeof Icon = styled(Icon)`
+export const ReturnIcon = styled(Icon)`
   position: absolute;
   left: -10px;
   font-size: 60px;
@@ -26,7 +26,7 @@ export const ReturnIcon: typeof Icon = styled(Icon)`
   color: #FFFBF2;
 `;
 
-export const ReturnAllIcon: typeof Icon = styled(ReturnIcon)`
+export const ReturnAllIcon = styled(ReturnIcon)`
   position: absolute;
   left: 8px;
   top: 7px;
@@ -35,14 +35,14 @@ export const ReturnAllIcon: typeof Icon = styled(ReturnIcon)`
   color: ${color.text};
 `;
 
-export const ReturnFillIcon: typeof Icon = styled(Icon)`
+export const ReturnFillIcon = styled(Icon)`
   position: absolute;
   font-size: 40px;
   line-height: 40px;
   color: #FB4135;
 `;
 
-export const Action: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Action = styled(TouchableOpacity)`
   width: 40px;
   height: 40px;
   border-radius: 40px;
@@ -52,17 +52,17 @@ export const Action: typeof TouchableOpacity = styled(TouchableOpacity)`
   position: relative;
 `;
 
-export const Return: typeof Action = styled(Action)`
+export const Return = styled(Action)`
   background-color: #D6CFB9;
 `;
 
-export const RevealMore: typeof Action = styled(Action)`
+export const RevealMore = styled(Action)`
   border: 1px dashed ${color.light10};
 
   background-color: rgba(0, 0, 0, 0.2);
 `;
 
-export const RevealMoreIcon: typeof Icon = styled(Icon)`
+export const RevealMoreIcon = styled(Icon)`
   position: absolute;
   left: -5px;
   font-size: 50px;
@@ -70,16 +70,14 @@ export const RevealMoreIcon: typeof Icon = styled(Icon)`
   color: ${color.light20};
 `;
 
-export const Description: typeof DescriptionPanel = styled(DescriptionPanel)`
+export const Description = styled(DescriptionPanel)`
 `;
 
-export const EffectSwitch: typeof TokenEffectSwitch = styled(TokenEffectSwitch)`
+export const EffectSwitch = styled(TokenEffectSwitch)`
   
 `;
 
-export const ChaosOddsValue: typeof RevealMoreChaosOdds = styled(
-	RevealMoreChaosOdds,
-)`
+export const ChaosOddsValue = styled(RevealMoreChaosOdds)`
   position: absolute;
   right: -15px;
   top: 35px;

@@ -14,70 +14,66 @@ import { Row, TextView } from "@shared/ui";
 import { TouchableOpacity, View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   padding: ${size.gap.default}px 0;
 `;
 
-export const Content: typeof Row = styled(Row)`
+export const Content = styled(Row)`
   gap: ${size.gap.default}px;
 `;
 
-export const Image: typeof ThemeSignaturePreview = styled(
-	ThemeSignaturePreview,
-)`
+export const Image = styled(ThemeSignaturePreview)`
   border-radius: ${size.borderRadius.default}px;
 `;
 
-export const Primary: typeof View = styled(View)`
+export const Primary = styled(View)`
   gap: ${size.gap.default}px;
 `;
 
-export const Secondary: typeof Row = styled(Row)`
+export const Secondary = styled(Row)`
   flex: 1;
   justify-content: flex-end;
 `;
 
-export const Name: typeof TextView = styled(TextView)`
+export const Name = styled(TextView)`
   font-size: ${font.size.default}px;
   font-family: ${Alegreya.bold};
 `;
 
-export const Skills: typeof SignatureSkills = styled(SignatureSkills)`
+export const Skills = styled(SignatureSkills)`
   
 `;
 
-export const Health: typeof HealthValue = styled(HealthValue)`
+export const Health = styled(HealthValue)`
   
 `;
 
-export const Sanity: typeof SanityValue = styled(SanityValue)`
+export const Sanity = styled(SanityValue)`
   
 `;
 
-export const Clues: typeof CluesValue = styled(CluesValue)`
+export const Clues = styled(CluesValue)`
   
 `;
 
-export const Resources: typeof ResourcesValue = styled(ResourcesValue)`
+export const Resources = styled(ResourcesValue)`
   
 `;
 
-export const Actions: typeof ActionsValue = styled(ActionsValue)`
+export const Actions = styled(ActionsValue)`
   
 `;
 
-export const Stats: typeof Row = styled(Row)`
+export const Stats = styled(Row)`
   gap: ${size.gap.small}px;
   justify-content: center;
 `;
 
-export const FactionPlaceholder: typeof TouchableOpacity = styled(
-	TouchableOpacity,
-)`
+export const FactionPlaceholder = styled(TouchableOpacity)`
   width: 110px;
 `;
 
-export const Faction: typeof FactionView = styled(FactionView).attrs({
+export const Faction = styled(FactionView).attrs({
 	contentContainerStyle: {
 		flex: 1,
 	},

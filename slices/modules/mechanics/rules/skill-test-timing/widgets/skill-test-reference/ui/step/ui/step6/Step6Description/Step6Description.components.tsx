@@ -10,26 +10,26 @@ import type { FC } from "react";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   padding-top: 7px;
 `;
 
-export const Content: typeof Row = styled(Row)`
+export const Content = styled(Row)`
   align-items: center;
   justify-content: center;
   gap: ${size.gap.small}px;
 `;
 
-export const Group: typeof Row = styled(Row)`
+export const Group = styled(Row)`
   position: relative;
   gap: ${size.gap.small}px;
 `;
 
-export const Modifier: typeof View = styled(View)`
+export const Modifier = styled(View)`
 
 `;
 
-export const Strikethrough: typeof View = styled(View)`
+export const Strikethrough = styled(View)`
   position: absolute;
   z-index: 2;
   bottom: 0px;
@@ -55,7 +55,7 @@ export const Value: FC<ValueProps> = styled(BaseValue).attrs({
   `}
 `;
 
-export const Difficulty: typeof BaseValue = styled(BaseValue).attrs({
+export const Difficulty = styled(BaseValue).attrs({
 	textStyle: {
 		color: color.text,
 	},
@@ -63,23 +63,23 @@ export const Difficulty: typeof BaseValue = styled(BaseValue).attrs({
   font-size: 22px;
 `;
 
-export const Sign: typeof Text = styled(Text)`
+export const Sign = styled(Text)`
   font-size: 22px;
   line-height: 22px;
   top: 2px;
   color: ${color.text};
 `;
 
-export const Result: typeof View = styled(View)`
+export const Result = styled(View)`
   width: 30px;
 `;
 
-export const Success: typeof AutoSuccessThin = styled(AutoSuccessThin)`
+export const Success = styled(AutoSuccessThin)`
   left: -6px;
   height: 42px;
 `;
 
-export const Fail: typeof AutoFail = styled(AutoFail)`
+export const Fail = styled(AutoFail)`
   font-size: 32px;
 	line-height: 40px;
 	width: 40px;

@@ -9,11 +9,11 @@ import type { FC } from "react";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   
 `;
 
-export const List: typeof ScrollView = styled(ScrollView).attrs({
+export const List = styled(ScrollView).attrs({
 	contentContainerStyle: {
 		gap: size.gap.default,
 	},
@@ -43,7 +43,7 @@ export const Empty: FC<EmptyProps> = styled(TouchableOpacity)`
   `}
 `;
 
-export const EmptyIcon: typeof Icon = styled(Icon)`
+export const EmptyIcon = styled(Icon)`
   font-size: 32px;
   color: ${color.dark20};
 `;

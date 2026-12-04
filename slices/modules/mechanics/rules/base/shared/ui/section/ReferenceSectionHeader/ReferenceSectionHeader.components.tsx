@@ -10,14 +10,14 @@ type PropsWithOpen = {
 	open?: boolean;
 };
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
 	position: relative;
 	align-items: center;
 	padding-left: 10px;
 	gap: 10px;
 `;
 
-export const Toggle: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Toggle = styled(TouchableOpacity)`
 	padding: 10px 15px 15px 0px;
 	flex-direction: row;
 	justify-content: space-between;
@@ -26,7 +26,7 @@ export const Toggle: typeof TouchableOpacity = styled(TouchableOpacity)`
 	transform: translateY(${({ theme }) => (theme.platform.ios ? 5 : 2)}px);
 `;
 
-export const ToggleIcon: typeof Icon = styled(Icon)`
+export const ToggleIcon = styled(Icon)`
 	font-size: 10px;
 	line-height: 10px;
 	color: ${({ theme }) => theme.color.title};

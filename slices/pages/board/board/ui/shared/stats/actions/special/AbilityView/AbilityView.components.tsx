@@ -26,7 +26,7 @@ export const Container: FC<ContainerProps> = styled(TouchableOpacity)`
   `}
 `;
 
-export const Icon: typeof BaseIcon = styled(BaseIcon)`
+export const Icon = styled(BaseIcon)`
   font-size: 30px;
   line-height: 30px;
   color: ${color.white};

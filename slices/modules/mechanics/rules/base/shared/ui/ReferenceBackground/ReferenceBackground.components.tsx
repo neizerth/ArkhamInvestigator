@@ -6,7 +6,7 @@ import { View } from "react-native";
 import styled from "styled-components/native";
 import { currentRoundReferenceSize } from "../../config";
 
-export const Container: typeof ImageBackground = styled(ImageBackground).attrs({
+export const Container = styled(ImageBackground).attrs({
 	source: roundReferenceAssets.background,
 })`
   width: ${currentRoundReferenceSize.width}px;
@@ -14,11 +14,11 @@ export const Container: typeof ImageBackground = styled(ImageBackground).attrs({
   padding: 6% 5% 8%;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   flex: 1;
 `;
 
-export const Title: typeof View = styled(View)`
+export const Title = styled(View)`
   position: absolute;
 	bottom: 2.9%;
 	left: 0;

@@ -11,7 +11,7 @@ import {
 	AutoSuccessThin as Success,
 } from "../../icons";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   justify-content: center;
   align-items: center;
 `;

@@ -32,7 +32,7 @@ export const Container: FC<ContainerProps> = styled(View)`
 	`}
 `;
 
-export const Wrapper: typeof View = styled(View)`
+export const Wrapper = styled(View)`
 	position: relative;
 `;
 
@@ -54,12 +54,10 @@ export const Content: FC<ContentProps> = styled(View)`
 	`}
 `;
 
-export const Header: typeof ReferenceSectionHeader = styled(
-	ReferenceSectionHeader,
-)`
+export const Header = styled(ReferenceSectionHeader)`
 `;
 
-export const PlayIcon: typeof IconButton = styled(IconButton).attrs({
+export const PlayIcon = styled(IconButton).attrs({
 	iconStyle: {
 		fontSize: 14,
 		lineHeight: 14,
@@ -69,7 +67,7 @@ export const PlayIcon: typeof IconButton = styled(IconButton).attrs({
 	padding: 5px;
 `;
 
-export const NoPlay: typeof View = styled(View)`
+export const NoPlay = styled(View)`
 	width: 24px;
 `;
 
@@ -86,7 +84,7 @@ export const Background: FC<BackgroundProps> = styled(
 	position: absolute;
 `;
 
-export const PhaseBackground: typeof Background = styled(Background).attrs({
+export const PhaseBackground = styled(Background).attrs({
 	height: 52,
 })`
 	top: 0px;
@@ -121,23 +119,21 @@ export const Hint = withLocale({
 	},
 });
 
-export const Details: typeof View = styled(View)`
+export const Details = styled(View)`
 	gap: ${size.gap.small}px;
 `;
 
-export const Steps: typeof View = styled(View)`
+export const Steps = styled(View)`
 	gap: ${size.gap.default}px;
 `;
 
-export const Step: typeof ReferenceSectionStep = styled(ReferenceSectionStep)`
+export const Step = styled(ReferenceSectionStep)`
 `;
 
-export const StepContent: typeof RoundReferenceStepContent = styled(
-	RoundReferenceStepContent,
-)`
+export const StepContent = styled(RoundReferenceStepContent)`
 `;
 
-export const Actions: typeof RoundPhaseActions = styled(RoundPhaseActions)`
+export const Actions = styled(RoundPhaseActions)`
 	z-index: 2;
 	position: absolute;
 	top: 0;

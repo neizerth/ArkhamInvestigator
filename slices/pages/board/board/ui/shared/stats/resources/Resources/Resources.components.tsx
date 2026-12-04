@@ -14,7 +14,7 @@ const BaseContent = withStat(ResourceStatBackground, {
 	ratio: gameAssets.resource.ratio,
 });
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 	position: relative;
 	margin-top: ${-size.gap.xxl}px;
 	padding-top: ${size.gap.xxl}px;
@@ -22,11 +22,11 @@ export const Container: typeof View = styled(View)`
 	align-items: center;
 `;
 
-export const Content: typeof BaseContent = styled(BaseContent)`
+export const Content = styled(BaseContent)`
 	position: relative;
 `;
 
-export const Value: typeof UI.Value = styled(UI.Value)`
+export const Value = styled(UI.Value)`
   color: ${color.resource};
 `;
 
@@ -49,7 +49,7 @@ export const UpkeepResources: FC<DefinedBaseStatPickerProps> = styled(
 })`
 `;
 
-export const Picker: typeof StatPicker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs({
 	valueStyle: {
 		color: color.resource,
 	},

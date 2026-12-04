@@ -5,7 +5,7 @@ import styled, { css } from "styled-components/native";
 export const Container: typeof SectionList = styled(SectionList)`
 `;
 
-export const ItemRow: typeof Row = styled(Row)`
+export const ItemRow = styled(Row)`
   ${({ theme: { orientation } }) => css`
     justify-content: ${orientation.landscape ? "flex-start" : "center"};
   `}
@@ -13,13 +13,13 @@ export const ItemRow: typeof Row = styled(Row)`
   gap: ${({ theme }) => theme.size.gap.default}px;
 `;
 
-export const Title: typeof Text = styled(Text)`
+export const Title = styled(Text)`
   ${({ theme: { font, size } }) => css`
   text-align: center;
   font-size: ${font.size.medium}px;
   margin-bottom: ${size.gap.default}px;
 `}`;
 
-export const Underline: typeof TentacleUnderline = styled(TentacleUnderline)`
+export const Underline = styled(TentacleUnderline)`
   margin-top: -10px;
 `;

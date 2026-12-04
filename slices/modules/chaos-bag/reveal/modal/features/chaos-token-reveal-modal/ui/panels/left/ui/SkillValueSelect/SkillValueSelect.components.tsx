@@ -3,7 +3,7 @@ import { Button, Row } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
   flex-direction: row;
   align-items: center;
@@ -15,14 +15,14 @@ const iconStyle = {
 	width: 30,
 };
 
-export const Skill: typeof Button = styled(Button).attrs({
+export const Skill = styled(Button).attrs({
 	iconStyle,
 })`
   color: ${color.light10};
   background-color: transparent;
 `;
 
-export const Toggle: typeof Skill = styled(Skill).attrs({
+export const Toggle = styled(Skill).attrs({
 	iconStyle: {
 		...iconStyle,
 		textAlign: "center",
@@ -32,7 +32,7 @@ export const Toggle: typeof Skill = styled(Skill).attrs({
   padding: 15px;
 `;
 
-export const Menu: typeof Row = styled(Row)`
+export const Menu = styled(Row)`
   position: absolute;
   z-index: 20;
   left: -5px;

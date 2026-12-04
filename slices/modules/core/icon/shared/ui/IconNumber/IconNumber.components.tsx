@@ -7,18 +7,18 @@ import styled, { css } from "styled-components/native";
 import { Icon } from "../Icon/Icon";
 import type { CharProps, PropsWithSize } from "./IconNumber.types";
 
-export const Container: typeof View = styled(Row)`
+export const Container = styled(Row)`
 `;
 
-export const CharContainer: typeof View = styled(View)`
+export const CharContainer = styled(View)`
   position: relative;
 `;
 
-export const StrokeContainer: typeof View = styled(View)`
+export const StrokeContainer = styled(View)`
   position: relative;
 `;
 
-export const Fill: typeof UnscaledText = styled(UnscaledText).attrs({
+export const Fill = styled(UnscaledText).attrs({
 	numberOfLines: 1,
 })`
   font-family: ${ArkhamDigits.fill};
@@ -28,13 +28,13 @@ export const Fill: typeof UnscaledText = styled(UnscaledText).attrs({
   z-index: 2;
 `;
 
-export const Outline: typeof UnscaledText = styled(UnscaledText)`
+export const Outline = styled(UnscaledText)`
   font-family: ${ArkhamDigits.outline};
   position: relative;
   z-index: 3;
 `;
 
-export const UnstrokedText: typeof UnscaledText = styled(UnscaledText)`
+export const UnstrokedText = styled(UnscaledText)`
   font-family: ${ArkhamDigits.fill};
 `;
 
@@ -46,7 +46,7 @@ export const Char: FC<CharProps> = styled(Icon).attrs({
   `}
 `;
 
-export const Sign: typeof Char = styled(Char)`
+export const Sign = styled(Char)`
   vertical-align: middle;
   ${({ size }: PropsWithSize) => css`
     font-size: ${size * 0.4}px;

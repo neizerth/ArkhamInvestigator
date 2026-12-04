@@ -8,7 +8,7 @@ import {
 
 export type TitleProps = UnscaledTextProps;
 
-export const Title: typeof UnscaledText = styled(UnscaledText)`
+export const Title = styled(UnscaledText)`
   font-family: ${Alegreya.medium};
   font-size: ${font.size.medium}px;
   margin: ${size.gap.default}px 0px;

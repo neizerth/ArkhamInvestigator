@@ -4,12 +4,12 @@ import { Row } from "@shared/ui";
 import type { FC } from "react";
 import styled from "styled-components/native";
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
   justify-content: space-between;
   align-items: center;
 `;
 
-export const Button: typeof IconButton = styled(IconButton).attrs({
+export const Button = styled(IconButton).attrs({
 	iconStyle: {
 		color: color.dark30,
 		fontSize: 30,
@@ -18,7 +18,7 @@ export const Button: typeof IconButton = styled(IconButton).attrs({
     opacity: 0.8;
   `;
 
-export const ChangeInvestigator: typeof Button = styled(Button)`
+export const ChangeInvestigator = styled(Button)`
 	margin-left: -10px;
 `;
 

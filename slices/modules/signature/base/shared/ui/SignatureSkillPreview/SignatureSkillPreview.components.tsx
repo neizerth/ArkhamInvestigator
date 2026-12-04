@@ -33,7 +33,7 @@ const fontSize: FontSizeRecord = {
 
 const getFontSize = getMaxBreakpoint(fontSize);
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
   justify-content: center;
   align-items: center;
   min-width: 30px;

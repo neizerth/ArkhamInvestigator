@@ -6,11 +6,11 @@ import { DamageOverlay, HorrorOverlay } from "../effects";
 
 const screen = Dimensions.get("screen");
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   height: ${screen.height}px;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   position: relative;
   flex: 1;
 `;
@@ -23,26 +23,22 @@ export const absoluteFill = css`
   bottom: 0;
 `;
 
-export const FactionBackground: typeof BaseFactionBackground = styled(
-	BaseFactionBackground,
-)`
+export const FactionBackground = styled(BaseFactionBackground)`
   flex: 1;
   ${absoluteFill}
 `;
 
-export const Background: typeof AnimatedGrayscaleImage = styled(
-	AnimatedGrayscaleImage,
-)`
+export const Background = styled(AnimatedGrayscaleImage)`
   ${absoluteFill}
   z-index: 2;
 `;
 
-export const Damage: typeof DamageOverlay = styled(DamageOverlay)`
+export const Damage = styled(DamageOverlay)`
   ${absoluteFill}
   z-index: 4;
 `;
 
-export const Horror: typeof HorrorOverlay = styled(HorrorOverlay)`
+export const Horror = styled(HorrorOverlay)`
   ${absoluteFill}
   z-index: 3;
 `;

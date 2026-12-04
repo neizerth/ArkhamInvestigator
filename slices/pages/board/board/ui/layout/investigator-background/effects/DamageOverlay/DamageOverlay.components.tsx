@@ -2,17 +2,17 @@ import { damageImages } from "@assets/images/game/effects/damage";
 import { Image, View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 `;
 
-export const DamageImage: typeof Image = styled(Image).attrs({
+export const DamageImage = styled(Image).attrs({
 	resizeMode: "contain",
 })`
   position: absolute;
 `;
 
-export const FirstBlood: typeof DamageImage = styled(DamageImage).attrs({
+export const FirstBlood = styled(DamageImage).attrs({
 	source: damageImages.firstBlood,
 })`
   width: 80px;
@@ -22,7 +22,7 @@ export const FirstBlood: typeof DamageImage = styled(DamageImage).attrs({
   opacity: 0.5;
 `;
 
-export const Damage30: typeof DamageImage = styled(DamageImage).attrs({
+export const Damage30 = styled(DamageImage).attrs({
 	source: damageImages.damage30,
 })`
   width: 120px;
@@ -33,7 +33,7 @@ export const Damage30: typeof DamageImage = styled(DamageImage).attrs({
   opacity: 0.6;
 `;
 
-export const Damage50: typeof DamageImage = styled(DamageImage).attrs({
+export const Damage50 = styled(DamageImage).attrs({
 	source: damageImages.damage50,
 })`
   width: 200px;
@@ -44,7 +44,7 @@ export const Damage50: typeof DamageImage = styled(DamageImage).attrs({
   opacity: 0.8;
 `;
 
-export const Damage60: typeof DamageImage = styled(DamageImage).attrs({
+export const Damage60 = styled(DamageImage).attrs({
 	source: damageImages.damage60,
 })`
   width: 100px;
@@ -55,7 +55,7 @@ export const Damage60: typeof DamageImage = styled(DamageImage).attrs({
   opacity: 0.7;
 `;
 
-export const Damage75: typeof DamageImage = styled(DamageImage).attrs({
+export const Damage75 = styled(DamageImage).attrs({
 	source: damageImages.damage75,
 })`
   width: 150px;
@@ -66,7 +66,7 @@ export const Damage75: typeof DamageImage = styled(DamageImage).attrs({
   opacity: 0.7;
 `;
 
-export const Damage75_2: typeof DamageImage = styled(DamageImage).attrs({
+export const Damage75_2 = styled(DamageImage).attrs({
 	source: damageImages["damage75-2"],
 })`
   width: 350px;
@@ -77,7 +77,7 @@ export const Damage75_2: typeof DamageImage = styled(DamageImage).attrs({
   opacity: 0.7;
 `;
 
-export const AlmostDead: typeof DamageImage = styled(DamageImage).attrs({
+export const AlmostDead = styled(DamageImage).attrs({
 	source: damageImages.almostDead,
 })`
   width: 200px;

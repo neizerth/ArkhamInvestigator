@@ -30,12 +30,12 @@ export const Container: FC<ContainerProps> = styled(View)`
   justify-content: center;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
 `;
 
 type OverlayProps = ViewProps & PropsWithSize;
 
-export const Layer: typeof View = styled(View)`
+export const Layer = styled(View)`
   position: absolute;
   left: 0;
   right: 0;
@@ -93,11 +93,11 @@ export const RemovedIcon: FC<RemoveIconpProps> = styled(Icon)`
   `}
 `;
 
-export const CancelLayer: typeof Layer = styled(Layer)`
+export const CancelLayer = styled(Layer)`
   z-index: 3;
 `;
 
-export const OverlayLayer: typeof Layer = styled(Layer)`
+export const OverlayLayer = styled(Layer)`
   z-index: 4;
 `;
 
@@ -111,11 +111,11 @@ export const Overlay: FC<OverlayProps> = styled(View)`
   background-color: #d6cfb97a;
 `;
 
-export const Token: typeof ChaosToken = styled(ChaosToken)`
+export const Token = styled(ChaosToken)`
   
 `;
 
-export const Sealed: typeof SealedImage = styled(SealedImage).attrs({
+export const Sealed = styled(SealedImage).attrs({
 	fill: "#c12422",
 })`
   position: absolute;
@@ -123,14 +123,12 @@ export const Sealed: typeof SealedImage = styled(SealedImage).attrs({
   bottom: 0px;
 `;
 
-export const Modification: typeof ChaosTokenModification = styled(
-	ChaosTokenModification,
-)`
+export const Modification = styled(ChaosTokenModification)`
   position: absolute;
   z-index: 4;
 `;
 
-export const HighlightContainer: typeof View = styled(View)`
+export const HighlightContainer = styled(View)`
   position: absolute;
   z-index: 5;
   left: 0;
@@ -141,9 +139,7 @@ export const HighlightContainer: typeof View = styled(View)`
   align-items: center;
 `;
 
-export const TokenValue: typeof ChaosTokenPreviewValue = styled(
-	ChaosTokenPreviewValue,
-)`
+export const TokenValue = styled(ChaosTokenPreviewValue)`
   position: absolute;
   z-index: 5;
   left: 0;
@@ -165,7 +161,7 @@ export const Highlight: FC<HighlightProps> = styled(Value).attrs({
   `}
 `;
 
-export const SealedCount: typeof View = styled(View)`
+export const SealedCount = styled(View)`
   position: absolute;
 	z-index: 3;
   bottom: -3px;
@@ -179,7 +175,7 @@ export const SealedCount: typeof View = styled(View)`
 	padding: 1px;
 `;
 
-export const SealedCountText: typeof Text = styled(Text)`
+export const SealedCountText = styled(Text)`
   ${({ theme: { color, font, fontFamily, platform } }) => css`
 	font-family: ${fontFamily.Alegreya.regular};
   color: ${color.light10};
@@ -189,7 +185,7 @@ export const SealedCountText: typeof Text = styled(Text)`
   bottom: ${platform.ios ? 0 : 3}px;
 `}`;
 
-export const SealedTitle: typeof Text = styled(Text).attrs({
+export const SealedTitle = styled(Text).attrs({
 	numberOfLines: 1,
 })`
   ${({ theme: { color, font, fontFamily } }) => css`
@@ -207,7 +203,7 @@ export const SealedTitle: typeof Text = styled(Text).attrs({
 	text-align: center;
 `}`;
 
-export const SealedPreview: typeof View = styled(View)`
+export const SealedPreview = styled(View)`
   position: absolute;
   z-index: 5;
   right: -5px;

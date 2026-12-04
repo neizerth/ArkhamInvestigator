@@ -10,37 +10,37 @@ import type { FC } from "react";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 
 `;
 
-export const ContentRow: typeof Row = styled(Row)`
+export const ContentRow = styled(Row)`
   justify-content: space-between;
   align-items: center;
 `;
 
-export const Left: typeof Row = styled(Row)`
+export const Left = styled(Row)`
   align-items: center;
 `;
 
-export const Right: typeof Row = styled(Row)`
+export const Right = styled(Row)`
   align-items: center;
 `;
 
-export const Button: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Button = styled(TouchableOpacity)`
   width: 48px;
   height: 48px;
   justify-content: center;
   align-items: center;
 `;
 
-export const Icon: typeof BaseIcon = styled(BaseIcon)`
+export const Icon = styled(BaseIcon)`
   font-size: 26px;
   line-height: 26px;
   color: ${color.gray10};
 `;
 
-export const ThemeIcon: typeof Icon = styled(Icon)`
+export const ThemeIcon = styled(Icon)`
   color:rgb(198, 180, 147);
 `;
 
@@ -54,7 +54,7 @@ export const SupportIcon: FC<DefinedIconProps> = styled(Icon).attrs({
 })`
   `;
 
-export const Hint: typeof Text = styled(Text)`
+export const Hint = styled(Text)`
   padding-inline: ${size.gap.large}px;
   font-family: ${Alegreya.italic};
   color: ${color.gray10};

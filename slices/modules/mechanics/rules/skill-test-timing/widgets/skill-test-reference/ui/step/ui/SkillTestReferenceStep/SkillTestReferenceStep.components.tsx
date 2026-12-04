@@ -4,17 +4,15 @@ import { color } from "@shared/config";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof ReferenceSectionStep = styled(
-	ReferenceSectionStep,
-)`
+export const Container = styled(ReferenceSectionStep)`
   padding: 7px 24px;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
 	padding: 7px 24px;
 `;
 
-export const StepText: typeof GameText = styled(GameText).attrs({
+export const StepText = styled(GameText).attrs({
 	componentStyles: {
 		icon: {
 			top: 0,

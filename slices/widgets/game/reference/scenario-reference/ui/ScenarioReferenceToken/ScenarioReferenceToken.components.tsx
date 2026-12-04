@@ -3,15 +3,15 @@ import { ChaosToken } from "@modules/chaos-bag/base/shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 `;
 
-export const Token: typeof ChaosToken = styled(ChaosToken)`
+export const Token = styled(ChaosToken)`
   
 `;
 
-export const ControlContainer: typeof View = styled(View)`
+export const ControlContainer = styled(View)`
   position: absolute;
   z-index: 5;
   top: 0;
@@ -25,9 +25,7 @@ export const ControlContainer: typeof View = styled(View)`
   overflow: hidden;
 `;
 
-export const Control: typeof ChaosTokenValuePicker = styled(
-	ChaosTokenValuePicker,
-).attrs({
+export const Control = styled(ChaosTokenValuePicker).attrs({
 	gap: 24,
 	valueStyle: {
 		fontSize: 30,

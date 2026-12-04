@@ -4,15 +4,15 @@ import { TouchableOpacity } from "@modules/core/touch/shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Container = styled(TouchableOpacity)`
   
 `;
 
-export const Token: typeof ChaosTokenPreview = styled(ChaosTokenPreview)`
+export const Token = styled(ChaosTokenPreview)`
   
 `;
 
-export const MenuContainer: typeof View = styled(View)`
+export const MenuContainer = styled(View)`
   position: absolute;
   z-index: 10;
   top: 0;
@@ -23,7 +23,7 @@ export const MenuContainer: typeof View = styled(View)`
   align-items: center;
 `;
 
-export const TokenMenu: typeof ChaosTokenMenu = styled(ChaosTokenMenu)`
+export const TokenMenu = styled(ChaosTokenMenu)`
   flex: 1;
   width: 100%;
 `;

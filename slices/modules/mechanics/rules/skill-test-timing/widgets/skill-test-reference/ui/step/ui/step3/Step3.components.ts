@@ -5,22 +5,22 @@ import { Row } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
   z-index: 1;
 `;
 
-export const Content: typeof Row = styled(Row)`
+export const Content = styled(Row)`
   gap: 10px;
   align-items: center;
   justify-content: space-between;
 `;
 
-export const History: typeof View = styled(View)`
+export const History = styled(View)`
   flex: 1;
 `;
 
-export const OneMore: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const OneMore = styled(TouchableOpacity)`
   width: 48px;
   height: 48px;
   justify-content: center;
@@ -29,6 +29,6 @@ export const OneMore: typeof TouchableOpacity = styled(TouchableOpacity)`
   border-radius: 30px;
 `;
 
-export const Plus: typeof Icon = styled(Icon)`
+export const Plus = styled(Icon)`
   color: ${color.dark10};
 `;

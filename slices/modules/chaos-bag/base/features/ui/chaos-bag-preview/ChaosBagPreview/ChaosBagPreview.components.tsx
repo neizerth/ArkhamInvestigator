@@ -11,7 +11,7 @@ import { ChaosBagPreviewToken } from "../ChaosBagPreviewToken";
 
 const screen = Dimensions.get("screen");
 
-export const Container: typeof ContextModal = styled(ContextModal).attrs({
+export const Container = styled(ContextModal).attrs({
 	contentStyle: {
 		backgroundColor: color.dark30,
 		gap: size.gap.small,
@@ -20,12 +20,12 @@ export const Container: typeof ContextModal = styled(ContextModal).attrs({
   flex: 1;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   min-height: 90px;
   justify-content: flex-end;
 `;
 
-export const BlessCurse: typeof BlessCurseControl = styled(BlessCurseControl)`
+export const BlessCurse = styled(BlessCurseControl)`
   padding-top: ${size.gap.small}px;
 `;
 
@@ -55,24 +55,24 @@ export const List: typeof FlatList = styled(FlatList).attrs({
   max-height: ${maxHeight}px;
 `;
 
-export const Token: typeof ChaosBagPreviewToken = styled(ChaosBagPreviewToken)`
+export const Token = styled(ChaosBagPreviewToken)`
   
 `;
 
-export const TokenRow: typeof Row = styled(Row)`
+export const TokenRow = styled(Row)`
   justify-items: center;
 `;
 
-export const Title: typeof Text = styled(Text)`
+export const Title = styled(Text)`
   text-align: center;
 `;
 
-export const Hint: typeof TextView = styled(TextView)`
+export const Hint = styled(TextView)`
   text-align: center;
   margin-bottom: ${size.gap.small}px;
 `;
 
-export const RevealButton: typeof Button = styled(Button).attrs({
+export const RevealButton = styled(Button).attrs({
 	textStyle: {
 		fontSize: font.size.small,
 	},

@@ -4,13 +4,13 @@ import { color } from "@shared/config";
 import { Row } from "@shared/ui";
 import styled from "styled-components/native";
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
   justify-content: space-between;
 	align-items: center;
 	padding: 0px;
 `;
 
-export const Button: typeof IconButton = styled(IconButton).attrs({
+export const Button = styled(IconButton).attrs({
 	iconStyle: {
 		color: color.light10,
 		fontSize: 28,
@@ -22,7 +22,7 @@ export const Button: typeof IconButton = styled(IconButton).attrs({
 	align-items: center;
 `;
 
-export const GoHome: typeof Button = styled(Button).attrs({
+export const GoHome = styled(Button).attrs({
 	iconStyle: {
 		color: color.light10,
 		fontSize: 28,

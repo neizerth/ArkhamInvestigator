@@ -9,11 +9,11 @@ import styled from "styled-components/native";
 export const Control: typeof Picker = styled(Picker)`
 `;
 
-export const TokenValue: typeof ChaosTokenValue = styled(ChaosTokenValue)`
+export const TokenValue = styled(ChaosTokenValue)`
 `;
 
-export const AutoFail: typeof Fail = styled(Fail)`
+export const AutoFail = styled(Fail)`
 `;
 
-export const AutoSuccess: typeof Success = styled(Success)`
+export const AutoSuccess = styled(Success)`
 `;

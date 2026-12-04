@@ -4,14 +4,12 @@ import { Outside as BaseOutside, Input as TextInput } from "@shared/ui";
 import { KeyboardAvoidingView, View } from "react-native";
 import styled from "styled-components/native";
 
-export const Card: typeof FactionCardMemo = styled(FactionCardMemo)`
+export const Card = styled(FactionCardMemo)`
   flex: 1;
   z-index: 2;
 `;
 
-export const Container: typeof KeyboardAvoidingView = styled(
-	KeyboardAvoidingView,
-)`
+export const Container = styled(KeyboardAvoidingView)`
   position: absolute;
   left: 0;
   right: 0;
@@ -30,7 +28,7 @@ const getContentPadding = (theme: AppTheme) => {
 	return `${size.gap.xxl}px ${size.gap.default}px`;
 };
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   flex: 1;
   justify-content: center;
   width: 100%;
@@ -40,7 +38,7 @@ export const Content: typeof View = styled(View)`
   padding: ${({ theme }) => getContentPadding(theme)};
 `;
 
-export const CardContent: typeof View = styled(View)`
+export const CardContent = styled(View)`
 
 `;
 
@@ -48,6 +46,6 @@ export const Outside = styled(BaseOutside)`
   z-index: 1;
 `;
 
-export const Input: typeof TextInput = styled(TextInput)`
+export const Input = styled(TextInput)`
 
 `;

@@ -20,7 +20,7 @@ const borderColor: Record<ToastType, string> = {
 	info: color.status.info,
 };
 
-export const Token: typeof ChaosToken = styled(ChaosToken)`
+export const Token = styled(ChaosToken)`
 
 `;
 
@@ -39,19 +39,19 @@ export const Container: FC<ContainerProps> = styled(View)`
   `}
 `;
 
-export const Content: typeof Row = styled(Row)`
+export const Content = styled(Row)`
   flex: 1;
   align-items: center;
   padding: ${size.gap.small}px;
   gap: ${size.gap.default}px;
 `;
 
-export const Body: typeof View = styled(View)`
+export const Body = styled(View)`
   flex: 1;
   justify-content: center;
 `;
 
-export const Images: typeof View = styled(View)`
+export const Images = styled(View)`
   position: relative;
 `;
 
@@ -80,7 +80,7 @@ export const TargetImage: FC<ImageWithFactionProps> = styled(Image)`
   ${factionBorderStyle};
 `;
 
-export const Text: typeof GameText = styled(GameText).attrs({
+export const Text = styled(GameText).attrs({
 	componentStyles: {
 		icon: {
 			top: -2,

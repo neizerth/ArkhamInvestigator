@@ -64,13 +64,11 @@ export const SideGroup: FC<SideStatGroup> = styled(Group)`
   align-items: center;
 `;
 
-export const Clues: typeof InvestigatorClues = styled(InvestigatorClues)`
+export const Clues = styled(InvestigatorClues)`
   
 `;
 
-export const Resources: typeof InvestigatorResources = styled(
-	InvestigatorResources,
-)`
+export const Resources = styled(InvestigatorResources)`
   
 `;
 

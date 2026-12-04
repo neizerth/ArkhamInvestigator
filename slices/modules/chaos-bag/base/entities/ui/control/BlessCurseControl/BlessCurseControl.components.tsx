@@ -2,12 +2,12 @@ import { Row } from "@shared/ui";
 import styled from "styled-components/native";
 import { ChaosTokenDetails } from "../ChaosTokenDetails";
 
-export const Container: typeof Row = styled(Row)`
+export const Container = styled(Row)`
   align-items: center;
   justify-content: center;
 `;
 
-export const Token: typeof ChaosTokenDetails = styled(ChaosTokenDetails).attrs({
+export const Token = styled(ChaosTokenDetails).attrs({
 	inputStyle: {
 		alignItems: "center",
 		justifyContent: "center",

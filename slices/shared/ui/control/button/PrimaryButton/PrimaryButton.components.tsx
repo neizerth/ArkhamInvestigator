@@ -24,7 +24,7 @@ const sizeScale: Record<PrimaryButtonSize, number> = {
 	small: 0.6,
 };
 
-export const Container: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Container = styled(TouchableOpacity)`
   ${({ size = "default" }: BackgroundProps) => css`
     height: ${buttonHeight * sizeScale[size]}px;
   `}

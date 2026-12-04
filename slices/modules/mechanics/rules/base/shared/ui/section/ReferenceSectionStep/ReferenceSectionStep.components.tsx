@@ -10,18 +10,18 @@ import styled, { css } from "styled-components/native";
 import { sectionContentFontSize } from "../../../config";
 import { ReferenceSectionBackground } from "../ReferenceSectionBackground";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 	position: relative;
 `;
 
-export const Touchable: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Touchable = styled(TouchableOpacity)`
 	position: relative;
   padding: 7px 12px;
 	z-index: 2;
 	flex: 0;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
 	flex-direction: row;
   justify-content: space-between;
   gap: ${size.gap.default}px;
@@ -29,9 +29,7 @@ export const Content: typeof View = styled(View)`
 	z-index: 2;
 `;
 
-export const Background: typeof ReferenceSectionBackground = styled(
-	ReferenceSectionBackground,
-).attrs({
+export const Background = styled(ReferenceSectionBackground).attrs({
 	offsetX: "2.5%",
 	rectWidth: "95%",
 	height: "100%",
@@ -44,7 +42,7 @@ export const Background: typeof ReferenceSectionBackground = styled(
 	opacity: 0.35;
 `;
 
-export const StepText: typeof GameText = styled(GameText)`
+export const StepText = styled(GameText)`
 	
 `;
 
@@ -70,7 +68,7 @@ export const Text: FC<TextProps> = styled(GameText).attrs(
 	font-size: ${sectionContentFontSize}px;
 `;
 
-export const ToggleIcon: typeof Icon = styled(Icon)`
+export const ToggleIcon = styled(Icon)`
 	font-size: 10px;
 	line-height: 10px;
 	color: ${color.title};

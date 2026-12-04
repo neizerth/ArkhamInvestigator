@@ -4,23 +4,23 @@ import { StoreCheckbox } from "@widgets/control/store-checkbox";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
 `;
 
-export const Section: typeof BaseSection = styled(BaseSection).attrs({
+export const Section = styled(BaseSection).attrs({
 	bodyStyle: {
 		gap: size.gap.default,
 	},
 })`
 `;
 
-export const Row: typeof BaseRow = styled(BaseRow)`
+export const Row = styled(BaseRow)`
   flex-direction: row;
   align-items: center;
 	justify-content: stretch;
 `;
 
-export const Checkbox: typeof StoreCheckbox = styled(StoreCheckbox).attrs({
+export const Checkbox = styled(StoreCheckbox).attrs({
 	contentContainerStyle: {
 		flex: 1,
 	},

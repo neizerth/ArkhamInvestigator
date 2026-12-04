@@ -1,5 +1,5 @@
 import styled from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   
 `;

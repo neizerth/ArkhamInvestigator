@@ -4,18 +4,18 @@ import { StoreCheckbox } from "@widgets/control/store-checkbox";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   gap: ${size.gap.default}px;
   padding: ${size.gap.default}px;
 `;
 
-export const CodeInput: typeof Input = styled(Input).attrs({
+export const CodeInput = styled(Input).attrs({
 	autoCapitalize: "none",
 })`
   
 `;
 
-export const Action: typeof Button = styled(Button)`
+export const Action = styled(Button)`
   background-color: ${color.dark20};
   border: 2px solid ${color.dark20};
   ${({ disabled }: ButtonProps) =>
@@ -25,6 +25,6 @@ export const Action: typeof Button = styled(Button)`
   `}
 `;
 
-export const Checkbox: typeof StoreCheckbox = styled(StoreCheckbox)`
+export const Checkbox = styled(StoreCheckbox)`
   flex: 1;
 `;

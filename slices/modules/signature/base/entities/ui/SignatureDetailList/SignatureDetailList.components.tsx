@@ -7,11 +7,11 @@ import type { FC } from "react";
 import { type TextProps, View } from "react-native";
 import styled, { css } from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   gap: ${size.gap.default}px;
 `;
 
-export const Item: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Item = styled(TouchableOpacity)`
   flex-direction: row;
   gap: ${size.gap.default}px;
 
@@ -19,7 +19,7 @@ export const Item: typeof TouchableOpacity = styled(TouchableOpacity)`
   align-items: center;
 `;
 
-export const Control: typeof Radio = styled(Radio)`
+export const Control = styled(Radio)`
 
 `;
 
@@ -35,7 +35,7 @@ const selectedProps = css<ContentProps>`
   `}
 `;
 
-export const IconContainer: typeof View = styled(View)`
+export const IconContainer = styled(View)`
   width: 30px;
   justify-content: center;
   align-items: center;

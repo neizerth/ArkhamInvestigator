@@ -12,13 +12,13 @@ import { Row, TextView } from "@shared/ui";
 import { SkillCheckExpressionDisplay } from "@widgets/game/skill-check";
 import styled from "styled-components/native";
 
-export const Item: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Item = styled(TouchableOpacity)`
   align-items: center;
 	flex-direction: row;
 	padding: ${size.gap.small}px;
 `;
 
-export const ItemContent: typeof Row = styled(Row)`
+export const ItemContent = styled(Row)`
   align-items: center;
 	gap: 2px;
 `;
@@ -73,8 +73,6 @@ export const Text = withLocale({
 	style: textStyle,
 });
 
-export const Expression: typeof SkillCheckExpressionDisplay = styled(
-	SkillCheckExpressionDisplay,
-)`
+export const Expression = styled(SkillCheckExpressionDisplay)`
   
 `;

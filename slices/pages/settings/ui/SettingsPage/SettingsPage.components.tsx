@@ -14,63 +14,57 @@ import styled from "styled-components/native";
 import { PickerSettings } from "../PickerSettings";
 import { SoundSettings } from "../SoundSettings";
 
-export const Page: typeof BasePage = styled(BasePage)`
+export const Page = styled(BasePage)`
 `;
 
-export const Section: typeof BaseSection = styled(BaseSection).attrs(
-	({ theme }) => ({
-		bodyStyle: {
-			gap: theme.size.gap.default,
-		},
-	}),
-)`
+export const Section = styled(BaseSection).attrs(({ theme }) => ({
+	bodyStyle: {
+		gap: theme.size.gap.default,
+	},
+}))`
 `;
 
-export const Button: typeof BaseButton = styled(BaseButton).attrs(
-	({ theme }) => ({
-		textStyle: {
-			fontSize: theme.font.size.default,
-		},
-	}),
-)`
+export const Button = styled(BaseButton).attrs(({ theme }) => ({
+	textStyle: {
+		fontSize: theme.font.size.default,
+	},
+}))`
 	flex: 1;
 `;
 
-export const BarButton: typeof TopBarButton = styled(TopBarButton).attrs(
-	({ theme }) => ({
-		iconStyle: {
-			fontSize: 18,
-			lineHeight: 18,
-			color: theme.color.light10,
-		},
-	}),
-)`
+export const BarButton = styled(TopBarButton).attrs(({ theme }) => ({
+	iconStyle: {
+		fontSize: 18,
+		lineHeight: 18,
+		color: theme.color.light10,
+	},
+}))`
   align-items: flex-end;
 `;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   background-color: ${({ theme }) => theme.color.dark40};
   flex: 1;
   align-items: center;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   gap: ${({ theme }) => theme.size.gap.large}px;
 `;
 
-export const Rule: typeof View = styled(View)`
+export const Rule = styled(View)`
 	flex: 1;
 	height: 1px;
 	background-color: ${({ theme }) => theme.color.dark30};
 `;
 
-export const Row: typeof BaseRow = styled(BaseRow)`
+export const Row = styled(BaseRow)`
   flex-direction: row;
   align-items: center;
 	justify-content: stretch;
 `;
 
-export const Label: typeof TextView = styled(TextView).attrs({
+export const Label = styled(TextView).attrs({
 	contentContainerStyle: {
 		minWidth: 80,
 	},
@@ -87,7 +81,7 @@ export const Select: typeof StoreSelect = styled(StoreSelect).attrs({
 
 `;
 
-export const Checkbox: typeof StoreCheckbox = styled(StoreCheckbox).attrs({
+export const Checkbox = styled(StoreCheckbox).attrs({
 	contentContainerStyle: {
 		flex: 1,
 	},
@@ -96,15 +90,15 @@ export const Checkbox: typeof StoreCheckbox = styled(StoreCheckbox).attrs({
   justify-content: flex-end;
 `;
 
-export const Picker: typeof PickerSettings = styled(PickerSettings)`
+export const Picker = styled(PickerSettings)`
   flex: 1;
 `;
 
-export const Sound: typeof SoundSettings = styled(SoundSettings)`
+export const Sound = styled(SoundSettings)`
   flex: 1;
 `;
 
-export const PageContent: typeof ScrollView = styled(ScrollView)`
+export const PageContent = styled(ScrollView)`
   flex: 1;
   padding: ${({ theme }) =>
 		`0px ${theme.size.gap.medium}px ${theme.navbarHeight}px ${theme.size.gap.medium}px`};

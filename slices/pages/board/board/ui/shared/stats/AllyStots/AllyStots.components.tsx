@@ -14,18 +14,18 @@ export const BaseContainer = withStat(AllyStatBackground, {
 	ratio: gameAssets.ally.ratio,
 });
 
-export const Content: typeof BaseContainer = styled(BaseContainer)`
+export const Content = styled(BaseContainer)`
 	top: 2px;
 `;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 	min-width: ${assetsSize.ally}px;
 	align-items: center;
 
 `;
 
-export const Value: typeof UI.Value = styled(UI.Value)`
+export const Value = styled(UI.Value)`
   color: ${color.ally};
 `;
 
@@ -48,7 +48,7 @@ export const BaseAllySlots: FC<DefinedBaseStatPickerProps> = styled(
 })`
 `;
 
-export const Picker: typeof StatPicker = styled(StatPicker).attrs({
+export const Picker = styled(StatPicker).attrs({
 	valueStyle: {
 		color: color.ally,
 	},

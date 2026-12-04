@@ -5,7 +5,7 @@ import { View } from "react-native";
 
 import styled, { css } from "styled-components/native";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   justify-content: flex-end;
   filter: drop-shadow(0 0 5px rgb(0, 0, 0, 1));
   ${({ theme: { size, color, navbarHeight, statusBarHeight } }) => css`
@@ -14,7 +14,7 @@ export const Container: typeof View = styled(View)`
   `}
 `;
 
-export const Header: typeof View = styled(View)`
+export const Header = styled(View)`
   position: relative;
   align-items: center;
   ${({ theme: { color, size } }) => css`
@@ -24,19 +24,19 @@ export const Header: typeof View = styled(View)`
   `}
 `;
 
-export const Title: typeof Text = styled(Text)`
+export const Title = styled(Text)`
   font-family: ${({ theme }) => theme.fontFamily.Alegreya.medium};
   color: ${({ theme }) => theme.color.text};
 `;
 
-export const Content: typeof ScrollView = styled(ScrollView).attrs({
+export const Content = styled(ScrollView).attrs({
 	contentContainerStyle: {
 		minHeight: 100,
 	},
 })`
 `;
 
-export const Body: typeof View = styled(View)`
+export const Body = styled(View)`
   ${({ theme: { color, size } }) => css`
     background-color: ${color.dark20};
     border-radius: 0 0 ${size.borderRadius.default}px ${size.borderRadius.default}px;
@@ -53,25 +53,25 @@ const buttonStyle = css`
   align-items: center;
 `;
 
-export const Close: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Close = styled(TouchableOpacity)`
   ${buttonStyle};
   right: 0;
 `;
 
-export const Action: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Action = styled(TouchableOpacity)`
   padding: 0px 7px;
   justify-content: center;
   align-items: center;
 `;
 
-export const Actions: typeof Row = styled(Row)`
+export const Actions = styled(Row)`
   position: absolute;
   top: 0;
   bottom: 0;
   left: 3px;
 `;
 
-export const ActionIcon: typeof Icon = styled(Icon)`
+export const ActionIcon = styled(Icon)`
   color: ${({ theme }) => theme.color.dark10};
   font-size: 16px;
 `;

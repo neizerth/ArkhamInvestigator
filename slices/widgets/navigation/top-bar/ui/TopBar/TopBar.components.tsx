@@ -3,7 +3,7 @@ import styled, { css } from "styled-components/native";
 import { TopBarButton } from "../TopBarButton";
 import { TopBarTitle } from "../TopBarTitle";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   ${({ theme: { size, safeAreaInsets } }) => css`
   flex-direction: row;
   align-items: center;
@@ -11,16 +11,16 @@ export const Container: typeof View = styled(View)`
   gap: ${size.gap.default}px;
 `}`;
 
-export const Placeholder: typeof View = styled(View)`
+export const Placeholder = styled(View)`
   width: 48px;
 `;
 
-export const Title: typeof TopBarTitle = styled(TopBarTitle)`
+export const Title = styled(TopBarTitle)`
   align-items: center;
   justify-content: center;
 `;
 
-export const Back: typeof TopBarButton = styled(TopBarButton)`
+export const Back = styled(TopBarButton)`
   align-items: flex-start;
   justify-content: center;
 `;

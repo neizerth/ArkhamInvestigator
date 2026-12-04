@@ -22,37 +22,37 @@ export const Background: FC<ImageBackgroundProps> = styled(
   `}
 `;
 
-export const Title: typeof Row = styled(Row)`
+export const Title = styled(Row)`
   display: inline-flex;
   position: relative;
   align-items: center;
   justify-content: center;
 `;
 
-export const Id: typeof UnscaledText = styled(UnscaledText)`
+export const Id = styled(UnscaledText)`
   font-family: ${Arkhamic.regular};
   padding-top: 1%;
 `;
 
-export const TitleText: typeof UnscaledText = styled(UnscaledText)`
+export const TitleText = styled(UnscaledText)`
   
 `;
 
 export const Unique = withIcon("unique");
 
-export const Subtitle: typeof View = styled(View)`
+export const Subtitle = styled(View)`
   align-items: center;
 `;
 
-export const SubtitleText: typeof UnscaledText = styled(UnscaledText)`
+export const SubtitleText = styled(UnscaledText)`
   
 `;
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
 `;
 
-export const Content: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const Content = styled(TouchableOpacity)`
   position: relative;
   z-index: 1;
 `;
@@ -76,7 +76,7 @@ type LeftProps = TouchableOpacityProps & {
 	compact?: boolean;
 };
 
-export const Activation: typeof Pressable = styled(Pressable)`
+export const Activation = styled(Pressable)`
   left: 0;
   top: 0;
   position: absolute;
@@ -96,22 +96,22 @@ export const Left: FC<LeftProps> = styled(TouchableOpacity)`
   `}
 `;
 
-export const Right: typeof Left = styled(Left)`
+export const Right = styled(Left)`
   ${({ compact }: LeftProps) => css`
     align-items: ${compact ? "flex-start" : "center"};
   `}
 `;
 
-export const RightArrow: typeof View = styled(View)`
+export const RightArrow = styled(View)`
   transform: rotate(180deg);
 `;
 
-export const TitleContainer: typeof Row = styled(Row)`
+export const TitleContainer = styled(Row)`
   align-items: center;
   justify-content: center;
 `;
 
-export const TitleContent: typeof TouchableOpacity = styled(TouchableOpacity)`
+export const TitleContent = styled(TouchableOpacity)`
   display: inline-flex;
   flex-direction: row;
   justify-content: center;

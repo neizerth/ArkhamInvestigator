@@ -8,7 +8,7 @@ import { DifficultyTokens } from "@widgets/control/reference-select/ui/Reference
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Container: typeof ContextModal = styled(ContextModal).attrs({
+export const Container = styled(ContextModal).attrs({
 	contentStyle: {
 		backgroundColor: color.dark30,
 		paddingRight: size.gap.small,
@@ -19,35 +19,33 @@ export const Container: typeof ContextModal = styled(ContextModal).attrs({
   justify-content: flex-start;
 `;
 
-export const Select: typeof ScenarioDifficultySelect = styled(
-	ScenarioDifficultySelect,
-)`
+export const Select = styled(ScenarioDifficultySelect)`
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   gap: ${size.gap.default}px
 `;
 
-export const Preview: typeof DifficultyTokens = styled(DifficultyTokens)`
+export const Preview = styled(DifficultyTokens)`
 `;
 
-export const Token: typeof ChaosToken = styled(ChaosToken)`
+export const Token = styled(ChaosToken)`
   
 `;
 
-export const Actions: typeof Row = styled(Row)`
+export const Actions = styled(Row)`
   gap: ${size.gap.default}px
 `;
 
-export const Action: typeof Button = styled(Button)`
+export const Action = styled(Button)`
   flex: 1;
 `;
 
-export const Cancel: typeof Action = styled(Action)`
+export const Cancel = styled(Action)`
   background-color: ${color.dark20};
 `;
 
-export const Ok: typeof Action = styled(Action).attrs({
+export const Ok = styled(Action).attrs({
 	textStyle: {
 		color: color.text,
 	},

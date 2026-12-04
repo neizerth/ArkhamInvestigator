@@ -8,7 +8,7 @@ export const ValuePicker: typeof Picker = styled(Picker).attrs({
   
 `;
 
-export const SkillValueItem: typeof Value = styled(Value)`
+export const SkillValueItem = styled(Value)`
   font-size: 50px;
   width: 60px;
   text-align: right;

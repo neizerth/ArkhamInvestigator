@@ -16,7 +16,7 @@ const iconStyle: TextStyle = {
 	color: color.light10,
 };
 
-export const Action: typeof Button = styled(Button).attrs({
+export const Action = styled(Button).attrs({
 	iconStyle,
 })`
   position: absolute;
@@ -28,14 +28,14 @@ export const Action: typeof Button = styled(Button).attrs({
   align-items: center;
 `;
 
-export const Remove: typeof Action = styled(Action)`
+export const Remove = styled(Action)`
   background-color: ${color.doom.dark};
   bottom: -5px;
   left: 50%;
   transform: translateX(-14px);
 `;
 
-export const Reveal: typeof Action = styled(Action).attrs({
+export const Reveal = styled(Action).attrs({
 	iconStyle: {
 		...iconStyle,
 		color: color.dark40,
@@ -46,7 +46,7 @@ export const Reveal: typeof Action = styled(Action).attrs({
   top: 0px;
 `;
 
-export const Close: typeof Action = styled(Action).attrs({
+export const Close = styled(Action).attrs({
 	iconStyle: {
 		...iconStyle,
 		color: color.dark10,
@@ -59,7 +59,7 @@ export const Close: typeof Action = styled(Action).attrs({
   top: 0px;
 `;
 
-export const Resolve: typeof Action = styled(Action).attrs({
+export const Resolve = styled(Action).attrs({
 	iconStyle: {
 		...iconStyle,
 		color: color.light10,

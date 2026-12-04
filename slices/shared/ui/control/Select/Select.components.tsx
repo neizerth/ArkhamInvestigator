@@ -5,13 +5,13 @@ import { color, font, size } from "../../../config";
 import { Text, TextView } from "../../content";
 import { Dropdown } from "../Dropdown";
 
-export const Container: typeof View = styled(View)`
+export const Container = styled(View)`
   position: relative;
   border-radius: ${size.borderRadius.default}px;
   gap: ${size.gap.default}px;
 `;
 
-export const Group: typeof View = styled(View)`
+export const Group = styled(View)`
 `;
 
 export const Select: typeof Dropdown = styled(Dropdown).attrs({
@@ -28,7 +28,7 @@ export const Select: typeof Dropdown = styled(Dropdown).attrs({
   position: relative;
 `;
 
-export const Label: typeof Text = styled(Text)`
+export const Label = styled(Text)`
   font-family: ${Alegreya.italic};
   position: absolute;
   z-index: 1;
@@ -37,7 +37,7 @@ export const Label: typeof Text = styled(Text)`
   font-size: ${font.size.small}px;
 `;
 
-export const Hint: typeof TextView = styled(TextView)`
+export const Hint = styled(TextView)`
   font-family: ${Alegreya.italic};
   color: ${color.gray20};
 `;

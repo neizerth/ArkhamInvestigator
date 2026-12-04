@@ -3,7 +3,7 @@ import { LoadScreenMemo as LoadScreen, Text } from "@shared/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
 
-export const Loader: typeof LoadScreen = styled(LoadScreen)`
+export const Loader = styled(LoadScreen)`
   position: absolute;
   left: 0;
   right: 0;
@@ -13,12 +13,12 @@ export const Loader: typeof LoadScreen = styled(LoadScreen)`
   background-color: black;
 `;
 
-export const Content: typeof View = styled(View)`
+export const Content = styled(View)`
   position: relative;
   width: 100%;
 `;
 
-export const LoadingText: typeof Text = styled(Text)`
+export const LoadingText = styled(Text)`
   position: absolute;
   top: 0;
   left: 0;
