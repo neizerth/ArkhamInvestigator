@@ -12,19 +12,21 @@ import { chaosTokenListData } from "./data";
 
 const ITEM_HEIGHT = 58;
 
-export const ChaosTokenList = ({ ...props }: ChaosTokenListProps) => {
+export const ChaosTokenList = (props: ChaosTokenListProps) => {
+	const isLandscape = Boolean(props.horizontal);
+
 	const ref = useRef<FlatList>(null);
 	const renderItem = useCallback(
 		({ item }: ListRenderItemInfo<ChaosTokenListItem>) => {
 			const { type } = item;
 
 			if (type === "blessCurse") {
-				return <C.BlessCurse />;
+				return <C.BlessCurse vertical={isLandscape} />;
 			}
 
-			return <C.Item type={item.value} preview />;
+			return <C.Item type={item.value} vertical={isLandscape} preview />;
 		},
-		[],
+		[isLandscape],
 	);
 
 	const scrollToTop = useScrollToIndex({

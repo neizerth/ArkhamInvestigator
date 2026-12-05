@@ -8,13 +8,16 @@ export type ChaosTokenInputProps = NumericControlProps & {
 	onPress?: () => void;
 	showValue?: boolean;
 	sealedCount?: number;
+	vertical?: boolean;
 };
 
 export const ChaosTokenInput = ({
 	type,
 	showValue,
+	children,
 	...props
 }: ChaosTokenInputProps) => {
+	const { vertical } = props;
 	const {
 		value = 0,
 		onIncrement,
@@ -26,7 +29,7 @@ export const ChaosTokenInput = ({
 
 	return (
 		<C.Control {...props}>
-			<C.Content>
+			<C.Content vertical={vertical}>
 				{showValue && <C.Value value={value} />}
 				<C.TokenButton
 					onPress={onPress}
@@ -34,6 +37,7 @@ export const ChaosTokenInput = ({
 					activeOpacity={0.8}
 				>
 					<C.Token type={type} sealedCount={sealedCount} />
+					{children}
 				</C.TokenButton>
 			</C.Content>
 		</C.Control>

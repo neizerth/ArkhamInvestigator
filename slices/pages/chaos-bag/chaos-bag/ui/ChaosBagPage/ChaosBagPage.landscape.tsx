@@ -4,7 +4,7 @@ import { useGoBack, usePage } from "@modules/core/router/shared/lib";
 import { selectReferenceCard, selectStory } from "@modules/stories/shared/lib";
 import { routes } from "@shared/config";
 import { truncate, useAppDispatch, useAppSelector } from "@shared/lib";
-import { Delay, SafeContent } from "@shared/ui";
+import { Delay } from "@shared/ui";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { ChaosBagPageActions as Actions } from "../ChaosBagPageActions";
@@ -15,6 +15,7 @@ export const ChaosBagPageLandscape = () => {
 	const story = useAppSelector(selectStory);
 	const referenceCard = useAppSelector(selectReferenceCard);
 	const _count = useAppSelector(selectChaosTokenCount);
+
 	const goBack = useGoBack();
 	const { t } = useTranslation();
 
@@ -43,9 +44,11 @@ export const ChaosBagPageLandscape = () => {
 					onPress={goToPage(routes.chaosBagReferenceEdit)}
 				/>
 			</C.LandscapeBar>
-			<SafeContent>
-				<Delay />
-			</SafeContent>
+			<C.LandscapeContent>
+				<Delay>
+					<C.Bag horizontal />
+				</Delay>
+			</C.LandscapeContent>
 		</C.LandscapeContainer>
 	);
 };

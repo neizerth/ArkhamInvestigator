@@ -25,6 +25,7 @@ export type NumericControlProps = ViewProps & {
 	value?: number;
 	min?: number;
 	max?: number;
+	vertical?: boolean;
 };
 
 const disabledCallback = always(false as const);
@@ -51,40 +52,51 @@ export const NumericControl = ({
 	value,
 	...props
 }: NumericControlProps) => {
+	const { vertical } = props;
 	const { platform } = useTheme();
 	const defaultButtonTextStyle = getDefaultButtonTextStyle(platform.ios);
 	const disableDecrement = typeof value === "number" && value <= min;
 	const disableIncrement = typeof value === "number" && value >= max;
 
+	const incrementButton = (
+		<C.Button
+			onPress={disableIncrement ? disabledCallback : onIncrement}
+			onLongPress={onIncrementLongPress}
+			key="increment"
+			text="+"
+			style={[buttonStyle, incrementStyle, disableIncrement && maxStyle]}
+			textStyle={[
+				defaultButtonTextStyle,
+				textStyle,
+				decrementTextStyle,
+				disableIncrement && disabledTextStyle,
+				disableIncrement && maxTextStyle,
+			]}
+		/>
+	);
+
+	const decrementButton = (
+		<C.Button
+			onPress={disableDecrement ? disabledCallback : onDecrement}
+			onLongPress={onDecrementLongPress}
+			key="decrement"
+			text="–"
+			style={[buttonStyle, decrementStyle, disableDecrement && minStyle]}
+			textStyle={[
+				defaultButtonTextStyle,
+				textStyle,
+				incrementTextStyle,
+				disableDecrement && disabledTextStyle,
+				disableDecrement && minTextStyle,
+			]}
+		/>
+	);
+
 	return (
 		<C.Container {...props}>
-			<C.Button
-				onPress={disableDecrement ? disabledCallback : onDecrement}
-				onLongPress={onDecrementLongPress}
-				text="–"
-				style={[buttonStyle, decrementStyle, disableDecrement && minStyle]}
-				textStyle={[
-					defaultButtonTextStyle,
-					textStyle,
-					incrementTextStyle,
-					disableDecrement && disabledTextStyle,
-					disableDecrement && minTextStyle,
-				]}
-			/>
+			{decrementButton}
 			{children}
-			<C.Button
-				onPress={disableIncrement ? disabledCallback : onIncrement}
-				onLongPress={onIncrementLongPress}
-				text="+"
-				style={[buttonStyle, incrementStyle, disableIncrement && maxStyle]}
-				textStyle={[
-					defaultButtonTextStyle,
-					textStyle,
-					decrementTextStyle,
-					disableIncrement && disabledTextStyle,
-					disableIncrement && maxTextStyle,
-				]}
-			/>
+			{incrementButton}
 		</C.Container>
 	);
 };

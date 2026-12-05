@@ -4,7 +4,9 @@
 		"paths": {
 			"@assets/*": ["../../assets/*"],
 			"@modules/*": ["../../slices/modules/*"],
+			"@shared/*": ["../../slices/shared/*"],
 			"@shared/model": ["../../slices/shared/model"]
 		}
-	}
+	},
+	"include": ["**/*.ts", "**/*.tsx", "../../declarations/**/*.d.ts"]
 }

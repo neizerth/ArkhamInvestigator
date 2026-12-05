@@ -1,11 +1,16 @@
-import styled from "styled-components/native";
+import styled, { css } from "styled-components/native";
 import { color, size } from "../../../config";
 import { Row } from "../../grid";
 import { Button as BaseButton } from "../button/Button";
 
-export const Container = styled(Row)`
+export const Container = styled(Row)<{ vertical?: boolean }>`
   align-items: center;
   gap: ${size.gap.small}px;
+  ${({ vertical }) =>
+		vertical &&
+		css`
+    flex-direction: column;
+  `}
 `;
 
 export const Button = styled(BaseButton)`

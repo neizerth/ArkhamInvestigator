@@ -7,6 +7,7 @@ import { Checkbox as BaseCheckbox, Button, Row } from "@shared/ui";
 import { ScrollView } from "@shared/ui";
 import { Dimensions, View } from "react-native";
 
+import type { AppTheme } from "@shared/model";
 import styled, { css } from "styled-components/native";
 import { StoreCheckbox } from "../../../store-checkbox";
 import { ReferenceCardSelect } from "../ReferenceCardSelect";
@@ -28,16 +29,26 @@ export const Header = styled(View)`
 		theme.orientation.landscape &&
 		css`
     flex-direction: row;
+    justify-content: flex-end;
     gap: ${theme.size.gap.default}px;
   `}
 `;
+
+const getScrollAreaMaxHeight = ({ theme }: { theme: AppTheme }) => {
+	const { orientation, safeAreaInsets } = theme;
+
+	const subtractHeight = orientation.landscape
+		? 200 - safeAreaInsets.bottom
+		: 290;
+	return screen.height - subtractHeight;
+};
 
 export const ScrollArea = styled(ScrollView).attrs(({ theme }) => ({
 	contentContainerStyle: {
 		gap: theme.size.gap.default,
 	},
 }))`
-  max-height: ${screen.height - 290}px;
+  max-height: ${getScrollAreaMaxHeight}px;
 `;
 
 export const Content = styled(View)`
