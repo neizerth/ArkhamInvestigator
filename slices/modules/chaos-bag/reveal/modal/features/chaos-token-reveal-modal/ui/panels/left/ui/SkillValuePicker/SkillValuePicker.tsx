@@ -16,7 +16,9 @@ import { color } from "@shared/config";
 import type { InvestigatorBoardNumericStat } from "@shared/model";
 import * as C from "./SkillValuePicker.components";
 
-export type SkillValuePickerProps = ViewProps;
+export type SkillValuePickerProps = ViewProps & {
+	gap?: number;
+};
 
 const colors: Partial<
 	Record<

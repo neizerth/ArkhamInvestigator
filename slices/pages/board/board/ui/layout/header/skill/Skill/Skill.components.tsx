@@ -58,7 +58,8 @@ export const Picker: typeof BasePicker = styled(BasePicker).attrs({
 	contentContainerStyle: {
 		justifyContent: "center",
 	},
-})`
+	// Picker forwards this to the list, but its public props omit it.
+} as Record<string, unknown>)`
   
   `;
 

@@ -10,7 +10,8 @@
 		"ignore": [
 			"**/android/.cxx/**",
 			"**/android/build/**",
-			"**/ios/build/**"
+			"**/ios/build/**",
+			"jest-env.d.ts"
 		]
 	},
 	"formatter": {
