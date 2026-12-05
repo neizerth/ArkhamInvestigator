@@ -38,7 +38,8 @@ function* worker() {
 	const skin: ReturnType<typeof selectCurrentSkin> =
 		yield select(selectCurrentSkin);
 
-	const code = signature.linked_code ?? signature.code;
+	// Reprints keep linked_code of the original card. The list matches group.code.
+	const code = group.code;
 	const signatureGroupId = group.id;
 
 	const selection: SelectedSignature = {
