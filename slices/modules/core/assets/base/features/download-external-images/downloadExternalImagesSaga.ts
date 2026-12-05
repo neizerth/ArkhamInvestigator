@@ -12,22 +12,14 @@ import {
 	externalImagesArchiveDiskPath,
 	externalImagesDiskPath,
 	externalImagesFilename,
-	externalImagesUrl,
 } from "../../shared/config";
 import {
 	selectExternalImagesLoaded,
 	setExternalAssetsDownloadedAt,
+	setExternalImagesLoadSettled,
 	setExternalImagesLoaded,
 	setExternalImagesReady,
 } from "../../shared/lib";
-
-const downloadComplete = (action: unknown) => {
-	if (!assetDownloadEnd.match(action)) {
-		return false;
-	}
-
-	return action.payload.url === externalImagesUrl;
-};
 
 const matchUnzipComplete = (action: unknown) => {
 	if (!unzipComplete.match(action)) {
@@ -37,7 +29,17 @@ const matchUnzipComplete = (action: unknown) => {
 	return action.payload.src === externalImagesArchiveDiskPath;
 };
 
-function* worker({ payload }: ReturnType<typeof appUpdatesChecked>) {
+function* worker({ payload }: ReturnType<typeof appUpdatesChecked>): Generator {
+	try {
+		yield* downloadExternalImages(payload);
+	} finally {
+		yield put(setExternalImagesLoadSettled(true));
+	}
+}
+
+function* downloadExternalImages(
+	payload: ReturnType<typeof appUpdatesChecked>["payload"],
+): Generator {
 	const loaded: ReturnType<typeof selectExternalImagesLoaded> = yield select(
 		selectExternalImagesLoaded,
 	);
@@ -49,6 +51,14 @@ function* worker({ payload }: ReturnType<typeof appUpdatesChecked>) {
 	if (loaded || !archiveUrl) {
 		return;
 	}
+
+	const downloadComplete = (action: unknown) => {
+		if (!assetDownloadEnd.match(action)) {
+			return false;
+		}
+
+		return action.payload.url === archiveUrl;
+	};
 
 	const asset = payload.assets.find(propEq(externalImagesFilename, "filename"));
 

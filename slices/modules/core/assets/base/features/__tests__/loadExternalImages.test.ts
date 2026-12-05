@@ -50,9 +50,16 @@ const setup = () => {
 	tester.run(downloadExternalImagesSaga);
 
 	const flags = () => {
-		const { externalImagesLoaded, externalImagesReady } =
-			tester.getState().assets;
-		return { externalImagesLoaded, externalImagesReady };
+		const {
+			externalImagesLoaded,
+			externalImagesReady,
+			externalImagesLoadSettled,
+		} = tester.getState().assets;
+		return {
+			externalImagesLoaded,
+			externalImagesReady,
+			externalImagesLoadSettled,
+		};
 	};
 	const downloads = () =>
 		tester
@@ -84,6 +91,7 @@ describe("downloadExternalImages", () => {
 		expect(flags()).toEqual({
 			externalImagesLoaded: true,
 			externalImagesReady: true,
+			externalImagesLoadSettled: true,
 		});
 	});
 
@@ -98,7 +106,7 @@ describe("downloadExternalImages", () => {
 	});
 
 	it("does not download again when the archive is already on disk", async () => {
-		const { tester, downloads } = setup();
+		const { tester, downloads, flags } = setup();
 		tester.dispatch(setExternalImagesLoaded(true));
 
 		tester.dispatch(appUpdatesChecked(buildInfo));
@@ -106,16 +114,18 @@ describe("downloadExternalImages", () => {
 
 		expect(downloads()).toEqual([]);
 		expect(tester.ofType(unzip.type)).toHaveLength(0);
+		expect(flags().externalImagesLoadSettled).toBe(true);
 	});
 
 	it("does nothing when artworks are disabled", async () => {
 		mockArchiveUrl.value = undefined as unknown as string;
-		const { tester, downloads } = setup();
+		const { tester, downloads, flags } = setup();
 
 		tester.dispatch(appUpdatesChecked(buildInfo));
 		await jest.advanceTimersByTimeAsync(0);
 
 		expect(downloads()).toEqual([]);
 		expect(tester.ofType(unzip.type)).toHaveLength(0);
+		expect(flags().externalImagesLoadSettled).toBe(true);
 	});
 });

@@ -13,6 +13,7 @@ export type AssetsState = {
 	assetImagesLoaded: boolean;
 	externalImagesLoaded: boolean;
 	externalImagesReady: boolean;
+	externalImagesLoadSettled: boolean;
 	externalAssetsDownloadedAt: string | null;
 	fontsLoaded: boolean;
 	assetsLoaded: boolean;
@@ -23,6 +24,7 @@ const initialState: AssetsState = {
 	assetImagesCount,
 	externalImagesLoaded: false,
 	externalImagesReady: false,
+	externalImagesLoadSettled: false,
 	externalAssetsDownloadedAt: null,
 	assetImagesLoadedCount: 0,
 	assetImagesLoaded: false,
@@ -52,6 +54,7 @@ export const {
 	initAssetsInternal,
 	setExternalImagesLoaded,
 	setExternalImagesReady,
+	setExternalImagesLoadSettled,
 	setExternalAssetsDownloadedAt,
 	reloadExternalAssets,
 } = assets.actions;
@@ -64,6 +67,7 @@ export const {
 	selectAssetsLoaded,
 	selectExternalImagesLoaded,
 	selectExternalImagesReady,
+	selectExternalImagesLoadSettled,
 	selectAssetInfo,
 	selectExternalAssetsDownloadedAt,
 } = assets.selectors;

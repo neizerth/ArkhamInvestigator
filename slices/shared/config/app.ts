@@ -1,11 +1,16 @@
 import { nativeApplicationVersion, nativeBuildVersion } from "expo-application";
 import Constants from "expo-constants";
 import { Platform } from "react-native";
+import { version as packageVersion } from "../../../package.json";
 import type { AndroidStore } from "../model/app";
 
-export const APP_VERSION = Constants.expoConfig?.version as string;
+const rawScheme = Constants.expoConfig?.scheme;
+const configuredScheme = Array.isArray(rawScheme) ? rawScheme[0] : rawScheme;
 
-export const APP_SCHEME = Constants.expoConfig?.scheme as string;
+// Custom OTA manifests omit extra.expoClient, so expoConfig is null after an update.
+export const APP_VERSION = Constants.expoConfig?.version ?? packageVersion;
+
+export const APP_SCHEME = configuredScheme || "inv";
 
 export const BUILD_VERSION = nativeApplicationVersion;
 

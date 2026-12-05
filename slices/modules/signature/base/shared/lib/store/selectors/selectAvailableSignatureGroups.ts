@@ -9,15 +9,24 @@ export const selectAvailableSignatureGroups = createSelector(
 	(groups) => {
 		return groups.filter(({ signatures }) => {
 			return signatures.every(({ min_version, max_version }) => {
-				if (!min_version && !max_version) {
+				if (!semver.valid(APP_VERSION)) {
 					return true;
 				}
-				if (min_version && !max_version) {
-					return semver.gte(APP_VERSION, min_version);
+				if (
+					min_version &&
+					semver.valid(min_version) &&
+					!semver.gte(APP_VERSION, min_version)
+				) {
+					return false;
 				}
-				if (!min_version && max_version) {
-					return semver.lte(APP_VERSION, max_version);
+				if (
+					max_version &&
+					semver.valid(max_version) &&
+					!semver.lte(APP_VERSION, max_version)
+				) {
+					return false;
 				}
+				return true;
 			});
 		});
 	},
