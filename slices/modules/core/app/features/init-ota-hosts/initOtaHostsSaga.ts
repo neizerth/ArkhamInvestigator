@@ -32,7 +32,9 @@ function* mergeCandidates() {
 }
 
 function* applyHost(url: string, notifyRestart: boolean) {
-	applyOtaUrlOverride(url);
+	if (!applyOtaUrlOverride(url)) {
+		return;
+	}
 	yield put(setOtaActiveUrl(url));
 	if (notifyRestart) {
 		yield put(
