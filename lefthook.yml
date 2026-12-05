@@ -1,16 +1,21 @@
+# VS Code shows hook text as-is and does not render ANSI.
+colors: false
+no_tty: true
+output: false
+
 pre-commit:
   parallel: true
   commands:
     lint:
       files: git diff --name-only --cached
       glob: "*.{js,ts,jsx,tsx}"
-      run: npm run lint
+      run: npm run lint -- --colors=off
     types:
       files: git diff --name-only --cached
       glob: "*.{js,ts,jsx,tsx}"
-      run: npm run ts:check
+      run: npm run ts:check -- --pretty false
 commit-msg:
   parallel: true
   commands:
     commitlint:
-      run: npx commitlint --edit
+      run: npx commitlint --edit --no-color
