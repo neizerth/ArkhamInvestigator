@@ -7,11 +7,12 @@ import {
 	setOtaDownloading,
 } from "../../entities/otaHost";
 import { checkOtaUpdates } from "./checkOtaUpdates";
+import { waitForArtworkPriority } from "./waitForArtworkPriority";
 
 const reloadWithTheme = () =>
 	Updates.reloadAsync({ reloadScreenOptions: otaReloadScreenOptions });
 
-function* worker({ payload }: ReturnType<typeof checkOtaUpdates>) {
+function* worker({ payload }: ReturnType<typeof checkOtaUpdates>): Generator {
 	const notify = payload?.notify ?? false;
 
 	if (!canUseOtaUpdates()) {
@@ -25,6 +26,8 @@ function* worker({ payload }: ReturnType<typeof checkOtaUpdates>) {
 		}
 		return;
 	}
+
+	yield* waitForArtworkPriority();
 
 	try {
 		const check: Awaited<ReturnType<typeof Updates.checkForUpdateAsync>> =

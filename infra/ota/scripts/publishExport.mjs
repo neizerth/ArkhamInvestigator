@@ -3,8 +3,39 @@
  */
 import { createHash, randomUUID } from "node:crypto";
 import { createReadStream, existsSync, promises as fs } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
+
+const require = createRequire(import.meta.url);
+const repoRoot = path.resolve(
+	path.dirname(fileURLToPath(import.meta.url)),
+	"../../..",
+);
+
+/** Public app config. Without extra.expoClient, Constants.expoConfig is null on the OTA launch. */
+function loadExpoClient() {
+	const { getConfig } = require("@expo/config");
+	const { exp } = getConfig(repoRoot, {
+		skipSDKVersionRequirement: true,
+		skipPlugins: true,
+		isPublicConfig: true,
+	});
+	const expoClient = JSON.parse(JSON.stringify(exp));
+	if (
+		typeof expoClient?.version !== "string" ||
+		expoClient.version.length === 0
+	) {
+		throw new Error(
+			"Refusing to publish an OTA without expoClient.version. Constants.expoConfig would be null after install.",
+		);
+	}
+	console.log(
+		`expoClient version=${expoClient.version} scheme=${expoClient.scheme ?? ""}`,
+	);
+	return expoClient;
+}
 
 export function parseArgs(argv = process.argv.slice(2)) {
 	return Object.fromEntries(
@@ -223,6 +254,7 @@ export async function publishExport({
 			channel,
 			originPublish,
 			hermes,
+			expoClient: loadExpoClient(),
 		},
 	};
 

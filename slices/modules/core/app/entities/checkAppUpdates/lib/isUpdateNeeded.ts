@@ -21,7 +21,11 @@ export const isUpdateNeeded = ({
 	}
 	const { version, arkhamCardsUpdates } = info;
 
-	if (semver.lt(mediaVersion, version)) {
+	if (
+		!semver.valid(mediaVersion) ||
+		!semver.valid(version) ||
+		semver.lt(mediaVersion, version)
+	) {
 		return true;
 	}
 
