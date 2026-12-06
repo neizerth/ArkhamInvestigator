@@ -16,7 +16,9 @@ import {
 import type { InvestigatorBoardNumericStat } from "@shared/model";
 import * as C from "./SkillValuePicker.components";
 
-export type SkillValuePickerProps = ViewProps;
+export type SkillValuePickerProps = ViewProps & {
+	gap?: number;
+};
 
 export const SkillValuePicker = (props: SkillValuePickerProps) => {
 	const theme = useTheme();

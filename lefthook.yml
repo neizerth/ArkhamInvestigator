@@ -1,6 +1,7 @@
-# Cursor/VS Code Git UI can't render ANSI spinners — keep hook output plain.
+# VS Code shows hook text as-is and does not render ANSI.
 no_tty: true
 colors: false
+output: false
 
 pre-commit:
   # sequential: check --write rewrites files, types must see the result
@@ -9,14 +10,14 @@ pre-commit:
     check:
       priority: 1
       glob: "*.{js,ts,jsx,tsx}"
-      run: npx @biomejs/biome check --write --no-errors-on-unmatched {staged_files}
+      run: npx @biomejs/biome check --write --colors=off --no-errors-on-unmatched {staged_files}
       stage_fixed: true
     types:
       priority: 2
       glob: "*.{ts,tsx}"
-      run: npm run ts:check
+      run: npm run ts:check -- --pretty false
 commit-msg:
   parallel: true
   commands:
     commitlint:
-      run: npx commitlint --edit
+      run: npx commitlint --edit --no-color

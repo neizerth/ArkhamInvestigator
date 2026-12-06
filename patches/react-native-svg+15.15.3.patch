@@ -1,0 +1,18 @@
+diff --git a/node_modules/react-native-svg/android/src/main/java/com/horcrux/svg/RenderableView.java b/node_modules/react-native-svg/android/src/main/java/com/horcrux/svg/RenderableView.java
+--- a/node_modules/react-native-svg/android/src/main/java/com/horcrux/svg/RenderableView.java
++++ b/node_modules/react-native-svg/android/src/main/java/com/horcrux/svg/RenderableView.java
+@@ -149,8 +149,13 @@
+     if (this.mCaller != null) {
+       return this.mCaller.getCurrentColor();
+     }
++    // DefsView and other definition nodes are VirtualView but not RenderableView.
++    // Casting them crashes Android when currentColor is used inside <Defs>.
+     ViewParent parent = this.getParent();
+-    if (parent instanceof VirtualView) {
++    while (parent instanceof VirtualView && !(parent instanceof RenderableView)) {
++      parent = parent.getParent();
++    }
++    if (parent instanceof RenderableView) {
+       return ((RenderableView) parent).getCurrentColor();
+     } else if (parent instanceof SvgView) {
+       return ((SvgView) parent).mCurrentColor;
