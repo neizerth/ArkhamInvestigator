@@ -1,20 +1,28 @@
 import { FlatList } from "react-native-gesture-handler";
-import styled from "styled-components/native";
+import styled, { css } from "styled-components/native";
 import { BlessCurseControl } from "../BlessCurseControl";
 import { ChaosTokenDetails } from "../ChaosTokenDetails";
 
+type WithVertical = { vertical?: boolean };
+
 export const Container: typeof FlatList = styled(FlatList)`
-  
+`;
+
+const itemStyle = css<WithVertical>`
+  ${({ vertical }) =>
+		!vertical &&
+		css`
+		  border-top-width: 1px;
+      border-top-color: ${({ theme }) => theme.color.dark20};
+	`}
 `;
 
 export const Item = styled(ChaosTokenDetails)`
-  border-top-width: 1px;
-  border-top-color: ${({ theme }) => theme.color.dark20};
+  ${itemStyle};
 `;
 
 export const BlessCurse = styled(BlessCurseControl)`
-	border-top-width: 1px;
-  border-top-color: ${({ theme }) => theme.color.dark20};
+  ${itemStyle};
 `;
 
 export const Token = styled(ChaosTokenDetails).attrs({

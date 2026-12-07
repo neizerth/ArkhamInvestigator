@@ -1,7 +1,8 @@
 import { FactionCardMemo as FactionCard } from "@modules/faction/shared/ui";
+import type { AppTheme } from "@shared/model";
 import { Outside as BaseOutside } from "@shared/ui";
 import { ActivityIndicator, View } from "react-native";
-import styled, { css } from "styled-components/native";
+import styled from "styled-components/native";
 
 export const Outside = styled(BaseOutside)`
   z-index: 1;
@@ -14,16 +15,23 @@ export const Container = styled(View)`
   background: rgba(0, 0, 0, 0.5);
 `;
 
+export const getContentPadding = ({ theme }: { theme: AppTheme }) => {
+	const { size, statusBarHeight, orientation, safeAreaInsets } = theme;
+	if (orientation.landscape) {
+		return `0px ${safeAreaInsets.right}px 0px ${safeAreaInsets.left}px`;
+	}
+	return `${statusBarHeight + size.gap.default}px ${size.gap.default}px 50px`;
+};
+
 export const Content = styled(View)`
-  ${({ theme: { size, statusBarHeight } }) => css`
   flex: 1;
   position: relative;
   z-index: 2;
   justify-content: center;
   width: 100%;
   max-width: 500px;
-  padding: ${statusBarHeight + size.gap.default}px ${size.gap.default}px 50px;
-`}`;
+  padding: ${getContentPadding};
+`;
 
 export const Sections = styled(View)`
     gap: ${({ theme }) => theme.size.gap.default}px;

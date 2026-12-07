@@ -8,9 +8,9 @@ export type BlessCurseControlProps = ViewProps & {
 
 export const BlessCurseControl = ({
 	incrementLongPressEnabled = false,
-	vertical,
 	...props
 }: BlessCurseControlProps) => {
+	const { vertical } = props;
 	return (
 		<C.Container {...props}>
 			<C.Token

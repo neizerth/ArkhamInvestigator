@@ -44,6 +44,7 @@ export const color = {
 	dark10: "#656C6F",
 	dark15: "#4F5A60",
 	dark20: "#475259",
+	dark25: "#3B474F",
 	dark30: "#24303C",
 	dark40: "#171e26",
 

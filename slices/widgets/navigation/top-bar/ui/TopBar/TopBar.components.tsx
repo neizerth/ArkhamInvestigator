@@ -16,6 +16,7 @@ export const Placeholder = styled(View)`
 `;
 
 export const Title = styled(TopBarTitle)`
+  flex: 1;
   align-items: center;
   justify-content: center;
 `;

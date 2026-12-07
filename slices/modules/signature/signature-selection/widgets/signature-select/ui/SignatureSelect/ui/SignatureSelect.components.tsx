@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
-import { FactionSelect as BaseFactionSelect } from "../FactionSelect";
-import { SignatureSelectFooter } from "../SignatureSelectFooter";
+import { FactionSelect as BaseFactionSelect } from "../../FactionSelect";
+import { SignatureSelectFooter } from "../../SignatureSelectFooter";
 
 import { SignatureList } from "@modules/signature/base/entities/ui";
 import { SignaturePreviewList } from "@modules/signature/base/features/base/ui";

@@ -11,11 +11,9 @@ import { useAppDispatch, useAppSelector } from "@shared/lib/hooks";
 import type { InvestigatorSignatureGroup } from "arkham-investigator-data";
 import { useCallback } from "react";
 import { GestureDetector } from "react-native-gesture-handler";
-import { FACTION_SELECT_ITEM_SIZE } from "../../config";
+import { FACTION_SELECT_ITEM_SIZE } from "../../../config";
+import { useData, useFactionSwipes, useImageSize } from "../lib";
 import * as C from "./SignatureSelect.components";
-import { useData } from "./useData";
-import { useFactionSwipes } from "./useFactionSwipes";
-import { useImageSize } from "./useImageSize";
 
 export const SignatureSelect = () => {
 	const dispatch = useAppDispatch();

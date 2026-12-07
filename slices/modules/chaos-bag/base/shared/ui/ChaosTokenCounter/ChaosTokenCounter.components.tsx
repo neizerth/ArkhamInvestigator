@@ -1,6 +1,6 @@
 import { Text } from "@shared/ui";
 import { View } from "react-native";
-import styled from "styled-components/native";
+import styled, { css } from "styled-components/native";
 
 export const Container = styled(View)`
   align-items: center;
@@ -9,7 +9,12 @@ export const Container = styled(View)`
   height: 44px;
 `;
 
-export const Count = styled(Text)`
+export const Count = styled(Text)<{ disableZero?: boolean }>`
   font-size: ${({ theme }) => theme.font.size.medium}px;
   text-align: right;
+  ${({ disableZero, theme }) =>
+		disableZero &&
+		css`
+      color: ${theme.color.dark10};
+    `}
 `;

@@ -1,4 +1,5 @@
 import { always } from "ramda";
+import { Fragment } from "react";
 import type { TextProps, ViewProps } from "react-native";
 import { useTheme } from "styled-components/native";
 import * as C from "./NumericControl.components";
@@ -92,11 +93,11 @@ export const NumericControl = ({
 		/>
 	);
 
-	return (
-		<C.Container {...props}>
-			{decrementButton}
-			{children}
-			{incrementButton}
-		</C.Container>
-	);
+	const child = <Fragment key="child">{children}</Fragment>;
+
+	const components = [decrementButton, child, incrementButton];
+
+	const renderedComponents = vertical ? components.reverse() : components;
+
+	return <C.Container {...props}>{renderedComponents}</C.Container>;
 };

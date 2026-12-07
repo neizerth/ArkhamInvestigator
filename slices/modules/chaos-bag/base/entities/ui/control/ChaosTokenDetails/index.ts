@@ -1,1 +1,1 @@
-export * from "./ChaosTokenDetails";
+export * from "./ui";

@@ -4,7 +4,7 @@ import { Orientation } from "expo-screen-orientation";
 import { useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "styled-components/native";
-import { FACTION_SELECT_ITEM_SIZE } from "../../config";
+import { FACTION_SELECT_ITEM_SIZE } from "../../../config";
 
 export const minColumnsCount = 3;
 export const maxImageSize = 100;

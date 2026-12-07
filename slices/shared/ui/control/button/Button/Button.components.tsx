@@ -27,7 +27,6 @@ export const Text = styled(ArkhamDBText).attrs(({ theme }) => ({
 }))`
   text-align: center;
   position: relative;
-  top: -2px;
   ${({ theme: { color, font } }) => css`
     color: ${color.light10};
     font-size: ${font.size.medium}px;

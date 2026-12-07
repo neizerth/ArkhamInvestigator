@@ -1,5 +1,6 @@
 import type { AppTheme } from "@shared/model";
 import { Row } from "@shared/ui";
+import { Orientation } from "expo-screen-orientation";
 import type { FC } from "react";
 import type { ViewProps } from "react-native";
 import styled, { css } from "styled-components/native";
@@ -12,8 +13,13 @@ type ContainerProps = ViewProps & {
 const getPadding = (theme: AppTheme) => {
 	const { size, safeAreaInsets, orientation } = theme;
 
+	const leftInset =
+		orientation.orientation === Orientation.LANDSCAPE_RIGHT
+			? safeAreaInsets.left
+			: 0;
+
 	const left = orientation.landscape
-		? safeAreaInsets.left + size.gap.default * 2 + FACTION_SELECT_ITEM_SIZE
+		? leftInset + size.gap.default * 2 + FACTION_SELECT_ITEM_SIZE
 		: size.gap.default;
 
 	const right = orientation.landscape

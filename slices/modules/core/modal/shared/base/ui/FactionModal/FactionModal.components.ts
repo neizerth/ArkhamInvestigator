@@ -23,7 +23,7 @@ export const Container = styled(KeyboardAvoidingView)`
 const getContentPadding = (theme: AppTheme) => {
 	const { size, orientation, safeAreaInsets } = theme;
 	if (orientation.landscape) {
-		return `${safeAreaInsets.top}px ${safeAreaInsets.right}px ${safeAreaInsets.bottom}px ${safeAreaInsets.left}px`;
+		return `0px ${safeAreaInsets.right}px 0px ${safeAreaInsets.left}px`;
 	}
 	return `${size.gap.xxl}px ${size.gap.default}px`;
 };
