@@ -59,7 +59,7 @@ const LandscapeLayout = styled(BaseLandscapeLayout)`
 `;
 
 export const Layout = withOrientation({
-	PortraitComponent: PortraitLayout,
-	LandscapeComponent: LandscapeLayout,
+	Portrait: PortraitLayout,
+	Landscape: LandscapeLayout,
 	defaultOrientation: "portrait",
 });

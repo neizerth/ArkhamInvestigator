@@ -4,25 +4,27 @@ import type { DeviceOrientation } from "@shared/model";
 import type { ComponentType } from "react";
 
 type WithOrientationProps<Props extends object> = {
-	PortraitComponent: ComponentType<Props>;
-	LandscapeComponent: ComponentType<Props>;
+	Portrait: ComponentType<Props>;
+	Landscape: ComponentType<Props>;
 	defaultOrientation?: DeviceOrientation;
 };
 
 export function withOrientation<Props extends object>({
-	PortraitComponent,
-	LandscapeComponent,
+	Portrait,
+	Landscape,
 	defaultOrientation = "portrait",
 }: WithOrientationProps<Props>) {
 	function WithOrientation(props: Props) {
 		const orientation =
 			useAppSelector(selectScreenOrientationType) ?? defaultOrientation;
-		const Component =
-			orientation === "portrait" ? PortraitComponent : LandscapeComponent;
+		const Component = orientation === "portrait" ? Portrait : Landscape;
 
 		return <Component {...props} />;
 	}
-	const displayName = PortraitComponent.displayName || PortraitComponent.name;
+	const displayName = (Portrait.displayName || Portrait.name).replace(
+		"Portrait",
+		"",
+	);
 	WithOrientation.displayName = `withOrientation(${displayName})`;
 	return WithOrientation;
 }

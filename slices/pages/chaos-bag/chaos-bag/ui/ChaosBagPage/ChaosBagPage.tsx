@@ -3,6 +3,6 @@ import { ChaosBagPageLandscape } from "./ChaosBagPage.landscape";
 import { ChaosBagPagePortrait } from "./ChaosBagPage.portrait";
 
 export const ChaosBagPage = withOrientation({
-	PortraitComponent: ChaosBagPagePortrait,
-	LandscapeComponent: ChaosBagPageLandscape,
+	Portrait: ChaosBagPagePortrait,
+	Landscape: ChaosBagPageLandscape,
 });
