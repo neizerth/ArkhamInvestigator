@@ -3,12 +3,10 @@ import type {
 	BaseModalAction,
 	BaseModalData,
 } from "@modules/core/modal/shared/base/model";
-import { useAppDispatch } from "@shared/lib";
-import { useCallback } from "react";
 import type { ViewProps } from "react-native";
-import { closeModal } from "../../lib";
+import { useFactionModalClose } from "../lib";
+import { useFactionModalActions } from "../useFactionModalActions";
 import * as C from "./FactionModal.components";
-import { useFactionModalActions } from "./useFactionModalActions";
 
 export type FactionModalProps<
 	A extends BaseModalAction,
@@ -23,17 +21,10 @@ export function FactionModal<
 	A extends BaseModalAction,
 	D extends BaseModalData<A>,
 >({ data, children, onClose, resizeable, ...props }: FactionModalProps<A, D>) {
-	const dispatch = useAppDispatch();
 	const translate = useI18NText();
 
-	const close = useCallback(() => {
-		onClose?.();
-		dispatch(
-			closeModal({
-				source: "ui",
-			}),
-		);
-	}, [onClose, dispatch]);
+	const close = useFactionModalClose(onClose);
+
 	const { faction = "neutral", actions } = data;
 
 	const title = translate(data.title);
@@ -43,9 +34,9 @@ export function FactionModal<
 
 	return (
 		<C.Container {...props}>
-			<C.Outside onPress={onClose} />
+			<C.Outside onPress={close} />
 			<C.Content>
-				<C.Outside onPress={onClose} />
+				<C.Outside onPress={close} />
 				<C.Card
 					faction={faction}
 					title={title}

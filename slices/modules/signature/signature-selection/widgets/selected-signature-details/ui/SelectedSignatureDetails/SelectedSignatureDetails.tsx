@@ -20,6 +20,8 @@ import {
 	whereId,
 } from "@shared/lib";
 
+import { keyCode } from "@modules/core/device/shared/config";
+import { useKeyPress } from "@modules/core/device/shared/lib";
 import type { InvestigatorSignatureGroup } from "arkham-investigator-data";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
@@ -87,6 +89,8 @@ export const SelectedSignatureDetails = ({
 	const formattedSubname = formatGameText(subname);
 
 	const okText = replaceInvestigator ? t`Continue` : t`Okay`;
+
+	useKeyPress({ key: keyCode.close, callback: cancel });
 
 	return (
 		<C.Container>

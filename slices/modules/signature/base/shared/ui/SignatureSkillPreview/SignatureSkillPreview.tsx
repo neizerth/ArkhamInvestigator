@@ -1,5 +1,5 @@
+import { useBreakpoint } from "@modules/core/device/shared/lib";
 import type { IconNumberProps } from "@modules/core/icon/shared/ui";
-import { useBreakpoint } from "@shared/lib/hooks/device/useBreakpoint";
 import type { PropsWithSkill } from "@shared/model/ui";
 import { Container, Icon, Value } from "./SignatureSkillPreview.components";
 

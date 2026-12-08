@@ -84,7 +84,9 @@
 	},
 	"jest": {
 		"preset": "jest-expo",
-		"setupFiles": ["<rootDir>/jest.setup.ts"],
+		"setupFiles": [
+			"<rootDir>/jest.setup.ts"
+		],
 		"testPathIgnorePatterns": [
 			"/node_modules/",
 			"/e2e/",
@@ -128,6 +130,7 @@
 		"expo-image": "~55.0.11",
 		"expo-image-manipulator": "~55.0.21",
 		"expo-keep-awake": "~55.0.8",
+		"expo-key-event": "^1.9.0",
 		"expo-linking": "~55.0.17",
 		"expo-navigation-bar": "~55.0.17",
 		"expo-router": "~55.0.18",
@@ -228,7 +231,9 @@
 	},
 	"private": true,
 	"commitlint": {
-		"extends": ["@commitlint/config-conventional"]
+		"extends": [
+			"@commitlint/config-conventional"
+		]
 	},
 	"expo": {
 		"doctor": {

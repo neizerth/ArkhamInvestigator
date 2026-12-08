@@ -1,3 +1,5 @@
+import { keyCode } from "@modules/core/device/shared/config";
+import { useKeyPress } from "@modules/core/device/shared/lib";
 import { statusBarHeight } from "@shared/config";
 import { Outside } from "@shared/ui";
 import { useTranslation } from "react-i18next";
@@ -34,6 +36,8 @@ export const ContextModal = ({
 	};
 
 	const { t } = useTranslation();
+
+	useKeyPress({ key: keyCode.close, callback: onClose });
 
 	return (
 		<C.Container testID="context-modal" {...props}>

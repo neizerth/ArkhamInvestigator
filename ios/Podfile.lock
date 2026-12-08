@@ -253,6 +253,8 @@ PODS:
     - SDWebImageWebPCoder
   - ExpoKeepAwake (55.0.8):
     - ExpoModulesCore
+  - ExpoKeyEvent (1.9.0):
+    - ExpoModulesCore
   - ExpoLinking (55.0.17):
     - ExpoModulesCore
   - ExpoLogBox (55.0.13):
@@ -3650,6 +3652,7 @@ DEPENDENCIES:
   - ExpoImage (from `../node_modules/expo-image/ios`)
   - ExpoImageManipulator (from `../node_modules/expo-image-manipulator/ios`)
   - ExpoKeepAwake (from `../node_modules/expo-keep-awake/ios`)
+  - ExpoKeyEvent (from `../node_modules/expo-key-event/ios`)
   - ExpoLinking (from `../node_modules/expo-linking/ios`)
   - "ExpoLogBox (from `../node_modules/@expo/log-box`)"
   - ExpoModulesCore (from `../node_modules/expo/node_modules/expo-modules-core`)
@@ -3833,6 +3836,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-image-manipulator/ios"
   ExpoKeepAwake:
     :path: "../node_modules/expo-keep-awake/ios"
+  ExpoKeyEvent:
+    :path: "../node_modules/expo-key-event/ios"
   ExpoLinking:
     :path: "../node_modules/expo-linking/ios"
   ExpoLogBox:
@@ -4090,6 +4095,7 @@ SPEC CHECKSUMS:
   ExpoImage: 5854bd51edd7c0a775755473598f9daeb3fde4e3
   ExpoImageManipulator: 6ee60a0202c350d82d99fd48773d7c2e770f80ea
   ExpoKeepAwake: d0eb7a0719500d2a43fbf29b6f79e84d70c75ebf
+  ExpoKeyEvent: cb761294dde02b311e732f82a9c70356c9388377
   ExpoLinking: 72204a7378924ec333a2ab4ee80aac7058b33ffe
   ExpoLogBox: 4bb2f041d3281b8c27ed494fae3b6f217ba79857
   ExpoModulesCore: 2791588d6483a163c7fd0193c800ae8927ac7eaa
