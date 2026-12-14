@@ -1,7 +1,7 @@
 import { isBoardExists, selectBoardById } from "@modules/board/base/shared/lib";
 import type { PropsWithBoardId } from "@modules/board/base/shared/model";
 import type { AppThunk } from "@shared/model";
-import { setValueFromHistoryIndex } from "./setBoardFromHistoryIndex";
+import { setValueFromHistoryIndex } from "../setValueFromHistoryIndex";
 
 type Options = PropsWithBoardId & {
 	delta: number;

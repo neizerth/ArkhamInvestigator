@@ -1,4 +1,4 @@
-import { BoardDescriptionLoadProvider } from "@modules/board/base/features/init-board-description";
+import { BoardDescriptionLoadProvider } from "@modules/board/base/features/description";
 import { type PropsWithChildren, memo } from "react";
 import * as C from "./BoardLoader.components";
 import { useBoardLoadProgress } from "./useBoardLoadProgress";

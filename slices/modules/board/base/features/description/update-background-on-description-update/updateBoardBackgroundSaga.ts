@@ -1,10 +1,10 @@
 import { put, select, takeEvery } from "redux-saga/effects";
-import { updateBoardBackground } from "../../entities/background/updateBoardBackground";
+import { updateBoardBackground } from "../../../entities/background/updateBoardBackground";
 import {
 	gameTextSizeUpdated,
 	selectDescriptionBottomOffset,
-} from "../../entities/description/lib";
-import { selectBoardById, setBoardProgress } from "../../shared/lib";
+} from "../../../entities/description/lib";
+import { selectBoardById, setBoardProgress } from "../../../shared/lib";
 
 function* worker({ payload }: ReturnType<typeof gameTextSizeUpdated>) {
 	const { boardId, view } = payload;

@@ -1,15 +1,15 @@
 import {
-	selectBoardsCount,
-	selectCurrentBoardProp,
-} from "@modules/board/base/shared/lib";
-import {
+	beginHistory,
 	redo,
-	setValueFromHistoryIndex,
+	returnToNow,
 	undo,
 } from "@modules/board/history/features/lib";
+import {
+	selectCanRedo,
+	selectCanUndo,
+} from "@modules/board/history/shared/lib";
 import { selectChaosBagEnabled } from "@modules/chaos-bag/base/entities/lib";
-import { useAppDispatch, useAppSelector, useDispatchAction } from "@shared/lib";
-import { useCallback } from "react";
+import { useAppSelector, useDispatchAction } from "@shared/lib";
 import type { ViewProps } from "react-native";
 import { Sidebar } from "../../Sidebar";
 import * as C from "./LeftSidebar.components";
@@ -17,41 +17,14 @@ import * as C from "./LeftSidebar.components";
 export type LeftSidebarProps = ViewProps;
 
 export const LeftSidebar = ({ ...props }: LeftSidebarProps) => {
-	const dispatch = useAppDispatch();
-	const count = useAppSelector(selectBoardsCount);
 	const chaosBagEnabled = useAppSelector(selectChaosBagEnabled);
-	const history = useAppSelector(selectCurrentBoardProp("history"));
-	const historyIndex = useAppSelector(selectCurrentBoardProp("historyIndex"));
-
-	const historyLength = history?.length || -1;
+	const canUndo = useAppSelector(selectCanUndo("current"));
+	const canRedo = useAppSelector(selectCanRedo("current"));
 
 	const onUndo = useDispatchAction(undo);
-
 	const onRedo = useDispatchAction(redo);
-
-	const beginHistory = useCallback(() => {
-		dispatch(
-			setValueFromHistoryIndex({
-				boardId: "current",
-				historyIndex: -1,
-			}),
-		);
-	}, [dispatch]);
-
-	const returnToNow = useCallback(() => {
-		dispatch(
-			setValueFromHistoryIndex({
-				boardId: "current",
-				historyIndex: historyLength - 1,
-			}),
-		);
-	}, [dispatch, historyLength]);
-
-	const single = count === 1;
-
-	const historyEnabled = historyLength > 0;
-	const canUndo = historyEnabled && historyIndex !== -1;
-	const canRedo = historyEnabled && historyIndex < historyLength - 1;
+	const onBeginHistory = useDispatchAction(beginHistory);
+	const onReturnToNow = useDispatchAction(returnToNow);
 
 	return (
 		<Sidebar {...props}>
@@ -60,13 +33,13 @@ export const LeftSidebar = ({ ...props }: LeftSidebarProps) => {
 					<C.HistoryGroup>
 						<C.Button
 							onPress={onRedo}
-							onLongPress={returnToNow}
+							onLongPress={onReturnToNow}
 							disabled={!canRedo}
 							icon="redo"
 						/>
 						<C.Button
 							onPress={onUndo}
-							onLongPress={beginHistory}
+							onLongPress={onBeginHistory}
 							disabled={!canUndo}
 							icon="undo"
 						/>

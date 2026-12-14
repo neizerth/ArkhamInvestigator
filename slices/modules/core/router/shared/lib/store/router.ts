@@ -2,12 +2,12 @@ import { createSlice } from "@reduxjs/toolkit";
 import type { Href } from "expo-router";
 import { createSliceState } from "redux-toolkit-helpers";
 
-export type I18NState = {
+export type RouterState = {
 	enableNavigationAnimation: boolean;
 	currentRoute: Href;
 };
 
-const initialState: I18NState = {
+const initialState: RouterState = {
 	enableNavigationAnimation: true,
 	currentRoute: "/",
 };

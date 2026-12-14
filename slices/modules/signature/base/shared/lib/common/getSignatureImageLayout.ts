@@ -78,21 +78,35 @@ export function getSignatureImageLayout({
 		return Math.max(0, clamped);
 	};
 
-	// Round crop dimensions to integers and ensure they fit within image
-	const cropWInt = Math.floor(cropW);
-	const cropHInt = Math.floor(cropH);
+	// Integerize while preserving view aspect ratio.
+	// Flooring width/height independently drifts the ratio enough to warn.
+	let finalCropHeight = Math.min(Math.floor(cropH), hI);
+	let finalCropWidth = Math.round(finalCropHeight * rV);
 
-	// Ensure crop dimensions don't exceed image size
-	const finalCropWidth = Math.min(cropWInt, wI);
-	const finalCropHeight = Math.min(cropHInt, hI);
+	if (finalCropWidth > wI) {
+		finalCropWidth = wI;
+		finalCropHeight = Math.max(
+			1,
+			Math.min(Math.round(finalCropWidth / rV), hI),
+		);
+	}
+
+	if (finalCropHeight > hI) {
+		finalCropHeight = hI;
+		finalCropWidth = Math.max(
+			1,
+			Math.min(Math.round(finalCropHeight * rV), wI),
+		);
+	}
 
 	// Ensure crop position is integer and within bounds
 	const finalCropLeft = ensureIntegerBounds(cropLeft, wI - finalCropWidth);
 	const finalCropTop = ensureIntegerBounds(cropTop, hI - finalCropHeight);
 
-	// Debug: aspect ratio should always match
+	// Debug: aspect ratio should always match within ~1px
 	const actualRatio = finalCropWidth / finalCropHeight;
-	if (Math.abs(actualRatio - rV) > 1e-3) {
+	const ratioTolerance = 1 / Math.min(finalCropWidth, finalCropHeight);
+	if (Math.abs(actualRatio - rV) > ratioTolerance) {
 		console.warn(`Aspect ratio mismatch: expected ${rV}, got ${actualRatio}`);
 	}
 

@@ -1,14 +1,30 @@
 import { useCallback } from "react";
-import type { AppActionCreator } from "../../../../model";
+import type {
+	AppActionCreator,
+	AppActionCreatorWithoutPayload,
+} from "../../../../model";
 import { useAppDispatch } from "./useAppDispatch";
 
-export const useDispatchAction = <T>(actionCreator: AppActionCreator<T>) => {
+export function useDispatchAction(
+	actionCreator: AppActionCreatorWithoutPayload,
+): () => void;
+export function useDispatchAction<T>(
+	actionCreator: AppActionCreator<T>,
+): (value: T) => void;
+export function useDispatchAction<T>(
+	actionCreator: AppActionCreatorWithoutPayload | AppActionCreator<T>,
+) {
 	const dispatch = useAppDispatch();
 
 	return useCallback(
-		(value: T) => {
-			dispatch(actionCreator(value));
+		(value?: T) => {
+			if (actionCreator.length === 0) {
+				dispatch((actionCreator as AppActionCreatorWithoutPayload)());
+				return;
+			}
+
+			dispatch((actionCreator as AppActionCreator<T>)(value as T));
 		},
 		[actionCreator, dispatch],
 	);
-};
+}

@@ -3,7 +3,7 @@ import type { BoardId } from "@modules/board/base/shared/model";
 import { useAppDispatch, useAppSelector, useLayoutSize } from "@shared/lib";
 import { useEffect } from "react";
 import { Dimensions } from "react-native";
-import { updateGameTextSize } from "../../../entities/description/lib/store/features";
+import { updateGameTextSize } from "../../../../entities/description/lib/store/features";
 
 const screen = Dimensions.get("screen");
 

@@ -2,6 +2,7 @@ import type {
 	Action,
 	ActionCreator,
 	ActionCreatorWithPayload,
+	ActionCreatorWithoutPayload,
 	PayloadAction,
 	PayloadActionCreator,
 	ThunkAction,
@@ -35,7 +36,7 @@ export type AppActionCreator<T> =
 	| ((value: T) => AppThunk);
 
 export type AppActionCreatorWithoutPayload =
-	| ActionCreatorWithPayload<void>
+	| ActionCreatorWithoutPayload
 	| (() => AppThunk);
 
 export type StateReducer<S, P> = (
