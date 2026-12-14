@@ -17,10 +17,10 @@ import {
 	selectBoardFaction,
 	selectCanChangeFaction,
 } from "@modules/mechanics/board/base/entities/lib";
+import type { RenderInvestigatorSkillItem } from "@modules/signature/base/entities/ui";
 import { routes } from "@shared/config";
 import { useAppDispatch, useAppSelector } from "@shared/lib";
 import { InvestigatorHeaderMemo as InvestigatorHeader } from "@widgets/game/investigator";
-import type { RenderInvestigatorSkillItem } from "@widgets/game/investigator";
 import { useCallback, useContext } from "react";
 import type { ViewProps } from "react-native";
 import { LayoutContext } from "../../../../config";

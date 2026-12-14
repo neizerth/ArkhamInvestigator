@@ -1,4 +1,4 @@
-import { skillsStyle } from "@widgets/game/investigator";
+import { skillsStyle } from "@modules/signature/base/entities/ui";
 import type { HeaderLayout } from "../../model";
 
 export const getSkillsSize = (layout: HeaderLayout) => {

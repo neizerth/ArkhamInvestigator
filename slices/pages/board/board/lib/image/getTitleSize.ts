@@ -1,4 +1,4 @@
-import { titleStyle } from "@widgets/game/investigator";
+import { titleStyle } from "@modules/signature/base/entities/ui";
 import type { HeaderLayout } from "../../model";
 
 export const getTitleSize = (layout: HeaderLayout) => {

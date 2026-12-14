@@ -1,7 +1,9 @@
+import type {
+	InvestigatoTitleBaseProps,
+	InvestigatorBaseSkillsProps,
+} from "@modules/signature/base/entities/ui";
 import { memo } from "react";
 import type { ViewProps } from "react-native";
-import type { InvestigatorBaseSkillsProps } from "../../../investigator-skills";
-import type { InvestigatoTitleBaseProps } from "../../../investigator-title";
 import {
 	getHeaderStyle,
 	getSkillsSize,

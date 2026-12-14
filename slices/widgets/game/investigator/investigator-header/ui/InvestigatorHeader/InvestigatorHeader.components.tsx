@@ -1,7 +1,9 @@
+import {
+	InvestigatorSkills,
+	InvestigatorTitle,
+} from "@modules/signature/base/entities/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
-import { InvestigatorSkills } from "../../../investigator-skills";
-import { InvestigatorTitle } from "../../../investigator-title";
 
 export const Container = styled(View)`
   position: relative;

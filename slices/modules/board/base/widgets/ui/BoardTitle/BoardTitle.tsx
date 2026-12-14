@@ -14,9 +14,9 @@ import {
 import { CustomModalId } from "@modules/core/modal/entities/base/config";
 import { openModal } from "@modules/core/modal/shared/base/lib";
 import { selectBoardFaction } from "@modules/mechanics/board/base/entities/lib";
+import { InvestigatorTitleMemo as InvestigatorTitle } from "@modules/signature/base/entities/ui";
 import { routes } from "@shared/config";
 import { useAppDispatch, useAppSelector, useDispatchAction } from "@shared/lib";
-import { InvestigatorTitleMemo as InvestigatorTitle } from "@widgets/game/investigator";
 import { useCallback } from "react";
 import type { ViewProps } from "react-native";
 

@@ -1,7 +1,6 @@
+import { skillsStyle, titleStyle } from "@modules/signature/base/entities/ui";
 import { scaleBox } from "@shared/lib";
 import type { PropsWithBox } from "@shared/model";
-import { skillsStyle } from "../../../investigator-skills";
-import { titleStyle } from "../../../investigator-title";
 import type { InvestiatorHeaderDirection } from "./InvestigatorHeader.types";
 const { round: rnd } = Math;
 
