@@ -14,7 +14,7 @@ import {
 import { CustomModalId } from "@modules/core/modal/entities/base/config";
 import { openModal } from "@modules/core/modal/shared/base/lib";
 import { selectBoardFaction } from "@modules/mechanics/board/base/entities/lib";
-import { InvestigatorTitleMemo as InvestigatorTitle } from "@modules/signature/base/entities/ui";
+import { SignatureTitleMemo as SignatureTitle } from "@modules/signature/base/entities/ui";
 import { routes } from "@shared/config";
 import { useAppDispatch, useAppSelector, useDispatchAction } from "@shared/lib";
 import { useCallback } from "react";
@@ -85,5 +85,5 @@ export const BoardTitle = (props: BoardTitleProps) => {
 		showArrows: !isSingle,
 	};
 
-	return <InvestigatorTitle {...props} {...titleProps} />;
+	return <SignatureTitle {...props} {...titleProps} />;
 };

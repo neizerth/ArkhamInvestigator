@@ -1,6 +1,6 @@
 import type {
-	InvestigatoTitleBaseProps,
-	InvestigatorBaseSkillsProps,
+	SignatureBaseSkillsProps,
+	SignatureTitleBaseProps,
 } from "@modules/signature/base/entities/ui";
 import { memo } from "react";
 import type { ViewProps } from "react-native";
@@ -13,8 +13,8 @@ import {
 import * as C from "./InvestigatorHeader.components";
 
 export type InvestigatorHeaderProps = ViewProps &
-	InvestigatorBaseSkillsProps &
-	InvestigatoTitleBaseProps & {
+	SignatureBaseSkillsProps &
+	SignatureTitleBaseProps & {
 		scale: number;
 		width: number;
 		direction: "row" | "column";

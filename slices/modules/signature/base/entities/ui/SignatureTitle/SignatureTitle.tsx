@@ -7,13 +7,13 @@ import { memo, useMemo } from "react";
 import type { ViewStyle } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { useTheme } from "styled-components/native";
-import * as C from "./InvestigatorTitle.components";
-import { getTitleStyle } from "./InvestigatorTitle.styles";
+import * as C from "./SignatureTitle.components";
+import { getTitleStyle } from "./SignatureTitle.styles";
 
 type PressCallback = () => void;
 
-export type InvestigatorTitleProps = Omit<ImageBackgroundProps, "source"> &
-	InvestigatoTitleBaseProps & {
+export type SignatureTitleProps = Omit<ImageBackgroundProps, "source"> &
+	SignatureTitleBaseProps & {
 		contentContainerStyle?: ViewStyle;
 		onTitlePress?: PressCallback;
 		onPress?: PressCallback;
@@ -25,7 +25,7 @@ export type InvestigatorTitleProps = Omit<ImageBackgroundProps, "source"> &
 		pressable?: boolean;
 	};
 
-export type InvestigatoTitleBaseProps = PropsWithFaction & {
+export type SignatureTitleBaseProps = PropsWithFaction & {
 	entityId: number;
 	single: boolean;
 	parallel: boolean;
@@ -35,7 +35,7 @@ export type InvestigatoTitleBaseProps = PropsWithFaction & {
 	language: string;
 };
 
-export const InvestigatorTitle = (props: InvestigatorTitleProps) => {
+export const SignatureTitle = (props: SignatureTitleProps) => {
 	const {
 		contentContainerStyle,
 		showArrows = true,
@@ -133,4 +133,4 @@ export const InvestigatorTitle = (props: InvestigatorTitleProps) => {
 	);
 };
 
-export const InvestigatorTitleMemo = memo(InvestigatorTitle);
+export const SignatureTitleMemo = memo(SignatureTitle);

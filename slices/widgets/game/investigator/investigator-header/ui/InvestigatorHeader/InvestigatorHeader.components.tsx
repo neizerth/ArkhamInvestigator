@@ -1,6 +1,6 @@
 import {
-	InvestigatorSkills,
-	InvestigatorTitle,
+	SignatureSkills,
+	SignatureTitle,
 } from "@modules/signature/base/entities/ui";
 import { View } from "react-native";
 import styled from "styled-components/native";
@@ -9,7 +9,7 @@ export const Container = styled(View)`
   position: relative;
 `;
 
-export const Title = styled(InvestigatorTitle).attrs({
+export const Title = styled(SignatureTitle).attrs({
 	contentContainerStyle: {
 		position: "relative",
 		flex: 0,
@@ -18,7 +18,7 @@ export const Title = styled(InvestigatorTitle).attrs({
 })`  
 `;
 
-export const Skills = styled(InvestigatorSkills)`
+export const Skills = styled(SignatureSkills)`
   position: relative;
   z-index: 2;
 `;

@@ -17,7 +17,7 @@ import {
 	selectBoardFaction,
 	selectCanChangeFaction,
 } from "@modules/mechanics/board/base/entities/lib";
-import type { RenderInvestigatorSkillItem } from "@modules/signature/base/entities/ui";
+import type { RenderSignatureSkillItem } from "@modules/signature/base/entities/ui";
 import { routes } from "@shared/config";
 import { useAppDispatch, useAppSelector } from "@shared/lib";
 import { InvestigatorHeaderMemo as InvestigatorHeader } from "@widgets/game/investigator";
@@ -74,7 +74,7 @@ export const BoardHeader = (props: BoardHeaderProps) => {
 		goToPage(routes.overview)();
 	}, [goToPage, single]);
 
-	const renderSkill = useCallback((props: RenderInvestigatorSkillItem) => {
+	const renderSkill = useCallback((props: RenderSignatureSkillItem) => {
 		return <C.Skill {...props} />;
 	}, []);
 

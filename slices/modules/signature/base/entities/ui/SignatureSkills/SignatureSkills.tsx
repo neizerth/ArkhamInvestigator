@@ -6,36 +6,36 @@ import type { InvestigatorSkillType, PropsWithFaction } from "@shared/model";
 import type React from "react";
 import { useCallback } from "react";
 import type { ViewProps } from "react-native";
-import * as C from "./InvestigatorSkills.components";
-import { getSkillsStyle } from "./InvestigatorSkills.styles";
+import * as C from "./SignatureSkills.components";
+import { getSkillsStyle } from "./SignatureSkills.styles";
 
 const { round: rnd } = Math;
 
-export type InvestigatorSkillsProps = ViewProps &
-	InvestigatorBaseSkillsProps & {
+export type SignatureSkillsProps = ViewProps &
+	SignatureBaseSkillsProps & {
 		width: number;
 		height: number;
 	};
 
-export type RenderInvestigatorSkillItem = {
+export type RenderSignatureSkillItem = {
 	type: InvestigatorSkillType;
 	width: number;
 	height: number;
 };
 
-export type InvestigatorBaseSkillsProps = PropsWithFaction & {
+export type SignatureBaseSkillsProps = PropsWithFaction & {
 	parallel: boolean;
-	renderSkill: (item: RenderInvestigatorSkillItem) => React.ReactElement;
+	renderSkill: (item: RenderSignatureSkillItem) => React.ReactElement;
 };
 
-export const InvestigatorSkills = ({
+export const SignatureSkills = ({
 	width,
 	height,
 	parallel,
 	faction,
 	renderSkill: renderSkillProp,
 	...props
-}: InvestigatorSkillsProps) => {
+}: SignatureSkillsProps) => {
 	const artworksEnabled = useAppSelector(selectArtworksEnabled);
 	const factionImage = getFactionImage({
 		images: skillsImages,
