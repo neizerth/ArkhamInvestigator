@@ -1,5 +1,5 @@
 import { createSelector } from "@reduxjs/toolkit";
-import { selectBoardsCount } from "../selectBoardsCount";
+import { selectBoardsCount } from "../count/selectBoardsCount";
 import { selectLoadedBoardsCount } from "./selectLoadedBoardsCount";
 
 export const selectBoardsLoadProgress = createSelector(

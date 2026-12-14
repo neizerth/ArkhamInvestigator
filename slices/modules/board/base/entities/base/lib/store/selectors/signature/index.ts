@@ -1,4 +1,4 @@
 export * from "./current";
-export * from "./selectIsParallel";
-export * from "./selectIsUnique";
+export * from "./selectBoardIsParallel";
+export * from "./selectBoardIsUnique";
 export * from "./selectDeclensedSignatureName";

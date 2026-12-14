@@ -1,7 +1,7 @@
-import { selectIsParallel } from "./selectIsParallel";
+import { selectBoardIsParallel } from "./selectBoardIsParallel";
 
-import { selectBoardIsUnique } from "./selectIsUnique";
+import { selectBoardIsUnique } from "./selectBoardIsUnique";
 
-export const selectCurrentIsParallel = selectIsParallel("current");
+export const selectCurrentIsParallel = selectBoardIsParallel("current");
 
 export const selectCurrentIsUnique = selectBoardIsUnique("current");

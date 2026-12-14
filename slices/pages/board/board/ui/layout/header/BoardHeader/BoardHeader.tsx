@@ -1,20 +1,21 @@
 import {
-	selectCurrentIsParallel,
-	selectCurrentIsUnique,
+	selectBoardIsParallel,
+	selectBoardIsUnique,
 } from "@modules/board/base/entities/base/lib";
 import { useLeaveBoard } from "@modules/board/base/features/leave-board";
 import {
-	selectBoardsCount,
-	selectCurrentBoardProp,
+	selectBoardProp,
+	selectIsSingleBoard,
 	selectNonUniqueId,
 	setNextBoardIndex,
 	setPrevBoardIndex,
+	useBoardId,
 } from "@modules/board/base/shared/lib";
 import { CustomModalId } from "@modules/core/modal/entities/base/config";
 import { openModal } from "@modules/core/modal/shared/base/lib";
 import {
+	selectBoardFaction,
 	selectCanChangeFaction,
-	selectCurrentFaction,
 } from "@modules/mechanics/board/base/entities/lib";
 import { routes } from "@shared/config";
 import { useAppDispatch, useAppSelector } from "@shared/lib";
@@ -29,17 +30,23 @@ export type BoardHeaderProps = ViewProps;
 
 export const BoardHeader = (props: BoardHeaderProps) => {
 	const dispatch = useAppDispatch();
+	const boardId = useBoardId();
 	const { layout } = useContext(LayoutContext);
-	const boardsCount = useAppSelector(selectBoardsCount);
+	const single = useAppSelector(selectIsSingleBoard);
 	const goToPage = useLeaveBoard();
-	const single = boardsCount === 1;
 
-	const investigator = useAppSelector(selectCurrentBoardProp("investigator"));
-	const isParallel = useAppSelector(selectCurrentIsParallel);
-	const unique = useAppSelector(selectCurrentIsUnique);
-	const boardId = useAppSelector(selectNonUniqueId("current"));
-	const faction = useAppSelector(selectCurrentFaction);
-	const pressableTitle = useAppSelector(selectCanChangeFaction("current"));
+	const investigator = useAppSelector(
+		selectBoardProp({
+			prop: "investigator",
+			boardId,
+		}),
+	);
+
+	const isParallel = useAppSelector(selectBoardIsParallel(boardId));
+	const unique = useAppSelector(selectBoardIsUnique(boardId));
+	const entityId = useAppSelector(selectNonUniqueId(boardId));
+	const faction = useAppSelector(selectBoardFaction(boardId));
+	const pressableTitle = useAppSelector(selectCanChangeFaction(boardId));
 
 	const next = useCallback(() => {
 		dispatch(setNextBoardIndex());
@@ -71,14 +78,14 @@ export const BoardHeader = (props: BoardHeaderProps) => {
 		return <C.Skill {...props} />;
 	}, []);
 
-	if (!investigator || !faction || typeof boardId !== "number") {
+	if (!investigator || !faction) {
 		return null;
 	}
 
 	const { subname, name, locale } = investigator;
 
 	const titleProps = {
-		entityId: boardId,
+		entityId,
 		parallel: isParallel,
 		onNextPress: next,
 		onPrevPress: prev,

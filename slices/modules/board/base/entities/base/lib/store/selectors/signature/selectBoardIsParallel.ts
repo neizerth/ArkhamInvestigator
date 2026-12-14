@@ -3,7 +3,7 @@ import type { BoardId } from "@modules/board/base/shared/model";
 import { createSelector } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/model";
 
-export const selectIsParallel = (boardId: BoardId) => (state: RootState) =>
+export const selectBoardIsParallel = (boardId: BoardId) => (state: RootState) =>
 	select(state, boardId);
 
 const select = createSelector(
