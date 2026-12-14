@@ -1,6 +1,6 @@
 import { Alegreya } from "@assets/fonts";
 import { GameText } from "@modules/core/theme/shared/ui";
-import { SignatureSkills } from "@modules/signature/base/shared/ui";
+import { SignatureSkillInfo } from "@modules/signature/base/shared/ui";
 import { Column, Row, UnscaledText } from "@shared/ui";
 import { Image as BaseImage } from "expo-image";
 import { View } from "react-native";
@@ -28,7 +28,7 @@ export const Traits = styled(UnscaledText)`
   max-width: 220px;
 `;
 
-export const Skills = styled(SignatureSkills)`
+export const Skills = styled(SignatureSkillInfo)`
 `;
 
 export { View as Section };

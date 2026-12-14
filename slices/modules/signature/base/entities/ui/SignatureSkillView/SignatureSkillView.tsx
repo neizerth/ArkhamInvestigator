@@ -6,13 +6,13 @@ import type { InvestigatorSkillType, PropsWithFaction } from "@shared/model";
 import type React from "react";
 import { useCallback } from "react";
 import type { ViewProps } from "react-native";
-import * as C from "./SignatureSkills.components";
-import { getSkillsStyle } from "./SignatureSkills.styles";
+import * as C from "./SignatureSkillView.components";
+import { getSkillsStyle } from "./SignatureSkillView.styles";
 
 const { round: rnd } = Math;
 
-export type SignatureSkillsProps = ViewProps &
-	SignatureBaseSkillsProps & {
+export type SignatureSkillViewProps = ViewProps &
+	SignatureSkillViewBaseProps & {
 		width: number;
 		height: number;
 	};
@@ -23,19 +23,19 @@ export type RenderSignatureSkillItem = {
 	height: number;
 };
 
-export type SignatureBaseSkillsProps = PropsWithFaction & {
+export type SignatureSkillViewBaseProps = PropsWithFaction & {
 	parallel: boolean;
 	renderSkill: (item: RenderSignatureSkillItem) => React.ReactElement;
 };
 
-export const SignatureSkills = ({
+export const SignatureSkillView = ({
 	width,
 	height,
 	parallel,
 	faction,
 	renderSkill: renderSkillProp,
 	...props
-}: SignatureSkillsProps) => {
+}: SignatureSkillViewProps) => {
 	const artworksEnabled = useAppSelector(selectArtworksEnabled);
 	const factionImage = getFactionImage({
 		images: skillsImages,

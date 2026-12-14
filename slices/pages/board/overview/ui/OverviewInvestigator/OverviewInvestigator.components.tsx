@@ -8,7 +8,7 @@ import {
 } from "@modules/board/base/entities/base/ui/value";
 import { ThemeSignaturePreview } from "@modules/core/theme/features/ui";
 import { FactionView } from "@modules/faction/entities/ui";
-import { SignatureSkills } from "@modules/signature/base/shared/ui";
+import { SignatureSkillInfo } from "@modules/signature/base/shared/ui";
 import { Row, TextView } from "@shared/ui";
 import { TouchableOpacity, View } from "react-native";
 import styled from "styled-components/native";
@@ -39,7 +39,7 @@ export const Name = styled(TextView)`
   font-family: ${Alegreya.bold};
 `;
 
-export const Skills = styled(SignatureSkills)`
+export const Skills = styled(SignatureSkillInfo)`
   
 `;
 

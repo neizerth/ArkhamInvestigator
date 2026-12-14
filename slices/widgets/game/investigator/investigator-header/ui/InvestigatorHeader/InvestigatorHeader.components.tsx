@@ -1,5 +1,5 @@
 import {
-	SignatureSkills,
+	SignatureSkillView,
 	SignatureTitle,
 } from "@modules/signature/base/entities/ui";
 import { View } from "react-native";
@@ -18,7 +18,7 @@ export const Title = styled(SignatureTitle).attrs({
 })`  
 `;
 
-export const Skills = styled(SignatureSkills)`
+export const Skills = styled(SignatureSkillView)`
   position: relative;
   z-index: 2;
 `;

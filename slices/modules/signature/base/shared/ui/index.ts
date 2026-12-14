@@ -1,2 +1,3 @@
 export * from "./RawSignatureImage";
-export * from "./SignatureSkills";
+export * from "./SignatureSkill";
+export * from "./SignatureSkillInfo";

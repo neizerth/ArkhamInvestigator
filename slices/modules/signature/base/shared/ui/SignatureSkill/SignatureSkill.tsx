@@ -1,17 +1,14 @@
 import { useBreakpoint } from "@modules/core/device/shared/lib";
 import type { IconNumberProps } from "@modules/core/icon/shared/ui";
 import type { PropsWithSkill } from "@shared/model/ui";
-import { Container, Icon, Value } from "./SignatureSkillPreview.components";
+import { Container, Icon, Value } from "./SignatureSkill.components";
 
-export type SignatureSkillPreviewProps = IconNumberProps &
+export type SignatureSkillProps = IconNumberProps &
 	PropsWithSkill & {
 		value: number;
 	};
 
-export const SignatureSkillPreview = ({
-	value,
-	skillType,
-}: SignatureSkillPreviewProps) => {
+export const SignatureSkill = ({ value, skillType }: SignatureSkillProps) => {
 	const { breakpoint } = useBreakpoint();
 	return (
 		<Container>

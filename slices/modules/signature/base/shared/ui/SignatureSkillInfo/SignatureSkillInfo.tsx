@@ -1,18 +1,18 @@
-import * as C from "./SignatureSkills.components";
+import * as C from "./SignatureSkillInfo.components";
 
-export type SignatureSkillsProps = {
+export type SignatureSkillInfoProps = {
 	agility: number;
 	intellect: number;
 	combat: number;
 	willpower: number;
 };
 
-export const SignatureSkills = ({
+export const SignatureSkillInfo = ({
 	agility,
 	intellect,
 	combat,
 	willpower,
-}: SignatureSkillsProps) => {
+}: SignatureSkillInfoProps) => {
 	return (
 		<C.Container>
 			<C.Skill value={willpower} skillType="willpower" />

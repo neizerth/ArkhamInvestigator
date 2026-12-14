@@ -1,5 +1,5 @@
 import type {
-	SignatureBaseSkillsProps,
+	SignatureSkillViewBaseProps,
 	SignatureTitleBaseProps,
 } from "@modules/signature/base/entities/ui";
 import { memo } from "react";
@@ -13,7 +13,7 @@ import {
 import * as C from "./InvestigatorHeader.components";
 
 export type InvestigatorHeaderProps = ViewProps &
-	SignatureBaseSkillsProps &
+	SignatureSkillViewBaseProps &
 	SignatureTitleBaseProps & {
 		scale: number;
 		width: number;
