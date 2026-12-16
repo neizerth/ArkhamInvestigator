@@ -9,33 +9,8 @@ import type { FC } from "react";
 import { View } from "react-native";
 import Animated from "react-native-reanimated";
 import styled, { css } from "styled-components/native";
-import { TOP_CONTENT_OFFSET } from "../../../../../../../../config";
-import { BoardDescriptionExpandArea } from "../../BoardDescriptionExpandArea";
-import { BoardDescriptionMenu } from "../../BoardDescriptionMenu";
-import { BoardDescriptionTopContent } from "../../top";
-
-export const Container = styled(Animated.View)`
-  position: relative;
- 
-`;
 
 export const Background = styled(FactionDescription)`
-
-`;
-
-export const Content = styled(View)`
-`;
-
-export const ExpandArea = styled(BoardDescriptionExpandArea)`
-	position: absolute;
-	top: ${TOP_CONTENT_OFFSET}px;
-	bottom: 0;
-	left: 0;
-	right: 0;
-  z-index: 10;
-`;
-
-export const TopContent = styled(BoardDescriptionTopContent)`
 
 `;
 
@@ -50,10 +25,6 @@ export const DescriptionContent = styled(View)`
 
 export const Description = styled(Animated.View)`
 	
-`;
-
-export const Menu = styled(BoardDescriptionMenu)`
-
 `;
 
 type TraitsProps = InvestigatorTraitsProps & {

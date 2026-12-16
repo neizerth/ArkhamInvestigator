@@ -6,7 +6,7 @@ import { setShowDescription } from "@modules/board/base/shared/lib";
 import { ArtworksFragment } from "@modules/core/theme/shared/ui";
 import { useAppDispatch } from "@shared/lib";
 import { useCallback } from "react";
-import type { ViewProps } from "react-native-svg/lib/typescript/fabric/utils";
+import type { ViewProps } from "react-native";
 import * as C from "./BoardDescriptionMenu.components";
 
 export type BoardDescriptionMenuProps = ViewProps;

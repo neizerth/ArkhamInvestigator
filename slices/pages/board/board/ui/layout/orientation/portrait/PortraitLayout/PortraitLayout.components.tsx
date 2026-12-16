@@ -52,7 +52,7 @@ export const LeftSidebar = styled(S.LeftSidebar)`
 export const SkillChecks = styled(PinnedSkilllChecks)`
 `;
 
-export const Description = styled(F.BoardDescription)`
+export const Description = styled(F.PortraitDescription)`
   position: absolute;
   left: 0;
   right: 0;

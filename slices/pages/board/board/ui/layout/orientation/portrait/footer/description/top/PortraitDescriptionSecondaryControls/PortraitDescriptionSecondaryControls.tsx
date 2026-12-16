@@ -13,12 +13,12 @@ import {
 	ScenarioDoom,
 	ScenarioResources,
 } from "../../../../../../../shared";
-import * as C from "./BoardDescriptionSecondaryControls.components";
+import * as C from "./PortraitDescriptionSecondaryControls.components";
 
-export type BoardDescriptionSecondaryControlsProps = ViewProps;
+export type PortraitDescriptionSecondaryControlsProps = ViewProps;
 
-export const BoardDescriptionSecondaryControls = (
-	props: BoardDescriptionSecondaryControlsProps,
+export const PortraitDescriptionSecondaryControls = (
+	props: PortraitDescriptionSecondaryControlsProps,
 ) => {
 	const dispatch = useAppDispatch();
 	const showDoom = useAppSelector(selectShowDoom);

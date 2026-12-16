@@ -10,12 +10,12 @@ import {
 import { useCallback } from "react";
 import type { ViewProps } from "react-native";
 import Animated from "react-native-reanimated";
-import * as C from "./BoardDescriptionTopContent.components";
+import * as C from "./PortraitDescriptionTopContent.components";
 
-export type BoardDescriptionTopContentProps = ViewProps;
+export type PortraitDescriptionTopContentProps = ViewProps;
 
-export const BoardDescriptionTopContent = (
-	props: BoardDescriptionTopContentProps,
+export const PortraitDescriptionTopContent = (
+	props: PortraitDescriptionTopContentProps,
 ) => {
 	const dispatch = useAppDispatch();
 	const descriptionShown = useAppSelector(selectShowDescription);

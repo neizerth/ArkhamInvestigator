@@ -1,4 +1,3 @@
-export * from "./BoardDescriptionMenu";
-export * from "./BoardDescription";
-export * from "./BoardDescriptionExpandArea";
+export * from "./PortraitDescription";
+export * from "./PortraitDescriptionExpandArea";
 export * from "./top";

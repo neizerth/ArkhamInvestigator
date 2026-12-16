@@ -5,18 +5,18 @@ import { routes } from "@shared/config";
 import { useAppDispatch } from "@shared/lib";
 import { useCallback } from "react";
 import type { ViewProps } from "react-native";
-import * as C from "./BoardDescriptionTopMenu.components";
+import * as C from "./PortraitDescriptionTopMenu.components";
 
-export type BoardDescriptionTopMenuProps = ViewProps;
+export type PortraitDescriptionTopMenuProps = ViewProps;
 
 const homeRoute = {
 	href: routes.home,
 	replace: true,
 };
 
-export const BoardDescriptionTopMenu = ({
+export const PortraitDescriptionTopMenu = ({
 	...props
-}: BoardDescriptionTopMenuProps) => {
+}: PortraitDescriptionTopMenuProps) => {
 	const dispatch = useAppDispatch();
 
 	const goToPage = useLeaveBoard();

@@ -9,12 +9,12 @@ import { useAppDispatch, useAppSelector } from "@shared/lib";
 import { useCallback } from "react";
 import type { ViewProps } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import * as C from "./BoardDescriptionExpandArea.components";
+import * as C from "./PortraitDescriptionExpandArea.components";
 
-export type BoardDescriptionExpandAreaProps = ViewProps;
+export type PortraitDescriptionExpandAreaProps = ViewProps;
 
-export const BoardDescriptionExpandArea = (
-	props: BoardDescriptionExpandAreaProps,
+export const PortraitDescriptionExpandArea = (
+	props: PortraitDescriptionExpandAreaProps,
 ) => {
 	const dispatch = useAppDispatch();
 	const transition = useAppSelector(selectDescriptionTransition);

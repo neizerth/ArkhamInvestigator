@@ -1,3 +1,3 @@
-export * from "./BoardDescriptionTopContent";
-export * from "./BoardDescriptionSecondaryControls";
-export * from "./BoardDescriptionTopMenu";
+export * from "./PortraitDescriptionTopContent";
+export * from "./PortraitDescriptionSecondaryControls";
+export * from "./PortraitDescriptionTopMenu";
