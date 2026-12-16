@@ -1,21 +1,22 @@
 import { defaultSkillImage, skillsImages } from "@assets/images/game/skills";
 import { selectArtworksEnabled } from "@modules/core/theme/shared/lib";
 import { getFactionImage } from "@modules/faction/shared/lib";
-import { useAppSelector } from "@shared/lib";
+import { type WithSizeOptions, useAppSelector, withRatio } from "@shared/lib";
 import type { InvestigatorSkillType, PropsWithFaction } from "@shared/model";
 import type React from "react";
 import { useCallback } from "react";
 import type { ViewProps } from "react-native";
 import * as C from "./SignatureSkillView.components";
-import { getSkillsStyle } from "./SignatureSkillView.styles";
+import {
+	getSkillsStyle,
+	signatureSkillViewStyle,
+} from "./SignatureSkillView.styles";
 
 const { round: rnd } = Math;
 
 export type SignatureSkillViewProps = ViewProps &
-	SignatureSkillViewBaseProps & {
-		width: number;
-		height: number;
-	};
+	WithSizeOptions &
+	SignatureSkillViewBaseProps;
 
 export type RenderSignatureSkillItem = {
 	type: InvestigatorSkillType;
@@ -29,13 +30,12 @@ export type SignatureSkillViewBaseProps = PropsWithFaction & {
 };
 
 export const SignatureSkillView = ({
-	width,
-	height,
 	parallel,
 	faction,
 	renderSkill: renderSkillProp,
 	...props
 }: SignatureSkillViewProps) => {
+	const { width, height } = withRatio(signatureSkillViewStyle.ratio, props);
 	const artworksEnabled = useAppSelector(selectArtworksEnabled);
 	const factionImage = getFactionImage({
 		images: skillsImages,

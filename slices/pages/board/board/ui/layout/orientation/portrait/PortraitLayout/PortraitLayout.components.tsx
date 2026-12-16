@@ -5,8 +5,8 @@ import {
 	AdditionalInfoArea,
 	PinnedSkilllChecksMemo as PinnedSkilllChecks,
 } from "../../../../shared";
-import { BoardHeader } from "../../../header";
 import { Overlay as BaseOverlay } from "../Overlay";
+import { PortraitHeader } from "../PortraitHeader";
 import * as F from "../footer";
 import * as S from "../sidebar";
 
@@ -24,7 +24,7 @@ export const Container = styled(View)`
   padding-top: ${({ theme }) => theme.safeAreaInsets.top + theme.size.gap.small}px;
 `;
 
-export const Header = styled(BoardHeader)`
+export const Header = styled(PortraitHeader)`
   position: relative;
 `;
 

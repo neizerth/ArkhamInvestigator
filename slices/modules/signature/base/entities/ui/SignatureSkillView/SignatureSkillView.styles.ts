@@ -1,3 +1,4 @@
+import { createBox } from "@shared/lib";
 import type { ViewStyle } from "react-native";
 const { round: rnd, floor } = Math;
 export const getSkillsStyle = (width: number): ViewStyle => {
@@ -11,13 +12,16 @@ export const getSkillsStyle = (width: number): ViewStyle => {
 	};
 };
 
-export const skillsStyle = {
+const size = createBox({
 	width: 510,
 	height: 110,
-	ratio: 510 / 110,
+});
+
+export const signatureSkillViewStyle = {
+	...size,
 	marginLeft: -20,
 	padding: {
-		horizontal: 12 / 510,
-		vertical: 26 / 510,
+		horizontal: 12 / size.width,
+		vertical: 26 / size.width,
 	},
 };

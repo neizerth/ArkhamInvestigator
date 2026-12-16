@@ -1,5 +1,6 @@
 import type {
 	Box,
+	BoxBounds,
 	BoxLayout,
 	BoxRect,
 	DeviceOrientation,
@@ -79,4 +80,58 @@ export const translateBoxLayout = ({
 		right: box.right + right,
 		bottom: box.bottom + bottom,
 	};
+};
+
+export const createBox = ({ width, height }: Box): Box & { ratio: number } => ({
+	width,
+	height,
+	ratio: width / height,
+});
+
+export type WithSizeOptions =
+	| {
+			width: number;
+	  }
+	| {
+			height: number;
+	  };
+
+export const withRatio = (ratio: number, options: WithSizeOptions): Box => {
+	if ("width" in options) {
+		return {
+			width: options.width,
+			height: options.width / ratio,
+		};
+	}
+	if ("height" in options) {
+		return {
+			height: options.height,
+			width: options.height * ratio,
+		};
+	}
+	return {
+		width: 0,
+		height: 0,
+	};
+};
+export const resizeBoxWithBounds = (box: Box, bounds: BoxBounds): Box => {
+	const ratio = box.width / box.height;
+	const { minWidth, maxWidth, minHeight, maxHeight } = bounds;
+
+	let { width } = box;
+
+	if (minWidth != null) {
+		width = Math.max(width, minWidth);
+	}
+	if (minHeight != null) {
+		width = Math.max(width, minHeight * ratio);
+	}
+	if (maxWidth != null) {
+		width = Math.min(width, maxWidth);
+	}
+	if (maxHeight != null) {
+		width = Math.min(width, maxHeight * ratio);
+	}
+
+	return withRatio(ratio, { width });
 };

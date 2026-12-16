@@ -16,14 +16,19 @@ import { openModal } from "@modules/core/modal/shared/base/lib";
 import { selectBoardFaction } from "@modules/mechanics/board/base/entities/lib";
 import { SignatureTitleMemo as SignatureTitle } from "@modules/signature/base/entities/ui";
 import { routes } from "@shared/config";
-import { useAppDispatch, useAppSelector, useDispatchAction } from "@shared/lib";
+import {
+	type WithSizeOptions,
+	useAppDispatch,
+	useAppSelector,
+	useDispatchAction,
+} from "@shared/lib";
 import { useCallback } from "react";
-import type { ViewProps } from "react-native";
+import type { ViewProps, ViewStyle } from "react-native";
 
-export type BoardTitleProps = ViewProps & {
-	width: number;
-	height: number;
-};
+export type BoardTitleProps = ViewProps &
+	WithSizeOptions & {
+		contentContainerStyle?: ViewStyle;
+	};
 
 export const BoardTitle = (props: BoardTitleProps) => {
 	const dispatch = useAppDispatch();

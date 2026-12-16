@@ -12,10 +12,8 @@ import {
 import { useAppSelector, useFadeAnimation } from "@shared/lib";
 import { Dimensions, View, type ViewProps } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
-import {
-	TOP_CONTENT_OFFSET,
-	DESCRIPTION_TEXT_UNIT_SIZE as vw,
-} from "../../../../../../../../config";
+import { TOP_CONTENT_OFFSET } from "../../../../../../../../config";
+import { DESCRIPTION_TEXT_UNIT_SIZE as vw } from "../config";
 import {
 	useContainerAnimation,
 	useDescriptionBackButton,

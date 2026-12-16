@@ -1,8 +1,6 @@
 import { withOrientation } from "@modules/core/device/entities/base/lib";
-import type { FC } from "react";
 import { View } from "react-native";
-import styled, { css } from "styled-components/native";
-import { BoardHeader, type BoardHeaderProps } from "../layout";
+import styled from "styled-components/native";
 import {
 	LandscapeLayout as BaseLandscapeLayout,
 	PortraitLayout as BasePortraitLayout,
@@ -23,21 +21,6 @@ export const Background = styled(InvestigatorBackground)`
   right: 0;
   top: 0;
   bottom: 0;
-`;
-
-type HeaderProps = BoardHeaderProps & {
-	descriptionShown: boolean;
-};
-
-export const Header: FC<HeaderProps> = styled(BoardHeader)`
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  right: 0;
-  top: ${({ theme }) => theme.statusBarHeight}px;
-  ${({ descriptionShown }: HeaderProps) => css`
-    z-index: ${descriptionShown ? 2 : 3};
-  `}
 `;
 
 const PortraitLayout = styled(BasePortraitLayout)`

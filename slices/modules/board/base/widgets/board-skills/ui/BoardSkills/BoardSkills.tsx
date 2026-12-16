@@ -5,14 +5,11 @@ import { useBoardId } from "@modules/board/base/shared/lib";
 import { selectBoardFaction } from "@modules/mechanics/board/base/entities/lib";
 import type { RenderSignatureSkillItem } from "@modules/signature/base/entities/ui";
 import { SignatureSkillView } from "@modules/signature/base/entities/ui";
-import { useAppSelector } from "@shared/lib";
+import { type WithSizeOptions, useAppSelector } from "@shared/lib";
 import { useCallback } from "react";
 import * as C from "./BoardSkills.components";
 
-export type BoardSkillsProps = ViewProps & {
-	width: number;
-	height: number;
-};
+export type BoardSkillsProps = ViewProps & WithSizeOptions;
 
 export const BoardSkills = (props: BoardSkillsProps) => {
 	const boardId = useBoardId();

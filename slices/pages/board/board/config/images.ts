@@ -1,17 +1,8 @@
-export const titleStyle = {
-	width: 618,
-};
+import { skillsStyle, titleStyle } from "@modules/signature/base/entities/ui";
 
-export const skillsStyle = {
-	width: 510,
-	marginLeft: -20,
-	padding: {
-		horizontal: 12 / 510,
-		vertical: 26 / 510,
-	},
-};
+export { titleStyle, skillsStyle };
 
-export const HEADER_HEIGHT = 107;
+export const HEADER_HEIGHT = titleStyle.height;
 
 export const headerGap = {
 	vertical: 20,

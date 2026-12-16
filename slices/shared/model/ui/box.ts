@@ -3,6 +3,13 @@ export type Box = {
 	height: number;
 };
 
+export type BoxBounds = {
+	minWidth?: number;
+	maxWidth?: number;
+	minHeight?: number;
+	maxHeight?: number;
+};
+
 export type RectPosition = BoxPosition & {
 	right: number;
 	bottom: number;

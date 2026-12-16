@@ -1,7 +1,7 @@
 import { Arkhamic, CrimsonPro, EBGaramond, FZLiBian } from "@assets/fonts";
 import { Conkordia } from "@assets/fonts";
 import { SanCn } from "@assets/fonts";
-import { getKeyConfig } from "@shared/lib";
+import { createBox, getKeyConfig } from "@shared/lib";
 import type { PropsWithFaction } from "@shared/model";
 import { mergeDeepRight } from "ramda";
 import type { TextStyle, ViewStyle } from "react-native";
@@ -348,8 +348,7 @@ export const getTitleStyle = (options: GetTitleStyleOptions) => {
 	) as ReturnStyle;
 };
 
-export const titleStyle = {
+export const signatureTitleSize = createBox({
 	width: 618,
 	height: 107,
-	ratio: 618 / 107,
-};
+});

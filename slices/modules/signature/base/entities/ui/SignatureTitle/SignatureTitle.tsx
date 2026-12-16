@@ -1,26 +1,26 @@
 import { ArtworksFragment } from "@modules/core/theme/shared/ui";
 import { useSwipe } from "@modules/core/touch/shared/lib";
-import { formatGameText } from "@shared/lib";
-import type { PropsWithFaction } from "@shared/model";
+import { type WithSizeOptions, formatGameText, withRatio } from "@shared/lib";
+import type { BoxBounds, PropsWithFaction } from "@shared/model";
 import type { ImageBackgroundProps } from "@shared/ui";
 import { memo, useMemo } from "react";
 import type { ViewStyle } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { useTheme } from "styled-components/native";
 import * as C from "./SignatureTitle.components";
-import { getTitleStyle } from "./SignatureTitle.styles";
+import { getTitleStyle, signatureTitleSize } from "./SignatureTitle.styles";
 
 type PressCallback = () => void;
 
 export type SignatureTitleProps = Omit<ImageBackgroundProps, "source"> &
+	WithSizeOptions &
+	BoxBounds &
 	SignatureTitleBaseProps & {
 		contentContainerStyle?: ViewStyle;
 		onTitlePress?: PressCallback;
 		onPress?: PressCallback;
 		onNextPress?: PressCallback;
 		onPrevPress?: PressCallback;
-		width: number;
-		height: number;
 		showArrows?: boolean;
 		pressable?: boolean;
 	};
@@ -55,7 +55,8 @@ export const SignatureTitle = (props: SignatureTitleProps) => {
 	const subname = formatGameText(props.subname);
 
 	const theme = useTheme();
-	const style = getTitleStyle({ ...props, theme });
+	const { width, height } = withRatio(signatureTitleSize.ratio, props);
+	const style = getTitleStyle({ ...props, theme, height });
 
 	const showId = !unique && !single;
 
@@ -80,7 +81,13 @@ export const SignatureTitle = (props: SignatureTitleProps) => {
 
 	return (
 		<C.Container style={[contentContainerStyle]}>
-			<C.Background {...props} style={[props.style, style.background]}>
+			<C.Background
+				width={width}
+				height={height}
+				faction={faction}
+				parallel={parallel}
+				style={[props.style, style.background]}
+			>
 				<C.Activation onPress={onPress} />
 				<C.Title style={style.title}>
 					<C.TitleContainer>

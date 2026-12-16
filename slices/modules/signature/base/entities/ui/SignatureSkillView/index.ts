@@ -1,2 +1,2 @@
 export * from "./SignatureSkillView";
-export { skillsStyle } from "./SignatureSkillView.styles";
+export { signatureSkillViewStyle as skillsStyle } from "./SignatureSkillView.styles";
