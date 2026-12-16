@@ -6,16 +6,20 @@ import {
 	TouchableOpacity,
 	type TouchableOpacityProps,
 } from "@modules/core/touch/shared/ui";
+import type { FactionTitleBackgroundProps } from "@modules/faction/shared/ui/FactionTitleBackground";
 import { withIcon } from "@shared/lib/hoc";
-import { type ImageBackgroundProps, Row, UnscaledText } from "@shared/ui";
+import { Row, UnscaledText } from "@shared/ui";
 import type { FC } from "react";
 import { View } from "react-native";
 import styled, { css } from "styled-components/native";
 
-export const Background: FC<ImageBackgroundProps> = styled(
+export const Background: FC<FactionTitleBackgroundProps> = styled(
 	ThemeFactionTitleBackground,
 )`
-  ${({ width, height }: ImageBackgroundProps) => css<ImageBackgroundProps>`
+  ${({
+		width,
+		height,
+	}: FactionTitleBackgroundProps) => css<FactionTitleBackgroundProps>`
     width: ${width}px;
     height: ${height}px;
   `}
